@@ -276,7 +276,7 @@ A cool, low-chroma neutral family carries the whole interface; a single saturate
 - **Data** (Geist Mono 400, 0.84rem, tabular numbers): result tables; table previews drop to 0.74rem. The library entry name uses mono 600 at 1.9rem as its headline.
 
 ### Named Rules
-**The Mono Means Work Rule.** Geist Mono is reserved for SQL, table names, column data, library entry names and bare numbers (level, streak, score, timer). Any line that reads as a sentence or a tag list (meta lines, task-of-the-day tags, XP captions) stays in Geist with tabular figures. Interface labels, buttons and headings are always Geist.
+**The Mono Means Work Rule.** Geist Mono is reserved for SQL and what the database returns: the editor, gap exercises, word-bank chips, quick-symbol keys, table names, result tables, SQL error messages and library entry names. Everything else, including numbers that are not SQL (account balance, savings goal amounts, award counts, streak, score, timer, chapter numbers), uses Geist with tabular figures. Interface labels, buttons and headings are always Geist.
 
 **The Shouted Button Rule.** Buttons and tabs speak in short uppercase words, weight 800, tracked 0.06-0.07em. Headings and body text are never uppercase.
 
