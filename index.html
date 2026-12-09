@@ -82,7 +82,7 @@ html{scroll-padding-top:var(--header-h,0px)}
 /* streak: the number sits on a flame; grey at 0, orange once the streak runs */
 .flame{position:relative;width:34px;height:40px;display:grid;place-items:center;cursor:default}
 .flame svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--fill2);transition:fill .3s var(--ease)}
-.flame b{position:relative;margin-top:9px;font-size:.88rem;font-weight:700;color:var(--ink2);line-height:1}
+.flame b{position:relative;margin-top:9px;font-family:var(--sans);letter-spacing:0;font-size:.9rem;font-weight:700;color:var(--ink2);line-height:1}
 .flame.on svg{fill:var(--act)}
 .flame.on b{color:#fff}
 .flame.bump svg{animation:flamebump .45s var(--ease)}
@@ -758,7 +758,7 @@ dialog:has(.concept){max-width:680px}
 }
 
 /* numbers use the mono face (Geist Mono) */
-.lvl b,.stats b,.streak-chip b,.goscore b,.timer .trow b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.lvl b,.streak-chip b,.goscore b,.timer .trow b{font-family:var(--mono);font-variant-numeric:tabular-nums}
 #lvlXp,#hXp,#hGoalText,#dailyInfo,.lessonbar span,.cprog,.cprog span{font-variant-numeric:tabular-nums}
 .lvl b,.streak-chip b,.goscore b,.stats b{letter-spacing:-.02em}
 </style>
