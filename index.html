@@ -85,11 +85,15 @@ html{scroll-padding-top:var(--header-h,0px)}
 .right{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:12px 16px}
 .stats{display:flex;align-items:center}
 /* streak: the number sits on a flame; grey at 0, orange once the streak runs */
-.flame{position:relative;width:34px;height:40px;display:grid;place-items:center;cursor:default}
-.flame svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--fill2);transition:fill .3s var(--ease)}
-.flame b{position:relative;margin-top:9px;font-family:var(--sans);letter-spacing:0;font-size:.9rem;font-weight:700;color:var(--ink2);line-height:1}
-.flame.on svg{fill:var(--act)}
-.flame.on b{color:var(--act-ink)}
+.flame{--fs:.86rem;position:relative;display:block;width:36px;height:40px;flex:none;cursor:default}
+.flame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flame .fo{fill:var(--muted);opacity:.38;transition:fill .3s var(--ease),opacity .3s}
+.flame .fi{fill:var(--card);opacity:.7;transition:fill .3s var(--ease),opacity .3s}
+.flame b{position:absolute;left:0;right:0;top:72%;transform:translateY(-50%);text-align:center;font-family:var(--sans);font-size:var(--fs);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.flame.n3 b{font-size:calc(var(--fs) * .76)}
+.flame.on .fo{fill:url(#flameOut);opacity:1}
+.flame.on .fi{fill:url(#flameIn);opacity:1}
+.flame.on b{color:#6a2405}
 .flame.bump svg{animation:flamebump .45s var(--ease)}
 @keyframes flamebump{40%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.flame.bump svg{animation:none}}
@@ -885,10 +889,7 @@ dialog:has(.concept){max-width:680px}
 :root[data-theme=dark] #intro .hm-profile{--fill2:#2f4136}
 .hm-who{flex-wrap:nowrap}
 .hm-id{flex:1}
-.hm-streak{display:flex;align-items:center;gap:8px;flex:none;font-size:.74rem;font-weight:500;line-height:1.15;color:var(--ink2)}
-.hm-streak .flame{width:46px;height:54px}
-.hm-streak .flame b{font-size:1.2rem;margin-top:13px}
-@media (max-width:700px){ .hm-streak .flame{width:34px;height:40px} .hm-streak .flame b{font-size:.9rem;margin-top:9px} }
+.hm-streak{flex:none}
 
 /* bank account on the menu */
 .hm-id{gap:2px}
@@ -955,6 +956,35 @@ dialog:has(.concept){max-width:680px}
 
 .cbubble-typing{background:var(--card);box-shadow:var(--sh)}
 @media (prefers-reduced-motion:no-preference){ .cbubble-in{animation:msgin .35s var(--ease)} }
+
+/* day streak: the flame sits in a warm pill with its label, and pokes out of it a little */
+.stats,.hm-streak{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 12px 0 3px;border-radius:999px;background:var(--surface);transition:background-color .3s var(--ease)}
+.stats .flame,.hm-streak .flame{margin:-9px 0 -3px}
+.flame-lab{font-size:.76rem;font-weight:700;letter-spacing:-.005em;white-space:nowrap;color:var(--muted);transition:color .3s var(--ease)}
+.stats:has(.flame.on),.hm-streak:has(.flame.on){background:#ffeedd}
+.stats:has(.flame.on) .flame-lab,.hm-streak:has(.flame.on) .flame-lab{color:#a3410d}
+:root[data-theme=dark] .stats:has(.flame.on),:root[data-theme=dark] .hm-streak:has(.flame.on){background:rgba(255,123,28,.16)}
+:root[data-theme=dark] .stats:has(.flame.on) .flame-lab,:root[data-theme=dark] .hm-streak:has(.flame.on) .flame-lab{color:#ffb27a}
+.hm-streak{height:38px;padding-right:15px}
+.hm-streak .flame{--fs:1.08rem;width:45px;height:50px;margin:-12px 0 -2px}
+.hm-streak .flame-lab{font-size:.84rem}
+#intro .hm-profile .hm-streak{background:var(--card)}
+#intro .hm-profile .hm-streak:has(.flame.on){background:#ffeedd}
+:root[data-theme=dark] #intro .hm-profile .hm-streak:has(.flame.on){background:rgba(255,123,28,.16)}
+@media (max-width:700px){
+  .stats{padding-right:10px} .stats .flame-lab{font-size:.72rem}
+  .hm-streak{height:32px;padding-right:12px} .hm-streak .flame{--fs:.92rem;width:37px;height:41px;margin:-10px 0 -2px} .hm-streak .flame-lab{font-size:.76rem}
+}
+
+.hm-id .hm-lab{white-space:normal;overflow:visible}
+
+/* streak pill v2: caps label, warmer peach pill with a soft edge */
+.flame-lab{text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;font-weight:800}
+.hm-streak .flame-lab{font-size:.72rem}
+.stats:has(.flame.on),.hm-streak:has(.flame.on),#intro .hm-profile .hm-streak:has(.flame.on){background:linear-gradient(180deg,#fff1df,#ffdcb8);box-shadow:inset 0 0 0 1px rgba(226,98,24,.22)}
+.stats:has(.flame.on) .flame-lab,.hm-streak:has(.flame.on) .flame-lab{color:#b4470c}
+:root[data-theme=dark] .stats:has(.flame.on),:root[data-theme=dark] .hm-streak:has(.flame.on),:root[data-theme=dark] #intro .hm-profile .hm-streak:has(.flame.on){background:linear-gradient(180deg,rgba(255,140,50,.24),rgba(255,105,30,.16));box-shadow:inset 0 0 0 1px rgba(255,140,60,.3)}
+@media (max-width:700px){ .stats .flame-lab{font-size:.62rem} .hm-streak .flame-lab{font-size:.64rem} }
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
@@ -962,6 +992,8 @@ dialog:has(.concept){max-width:680px}
 <script>if(typeof SUPABASE_URL!=="undefined"&&SUPABASE_URL&&typeof SUPABASE_ANON_KEY!=="undefined"&&SUPABASE_ANON_KEY)document.documentElement.classList.add("gate")</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="flameOut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb63b"/><stop offset=".55" stop-color="#ff7b1c"/><stop offset="1" stop-color="#e8461b"/></linearGradient><linearGradient id="flameIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98f"/><stop offset="1" stop-color="#ffc53d"/></linearGradient></defs></svg>
+
 <div id="app">
 <header>
   <h1 class="brand"><button type="button" class="logobtn" id="logoBtn" title="Menu" aria-label="Back to the menu"><span class="brandmark"><i aria-hidden="true">RD</i>Report Due Yesterday</span></button></h1>
@@ -979,7 +1011,7 @@ dialog:has(.concept){max-width:680px}
       </div>
     </div>
 
-    <div class="stats"><span class="flame" id="flame" title="Day streak" aria-label="Day streak"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c.6 3.6 2.8 5.7 4.6 7.7C18.6 10.9 20.5 13.3 20.5 17A8.5 8.5 0 0 1 12 27a8.5 8.5 0 0 1-8.5-8.5c0-2.8 1.1-4.9 2.7-6.6.2 1.9 1.1 3.3 2.4 4C8.4 11.5 9.6 5.5 12 1z"/></svg><b id="streak">0</b></span></div>
+    <div class="stats"><span class="flame" id="flame" title="Day streak" aria-label="Day streak"><svg viewBox="0 0 30 33" aria-hidden="true"><path class="fo" d="M15 1.5c1.2 4.6 4.6 7.2 7.8 10.3 3.3 3.2 5.7 6.6 5.7 11.1 0 5.4-6 9.1-13.5 9.1S1.5 28.3 1.5 22.9c0-3.9 1.8-6.9 4.3-9.4.4 2.4 1.6 4 3.3 4.9C8.7 11.6 11.2 5.7 15 1.5z"/><path class="fi" d="M15.4 11.5c.9 3.1 3.2 4.8 5.3 6.8 2.1 2 3.6 4.1 3.6 6.7 0 3.6-4 6-9.3 6s-9.3-2.4-9.3-6c0-2.6 1.2-4.5 2.8-6 .3 1.5 1.1 2.5 2.2 3-.4-4 1.9-7.8 4.7-10.5z"/></svg><b id="streak">0</b></span><span class="flame-lab" aria-hidden="true">day streak</span></div>
     <div class="dd" id="profileDd">
       <button class="icon" id="profileBtn" aria-label="Profile and settings" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu" title="Profile">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
@@ -1140,7 +1172,7 @@ WHERE city = 'Austin';</pre>
       <section class="hm-card hm-profile" aria-label="Your progress">
         <div class="hm-who">
           <div class="hm-id"><span class="hm-lab">Career account balance</span><b class="hm-balance" id="hBalance">$0</b><span id="hName">analyst</span></div>
-          <div class="hm-streak" id="hStreakBox" title="Day streak"><span class="flame" id="hFlame"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c.6 3.6 2.8 5.7 4.6 7.7C18.6 10.9 20.5 13.3 20.5 17A8.5 8.5 0 0 1 12 27a8.5 8.5 0 0 1-8.5-8.5c0-2.8 1.1-4.9 2.7-6.6.2 1.9 1.1 3.3 2.4 4C8.4 11.5 9.6 5.5 12 1z"/></svg><b id="hStreak">0</b></span><span>day<br>streak</span></div>
+          <div class="hm-streak" id="hStreakBox" title="Day streak"><span class="flame" id="hFlame"><svg viewBox="0 0 30 33" aria-hidden="true"><path class="fo" d="M15 1.5c1.2 4.6 4.6 7.2 7.8 10.3 3.3 3.2 5.7 6.6 5.7 11.1 0 5.4-6 9.1-13.5 9.1S1.5 28.3 1.5 22.9c0-3.9 1.8-6.9 4.3-9.4.4 2.4 1.6 4 3.3 4.9C8.7 11.6 11.2 5.7 15 1.5z"/><path class="fi" d="M15.4 11.5c.9 3.1 3.2 4.8 5.3 6.8 2.1 2 3.6 4.1 3.6 6.7 0 3.6-4 6-9.3 6s-9.3-2.4-9.3-6c0-2.6 1.2-4.5 2.8-6 .3 1.5 1.1 2.5 2.2 3-.4-4 1.9-7.8 4.7-10.5z"/></svg><b id="hStreak">0</b></span><span class="flame-lab">day streak</span></div>
         </div>
         <div class="hm-skills"><div class="hm-skills-h"><span class="hm-lab">Skills</span><span id="hSkillSum"></span></div><div id="hSkills"></div></div>
         <div class="hm-goal">
@@ -1495,7 +1527,7 @@ function persistLocal(){ try{ localStorage.setItem("sqlgame", JSON.stringify({po
 function renderStats(){
   renderAdmin(); renderLevels();
   // header flame = day streak (any mode counts); lit once today's first task is solved
-  { const f = $("flame"), ds = dayStreakNow(), was = +$("streak").textContent; $("streak").textContent = ds; f.classList.toggle("on", stats.lastDay === today());
+  { const f = $("flame"), ds = dayStreakNow(), was = +$("streak").textContent; $("streak").textContent = ds; f.classList.toggle("on", stats.lastDay === today()); f.classList.toggle("n3", ds >= 100);
     f.title = stats.lastDay === today() ? `${ds}-day streak. Today counts.` : ds ? `${ds}-day streak. Solve a task today to keep it.` : "Solve a task to start a streak";
     if(ds > was){ f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); } }
   document.querySelectorAll("button[data-level]").forEach(b => b.setAttribute("aria-pressed", b.dataset.level===level));
@@ -2561,7 +2593,7 @@ function renderMenu(){
     $("homeSub").textContent = msg; $("homeSub").hidden = !msg; }
   $("hName").textContent = displayName() + "'s account";
   $("hBalance").textContent = cash(points);
-  { const ds = dayStreakNow(); $("hStreak").textContent = ds; $("hFlame").classList.toggle("on", stats.lastDay === today()); $("hStreakBox").setAttribute("aria-label", `${ds}-day streak`); }
+  { const ds = dayStreakNow(); $("hStreak").textContent = ds; $("hFlame").classList.toggle("on", stats.lastDay === today()); $("hFlame").classList.toggle("n3", ds >= 100); $("hStreakBox").setAttribute("aria-label", `${ds}-day streak`); }
   $("hGoalText").textContent = `${cash(Math.min(xp, goal))} / ${cash(goal)} earned today`;
   $("hGoalFill").style.width = Math.min(100, Math.round(100*xp/goal)) + "%";
   document.querySelectorAll("[data-goal]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.goal===goal)));
