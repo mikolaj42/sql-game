@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T11:37:13+00:00",
+  "title": "Design System: Report Due Yesterday",
+  "extensions": {
+    "colorMeta": {
+      "action-orange": {
+        "role": "primary",
+        "displayName": "Action Orange",
+        "canonical": "oklch(68.2% 0.211 37.7)",
+        "tonalRamp": [
+          "#1f0000",
+          "#500100",
+          "#870200",
+          "#c10f00",
+          "#ec4700",
+          "#ff7a4c",
+          "#ffae8b",
+          "#ffd6bc"
+        ]
+      },
+      "button-orange": {
+        "role": "primary",
+        "displayName": "Button Orange",
+        "canonical": "oklch(58.6% 0.190 37.2)",
+        "tonalRamp": [
+          "#1d0100",
+          "#4d0800",
+          "#811500",
+          "#b92600",
+          "#e45223",
+          "#ff815a",
+          "#ffb293",
+          "#ffd9c1"
+        ]
+      },
+      "button-orange-press": {
+        "role": "primary",
+        "displayName": "Button Orange Pressed",
+        "canonical": "oklch(53.7% 0.175 37.1)",
+        "tonalRamp": [
+          "#1c0200",
+          "#4a0d00",
+          "#7d1d00",
+          "#b43100",
+          "#de5931",
+          "#ff8662",
+          "#ffb599",
+          "#ffdbc5"
+        ]
+      },
+      "apricot-tint": {
+        "role": "secondary",
+        "displayName": "Apricot Tint",
+        "canonical": "oklch(94.2% 0.033 49.3)",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2e241f",
+          "#514139",
+          "#766156",
+          "#9a8478",
+          "#bea99e",
+          "#decdc4",
+          "#f8ece5"
+        ]
+      },
+      "apricot-ink": {
+        "role": "secondary",
+        "displayName": "Apricot Ink",
+        "canonical": "oklch(43.5% 0.132 38.9)",
+        "tonalRamp": [
+          "#180501",
+          "#421709",
+          "#712d16",
+          "#a34626",
+          "#cb6a4a",
+          "#ee9375",
+          "#ffbda6",
+          "#ffe0ce"
+        ]
+      },
+      "warm-ground": {
+        "role": "neutral",
+        "displayName": "Warm Ground",
+        "canonical": "oklch(96.0% 0.011 76.6)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282623",
+          "#484440",
+          "#6a655f",
+          "#8d8882",
+          "#b1ada7",
+          "#d4d0cc",
+          "#f0eeea"
+        ]
+      },
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "oat-fill": {
+        "role": "neutral",
+        "displayName": "Oat Fill",
+        "canonical": "oklch(93.1% 0.017 76.1)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#292621",
+          "#49443d",
+          "#6c655b",
+          "#8f887e",
+          "#b4ada3",
+          "#d5d0c9",
+          "#f2eee8"
+        ]
+      },
+      "sunk-paper": {
+        "role": "neutral",
+        "displayName": "Sunk Paper",
+        "canonical": "oklch(96.1% 0.012 75.4)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282623",
+          "#48443f",
+          "#6a655e",
+          "#8e8881",
+          "#b2ada6",
+          "#d4d0cb",
+          "#f1eeea"
+        ]
+      },
+      "oat-press": {
+        "role": "neutral",
+        "displayName": "Oat Press",
+        "canonical": "oklch(89.8% 0.023 78.2)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a2620",
+          "#4a443a",
+          "#6d6558",
+          "#91887a",
+          "#b5ada0",
+          "#d7d0c6",
+          "#f3eee6"
+        ]
+      },
+      "night-fill-press": {
+        "role": "neutral",
+        "displayName": "Night Fill Press",
+        "canonical": "oklch(31.8% 0.016 67.2)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#292622",
+          "#4a443e",
+          "#6c655d",
+          "#90887f",
+          "#b4aca5",
+          "#d6d0ca",
+          "#f2eee9"
+        ]
+      },
+      "night-sunk": {
+        "role": "neutral",
+        "displayName": "Night Sunk",
+        "canonical": "oklch(21.1% 0.007 67.4)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282624",
+          "#474442",
+          "#696562",
+          "#8c8884",
+          "#b1ada9",
+          "#d3d0cd",
+          "#f0eeec"
+        ]
+      },
+      "espresso-ink": {
+        "role": "neutral",
+        "displayName": "Espresso Ink",
+        "canonical": "oklch(22.5% 0.011 73.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282623",
+          "#484440",
+          "#6a655f",
+          "#8d8882",
+          "#b2ada7",
+          "#d4d0cc",
+          "#f1eeea"
+        ]
+      },
+      "walnut-grey": {
+        "role": "neutral",
+        "displayName": "Walnut Grey",
+        "canonical": "oklch(45.5% 0.020 70.2)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#2a2621",
+          "#4a443c",
+          "#6e645a",
+          "#91877d",
+          "#b5aca2",
+          "#d7d0c8",
+          "#f3ede7"
+        ]
+      },
+      "taupe-muted": {
+        "role": "neutral",
+        "displayName": "Taupe Muted",
+        "canonical": "oklch(49.9% 0.020 67.3)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#2a2521",
+          "#4b443c",
+          "#6e645a",
+          "#92877d",
+          "#b6aca2",
+          "#d7cfc8",
+          "#f3ede7"
+        ]
+      },
+      "sand-line": {
+        "role": "neutral",
+        "displayName": "Sand Line",
+        "canonical": "oklch(90.8% 0.019 75.3)",
+        "tonalRamp": [
+          "#0d0b09",
+          "#292621",
+          "#4a443c",
+          "#6d655a",
+          "#90887d",
+          "#b4ada2",
+          "#d6d0c8",
+          "#f2eee8"
+        ]
+      },
+      "ok-green": {
+        "role": "status",
+        "displayName": "OK Green",
+        "canonical": "oklch(52.2% 0.095 158.9)",
+        "tonalRamp": [
+          "#020f07",
+          "#0b2e1d",
+          "#195136",
+          "#2b7652",
+          "#519b74",
+          "#7ebf9a",
+          "#addfc2",
+          "#d5f9e3"
+        ]
+      },
+      "ok-green-tint": {
+        "role": "status",
+        "displayName": "OK Green Tint",
+        "canonical": "oklch(95.1% 0.019 157.9)",
+        "tonalRamp": [
+          "#090c0a",
+          "#222824",
+          "#3f4842",
+          "#5d6a62",
+          "#808d85",
+          "#a5b1aa",
+          "#cad4ce",
+          "#eaf0ec"
+        ]
+      },
+      "bad-red": {
+        "role": "status",
+        "displayName": "Bad Red",
+        "canonical": "oklch(54.4% 0.179 28.9)",
+        "tonalRamp": [
+          "#1d0201",
+          "#4b0a06",
+          "#7f1811",
+          "#b62920",
+          "#e15345",
+          "#ff8271",
+          "#ffb2a3",
+          "#ffd8cc"
+        ]
+      },
+      "bad-red-tint": {
+        "role": "status",
+        "displayName": "Bad Red Tint",
+        "canonical": "oklch(94.3% 0.022 27.8)",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2c2423",
+          "#4e4240",
+          "#72625f",
+          "#968482",
+          "#baa9a7",
+          "#dbcdcb",
+          "#f6ecea"
+        ]
+      },
+      "warn-amber": {
+        "role": "status",
+        "displayName": "Warn Amber",
+        "canonical": "oklch(59.1% 0.132 65.1)",
+        "tonalRamp": [
+          "#160700",
+          "#3d1d00",
+          "#693600",
+          "#985200",
+          "#bf761b",
+          "#e29d57",
+          "#fbc592",
+          "#ffe6c0"
+        ]
+      },
+      "warn-amber-tint": {
+        "role": "status",
+        "displayName": "Warn Amber Tint",
+        "canonical": "oklch(95.9% 0.033 82.0)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2b261c",
+          "#4c4435",
+          "#706551",
+          "#938873",
+          "#b8ad99",
+          "#d8d0c1",
+          "#f4eee2"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "oklch(19.4% 0.008 67.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282624",
+          "#474442",
+          "#696561",
+          "#8c8884",
+          "#b1ada9",
+          "#d3d0cd",
+          "#f0eeec"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "oklch(23.8% 0.010 67.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282624",
+          "#484441",
+          "#6a6560",
+          "#8d8883",
+          "#b2ada8",
+          "#d4d0cc",
+          "#f1eeeb"
+        ]
+      },
+      "night-fill": {
+        "role": "neutral",
+        "displayName": "Night Fill",
+        "canonical": "oklch(27.6% 0.012 67.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#292623",
+          "#484440",
+          "#6b655f",
+          "#8e8882",
+          "#b3ada7",
+          "#d5d0cc",
+          "#f1eeea"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(94.9% 0.011 71.9)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282623",
+          "#484440",
+          "#6a655f",
+          "#8e8882",
+          "#b2ada7",
+          "#d4d0cc",
+          "#f1eeea"
+        ]
+      },
+      "night-orange": {
+        "role": "primary",
+        "displayName": "Night Orange",
+        "canonical": "oklch(70.3% 0.194 39.3)",
+        "tonalRamp": [
+          "#1e0100",
+          "#4d0800",
+          "#821400",
+          "#ba2500",
+          "#e55211",
+          "#ff8153",
+          "#ffb28f",
+          "#ffd9be"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home greeting and login hero line only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Career board and chapter titles, sign-in and game-over titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dialog titles; mode and chapter card names in smaller steps."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text, weight 500."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chat 'who' lines, table headers, small meta. Sentence case."
+      },
+      "button-label": {
+        "displayName": "Button Label",
+        "purpose": "Every button and segmented-tab label: uppercase, 800, tracked .06-.07em."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Editor, gap exercises, word-bank chips, quick keys."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Result tables with tabular numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgba(60,40,20,.06), 0 8px 24px rgba(60,40,20,.06)",
+        "purpose": "Every resting card, icon button and search field."
+      },
+      {
+        "name": "pop",
+        "value": "0 2px 6px rgba(60,40,20,.08), 0 18px 48px rgba(60,40,20,.16)",
+        "purpose": "Dialogs, menus, autocomplete, and cards on hover."
+      },
+      {
+        "name": "action-glow",
+        "value": "0 1px 2px rgba(200,60,10,.2), 0 6px 16px rgba(255,90,31,.22)",
+        "purpose": "Primary buttons only."
+      },
+      {
+        "name": "tab-lift",
+        "value": "0 1px 3px rgba(60,40,20,.12)",
+        "purpose": "Selected segment of a segmented control."
+      },
+      {
+        "name": "focus-ring",
+        "value": "inset 0 0 0 2px var(--act)",
+        "purpose": "Focus on fields, the editor and the library search; other controls use a 2px orange outline offset 2px."
+      },
+      {
+        "name": "card-dark",
+        "value": "0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25)",
+        "purpose": "Card shadow in the dark theme."
+      },
+      {
+        "name": "pop-dark",
+        "value": "0 2px 6px rgba(0,0,0,.35), 0 18px 48px rgba(0,0,0,.45)",
+        "purpose": "Pop shadow in the dark theme."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-long",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "All transforms: press, hover lift, menus, dialogs, bar fills, switch knobs."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(.97) over .25s",
+        "purpose": "Every button on :active (cards .985, chips .96)."
+      },
+      {
+        "name": "hover-lift",
+        "value": "translateY(-2px) + pop shadow",
+        "purpose": "Pressable cards on hover (pointer devices only)."
+      },
+      {
+        "name": "message-in",
+        "value": "opacity 0, translateY(6px) -> rest over .35s",
+        "purpose": "New boss chat messages."
+      },
+      {
+        "name": "menu-pop",
+        "value": "opacity 0, translateY(-4px) scale(.98) -> rest over .18s",
+        "purpose": "Dropdown menus."
+      },
+      {
+        "name": "dialog-in",
+        "value": "opacity 0, translateY(12px) scale(.98) -> rest over .28s; phones: translateY(40px) over .32s",
+        "purpose": "Dialogs and bottom sheets."
+      },
+      {
+        "name": "bar-fill",
+        "value": "width .6s",
+        "purpose": "Progress bars."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: no-preference",
+        "purpose": "Every animation and transform transition is gated behind it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-narrow",
+        "value": "560px"
+      },
+      {
+        "name": "phone",
+        "value": "700px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "desktop",
+        "value": "901px"
+      },
+      {
+        "name": "wide",
+        "value": "1480px"
+      },
+      {
+        "name": "touch",
+        "value": "(hover:none) and (pointer:coarse)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one orange action per view: Run, Submit, Sign in, Start.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Submit</button>",
+      "css": ".ds-btn{font-family:var(--sans);font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:10px 20px;min-height:46px;border-radius:var(--rc);border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-btn:active{transform:scale(.97)} .ds-btn:focus-visible{outline:2px solid var(--act);outline-offset:2px} .ds-btn-primary{background:var(--btn);color:var(--act-ink);box-shadow:0 1px 2px rgba(200,60,10,.2),0 6px 16px rgba(255,90,31,.22)} .ds-btn-primary:hover{background:var(--btn-press);box-shadow:0 1px 2px rgba(200,60,10,.25),0 8px 20px rgba(255,90,31,.3)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Oat-filled button with no ring for secondary actions (Run, Hint, Skip).",
+      "html": "<button class=\"ds-btn2\">Run</button>",
+      "css": ".ds-btn2{font-family:var(--sans);font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:10px 20px;min-height:46px;border-radius:var(--rc);border:0;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-btn2:hover{background:var(--fill2)} .ds-btn2:active{transform:scale(.97)} .ds-btn2:focus-visible{outline:2px solid var(--act);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet text button for low-priority actions (Skip, Cancel).",
+      "html": "<button class=\"ds-ghost\">Skip</button>",
+      "css": ".ds-ghost{font-family:var(--sans);font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:10px 20px;min-height:46px;border-radius:var(--rc);border:0;background:transparent;color:var(--ink2);cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-ghost:hover{background:var(--surface);color:var(--ink)} .ds-ghost:active{transform:scale(.97)} .ds-ghost:focus-visible{outline:2px solid var(--act);outline-offset:2px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Oat-filled input with no ring; focus adds a 2px orange inset ring and turns the fill white.",
+      "html": "<input class=\"ds-field\" placeholder=\"Email\">",
+      "css": ".ds-field{width:100%;padding:12px 14px;border:0;border-radius:var(--rc);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:500;transition:box-shadow .2s,background-color .2s} .ds-field::placeholder{color:var(--muted)} .ds-field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act);background:var(--card)}"
+    },
+    {
+      "name": "Word-bank Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Oat-filled mono pills for gap exercises; Oat Press on hover.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">SELECT</button><button class=\"ds-chip\">WHERE</button><button class=\"ds-chip\">GROUP BY</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap} .ds-chip{font-family:var(--mono);font-size:.9rem;padding:9px 14px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-chip:hover{background:var(--fill2)} .ds-chip:active{transform:scale(.96)} .ds-chip:focus-visible{outline:2px solid var(--act);outline-offset:2px}"
+    },
+    {
+      "name": "Choice Picker",
+      "kind": "custom",
+      "refersTo": "choice",
+      "description": "Difficulty and goal tiles: oat fill at rest, solid ink when selected.",
+      "html": "<div class=\"ds-pick\"><button aria-pressed=\"true\"><b>Intern</b><span>Basic SELECT</span></button><button><b>Analyst</b><span>Joins and groups</span></button><button><b>Senior</b><span>Window functions</span></button></div>",
+      "css": ".ds-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:480px;font-family:var(--sans)} .ds-pick button{font-family:inherit;text-align:left;padding:12px 14px;border:0;border-radius:var(--rc);background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-pick b{font-weight:800} .ds-pick span{font-size:.8rem;color:var(--muted)} .ds-pick button:hover{background:var(--fill2)} .ds-pick button:active{transform:scale(.97)} .ds-pick button:focus-visible{outline:2px solid var(--act);outline-offset:2px} .ds-pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)} .ds-pick button[aria-pressed=true] span{color:var(--bg);opacity:.75}"
+    },
+    {
+      "name": "Mode Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Pressable white card that lifts on hover and compresses on press.",
+      "html": "<button class=\"ds-card\"><b>Career</b><span>Chapters with lessons and a boss who needs reports.</span><i>&rarr;</i></button>",
+      "css": ".ds-card{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;text-align:left;font-family:var(--sans);color:var(--ink);background:var(--card);border:0;border-radius:var(--r);box-shadow:var(--sh);padding:20px;cursor:pointer;max-width:420px;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-card b{font-size:1.2rem;font-weight:800;letter-spacing:-.015em} .ds-card span{color:var(--ink2);font-size:.92rem;line-height:1.45} .ds-card i{grid-column:2;grid-row:1/3;align-self:center;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:1.3rem;font-weight:700;background:var(--btn);color:var(--act-ink)} .ds-card:hover{transform:translateY(-2px);box-shadow:var(--sh-pop)} .ds-card:active{transform:scale(.985)} .ds-card:focus-visible{outline:2px solid var(--act);outline-offset:2px}"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "nav",
+      "refersTo": "segmented-tabs",
+      "description": "Oat track with a white selected pill; phone workspace tabs and login/register.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button aria-selected=\"true\">Query</button><button>Result</button><button>Tables</button><button>Boss<i></i></button></div>",
+      "css": ".ds-tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border-radius:14px;max-width:420px} .ds-tabs button{flex:1;position:relative;font-family:var(--sans);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);background:transparent;border:0;border-radius:10px;padding:9px 0;cursor:pointer;transition:background-color .2s,color .2s} .ds-tabs button:hover{color:var(--ink)} .ds-tabs button:focus-visible{outline:2px solid var(--act);outline-offset:2px} .ds-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,40,20,.14)} .ds-tabs i{position:absolute;top:6px;right:calc(50% - 26px);width:8px;height:8px;border-radius:50%;background:var(--act)}"
+    },
+    {
+      "name": "Boss Chat",
+      "kind": "custom",
+      "refersTo": "boss-bubble",
+      "description": "Signature speech bubbles: ordinary message on oat, the current task on apricot.",
+      "html": "<div class=\"ds-feed\"><div class=\"ds-msg\"><b>Boss</b>Morning. The board meets at ten.</div><div class=\"ds-msg ds-task\"><b>Boss</b>List every customer from Berlin, sorted by name.</div></div>",
+      "css": ".ds-feed{display:flex;flex-direction:column;gap:10px;max-width:380px;font-family:var(--sans)} .ds-msg{padding:12px 16px;border-radius:4px 16px 16px 16px;background:var(--surface);color:var(--ink);font-size:.95rem;line-height:1.5} .ds-msg b{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:2px} .ds-task{background:var(--note);color:var(--note-ink);font-weight:600} .ds-task b{color:var(--note-ink);opacity:.75}"
+    },
+    {
+      "name": "Level Ring and Progress",
+      "kind": "custom",
+      "refersTo": "progress-bar",
+      "description": "Orange conic level ring and pill progress bar on an oat track.",
+      "html": "<div class=\"ds-lvl\"><span class=\"ds-ring\" style=\"--p:62\"><b>4</b></span><div class=\"ds-bar\"><i style=\"width:62%\"></i></div></div>",
+      "css": ".ds-lvl{display:flex;align-items:center;gap:14px;max-width:380px;font-family:var(--sans)} .ds-ring{--p:0;position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:conic-gradient(var(--act) calc(var(--p) * 1%),var(--surface) 0)} .ds-ring::before{content:\"\";position:absolute;inset:4px;border-radius:50%;background:var(--card)} .ds-ring b{position:relative;font-weight:800;font-size:.95rem;color:var(--ink)} .ds-bar{flex:1;height:8px;border-radius:999px;background:var(--surface);overflow:hidden} .ds-bar i{display:block;height:100%;background:var(--act);border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Friendly Desk",
+    "overview": "A warm consumer app, not a developer tool. Soft white cards float on a warm oat ground, text is a deep espresso ink with warm greys, and labels are written in plain language. The player's attention is pulled along one line: who is asking (the boss), what to write (the editor), whether it worked (the result), and then the one orange button to press. Everything else stays quiet, tinted and warm, so the next step is always obvious.\n\nDensity is comfortable rather than compact: generous card padding (20px), 44px minimum touch targets, a 15px medium-weight body. Depth comes from soft, warm-tinted two-layer shadows rather than borders, and controls are solid tonal fills rather than outlines: secondary buttons, chips, choices and fields sit on Oat Fill and darken one step on hover. Button labels and tab labels are short uppercase words in heavy, tracked Figtree, so every pressable thing reads as a button at a glance. Motion is small and physical: cards lift 2px on hover, every button and card compresses slightly on press, chat messages and dialogs ease in on a long-tail curve.\n\nThis world replaced an earlier cool-grey dev-tool look and a sticky-note look; both are rejected. The light and dark themes are the same world: the dark theme is a warm brown-black, never a blue-grey.",
+    "keyCharacteristics": [
+      "Warm oat ground, white cards with no border, soft warm shadow.",
+      "One action colour (orange), used only on things you can press or that are currently active.",
+      "Figtree for all interface text, JetBrains Mono only for code and data.",
+      "Filled controls, no outline rings: oat fills for secondary controls, ink fill for the selected choice.",
+      "Uppercase, heavy, tracked labels on buttons and tabs.",
+      "Rounded, friendly geometry: 12px controls, 16px cards, pill chips, speech-bubble corners on boss messages.",
+      "Soft spring press on every pressable surface."
+    ],
+    "rules": [
+      {
+        "name": "The Press-Me Rule",
+        "body": "Orange appears only on something you can press or something that is currently active (a selected choice, the current step, progress you have made). Static text, headings, decorative marks and illustrations are never orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Oranges Rule",
+        "body": "Button Orange fills surfaces that carry text; Action Orange draws marks that carry no text. Never put white text on Action Orange.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Select Rule",
+        "body": "A selected choice (difficulty, time, goal pick, library category) flips to solid Espresso Ink with Warm Ground text (15:1). Selection is shown by inverting, not by an orange ring.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Dark Rule",
+        "body": "The dark theme mirrors the light one with warm brown-blacks (ground #171411, cards #221e1a, fill #2c2722, sunk #1b1815). No blue or neutral greys in either theme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Work Rule",
+        "body": "JetBrains Mono is reserved for SQL, table names, column data and library entry names. Interface labels, buttons and headings are always Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shouted Button Rule",
+        "body": "Buttons and tabs speak in short uppercase words, weight 800, tracked 0.06-0.07em. Headings and body text are never uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heavy Heads Rule",
+        "body": "Headings are weight 800 with negative tracking that grows with size (-0.015em to -0.04em); body text never goes below weight 500.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Border Card Rule",
+        "body": "Cards never carry a stroke; they are separated by shadow and the ground colour. Controls and wells carry no stroke either; the only ring in the system is the 2px orange focus ring.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Lift On Intent Rule",
+        "body": "Cards rest on the Card shadow and move to Pop with a 2px rise only on hover; on touch devices they stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep orange for pressable or active things: Button Orange (#d4430c) for filled buttons with text, Action Orange (#ff5a1f) for bars, rings, dots, ticks and focus outlines.",
+      "Do put content in white cards (16px radius, Card shadow, no border) on the Warm Ground (#f6f1ea).",
+      "Do fill secondary controls (buttons, chips, choices, fields) with Oat Fill (#efe7dc), stepping to Oat Press (#e6dccd) on hover.",
+      "Do show a selected choice as solid Espresso Ink (#1f1b16) with Warm Ground (#f6f1ea) text.",
+      "Do write button and tab labels as short uppercase words, weight 800, tracked 0.06-0.07em.",
+      "Do show focus with a 2px Action Orange ring.",
+      "Do use JetBrains Mono for SQL, table data and entry names, and Figtree for everything else.",
+      "Do give every button and pressable card the soft press (scale .97 to .985) and keep motion inside `prefers-reduced-motion: no-preference`.",
+      "Do keep touch targets at 44px or more and primary actions at 48px or more.",
+      "Do mirror every light token in the warm dark theme."
+    ],
+    "donts": [
+      "Don't use orange for headings, static numbers, icons that do nothing, or decoration.",
+      "Don't put white text on Action Orange (#ff5a1f); it fails contrast.",
+      "Don't draw borders around cards or outline rings around controls and wells, or use cool or blue-grey neutrals in either theme.",
+      "Don't mark a selected choice with an orange ring or apricot tint; selection inverts to ink.",
+      "Don't bring back the cool grey dev-tool look or the sticky-note look this world replaced.",
+      "Don't use monospace for interface labels or buttons.",
+      "Don't add a second accent colour; status green, red and amber appear only as feedback, always paired with their own pale tint."
+    ]
+  }
+}
