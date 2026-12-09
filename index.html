@@ -796,7 +796,7 @@ dialog:has(.concept){max-width:680px}
       </div>
     </div>
     <div class="lvlchip" id="lvlChip" title="Your level"><i class="lvl" id="lvlBadge"><b id="lvlNum">1</b></i><span class="lvltxt"><b id="rank">Intern</b><small id="lvlXp">0 XP</small></span></div>
-    <div class="stats"><span class="flame" id="flame" title="Streak: reports in a row without a mistake" aria-label="Streak"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c.6 3.6 2.8 5.7 4.6 7.7C18.6 10.9 20.5 13.3 20.5 17A8.5 8.5 0 0 1 12 27a8.5 8.5 0 0 1-8.5-8.5c0-2.8 1.1-4.9 2.7-6.6.2 1.9 1.1 3.3 2.4 4C8.4 11.5 9.6 5.5 12 1z"/></svg><b id="streak">0</b></span></div>
+    <div class="stats"><span class="flame" id="flame" title="Day streak" aria-label="Day streak"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c.6 3.6 2.8 5.7 4.6 7.7C18.6 10.9 20.5 13.3 20.5 17A8.5 8.5 0 0 1 12 27a8.5 8.5 0 0 1-8.5-8.5c0-2.8 1.1-4.9 2.7-6.6.2 1.9 1.1 3.3 2.4 4C8.4 11.5 9.6 5.5 12 1z"/></svg><b id="streak">0</b></span></div>
     <div class="dd" id="profileDd">
       <button class="icon" id="profileBtn" aria-label="Profile and settings" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu" title="Profile">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
@@ -1302,8 +1302,10 @@ function persistLocal(){ try{ localStorage.setItem("sqlgame", JSON.stringify({po
 function renderStats(){
   renderAdmin(); renderLevels();
   const lp = levelProgress(points);
-  { const f = $("flame"), was = +$("streak").textContent; $("streak").textContent = streak; f.classList.toggle("on", streak > 0);
-    if(streak > was){ f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); } }
+  // header flame = day streak (any mode counts); lit once today's first task is solved
+  { const f = $("flame"), ds = dayStreakNow(), was = +$("streak").textContent; $("streak").textContent = ds; f.classList.toggle("on", stats.lastDay === today());
+    f.title = stats.lastDay === today() ? `${ds}-day streak. Today counts.` : ds ? `${ds}-day streak. Solve a task today to keep it.` : "Solve a task to start a streak";
+    if(ds > was){ f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); } }
   $("rank").textContent = rankOf(points); $("lvlNum").textContent = lp.level;
   setVar($("lvlBadge"), "--p", Math.round(100 * lp.frac));
   $("lvlXp").textContent = `${points} XP  ·  ${lp.next - points} to level ${lp.level + 1}`;
