@@ -1069,7 +1069,7 @@ WHERE city = 'Austin';</pre>
       <button data-goal="100" aria-pressed="false">Serious · 100</button>
     </div>
     <button class="srow swrow" id="accTheme" role="switch" aria-checked="false"><div><b>Dark mode</b><span>Easier on the eyes in the evening</span></div><i class="sw2" aria-hidden="true"></i></button>
-    <button class="srow swrow" id="accSound" role="switch" aria-checked="true"><div><b>Sounds</b><span>A short chime when your boss writes</span></div><i class="sw2" aria-hidden="true"></i></button>
+    <button class="srow swrow" id="accSound" role="switch" aria-checked="true"><div><b>Sounds</b><span>Button clicks and a chime when your boss writes</span></div><i class="sw2" aria-hidden="true"></i></button>
     <div id="accOut" hidden>
       <h3>Account</h3>
       <p class="tnote" id="accSync"></p>
@@ -1315,7 +1315,7 @@ function renderStats(){
 }
 
 // --- sound: a short chime when a chat message arrives (synthesized, no audio file) ---
-let audioCtx = null, lastChime = 0;
+let audioCtx = null, lastChime = -1;
 function soundOn(){ try{ return localStorage.getItem("sqlgame-sound") !== "off"; }catch(e){ return true; } }
 function unlockAudio(){
   const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
@@ -1335,6 +1335,31 @@ function chime(){
     o.connect(g).connect(audioCtx.destination); o.start(now + t); o.stop(now + t + 0.5);
   });
 }
+// button click: a soft, short "tock" (filtered noise tick + low sine body), synthesized like the chime
+let clickNoise = null, lastClick = -1;
+function clickSound(){
+  if(!soundOn() || !audioCtx) return;
+  if(audioCtx.state === "suspended"){ audioCtx.resume().then(() => { if(audioCtx.state === "running") clickSound(); }).catch(() => {}); return; }
+  if(audioCtx.state !== "running") return;
+  const now = audioCtx.currentTime; if(now - lastClick < 0.04) return; lastClick = now;
+  if(!clickNoise){
+    clickNoise = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * 0.03), audioCtx.sampleRate);
+    const d = clickNoise.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = (Math.random()*2 - 1) * Math.pow(1 - i/d.length, 4);
+  }
+  const n = audioCtx.createBufferSource(), f = audioCtx.createBiquadFilter(), ng = audioCtx.createGain();
+  n.buffer = clickNoise; f.type = "bandpass"; f.frequency.value = 3200; f.Q.value = 1.2; ng.gain.value = 0.10;
+  n.connect(f).connect(ng).connect(audioCtx.destination); n.start(now);
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(320, now); o.frequency.exponentialRampToValueAtTime(150, now + 0.06);
+  g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.16, now + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+  o.connect(g).connect(audioCtx.destination); o.start(now); o.stop(now + 0.1);
+}
+document.addEventListener("pointerdown", e => {
+  if(e.button > 0) return;
+  const b = e.target.closest && e.target.closest('button,[role="switch"],[role="tab"],.mode,.cproj,.citem,.lib-item,.chip');
+  if(!b || b.disabled || b.getAttribute("aria-disabled") === "true") return;
+  clickSound();
+}, { passive:true });
 function renderSound(){ $("accSound").setAttribute("aria-checked", String(soundOn())); }
 
 // --- chat: messages are queued; when the boss sends several in a row, a typing bubble and a short pause sit between them ---
