@@ -1,0 +1,18 @@
+{
+  "name": "report-due-yesterday-app",
+  "private": true,
+  "description": "iOS app wrapper (Capacitor) for Report Due Yesterday. Build: npm run build, then open ios/App in Xcode.",
+  "scripts": {
+    "build": "python3 build_www.py && npx cap sync ios",
+    "open": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@supabase/supabase-js": "^2.45.4",
+    "codemirror": "^5.65.16",
+    "geist": "^1.9.2",
+    "sql.js": "^1.8.0"
+  }
+}
