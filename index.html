@@ -783,7 +783,7 @@ dialog:has(.concept){max-width:680px}
 .hm-stat{justify-self:start;margin-top:12px;padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--ink2);font-size:.74rem;font-weight:600;font-variant-numeric:tabular-nums}
 
 /* awards */
-.hm-awards{display:grid;gap:14px}
+.hm-awards{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:18px}
 .hm-awards-h{display:flex;align-items:center;gap:10px}
 .hm-awards-h b{font-family:var(--mono);font-size:.86rem;font-weight:500;color:var(--ink2)}
 .hm-awards-h .btn{margin-left:auto;min-height:34px;padding:6px 12px;font-size:.72rem}
@@ -799,8 +799,7 @@ dialog:has(.concept){max-width:680px}
 
 @media (min-width:960px){
   .hm-grid{grid-template-columns:clamp(330px,30vw,420px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-items:stretch}
-  .hm-profile{grid-column:1;grid-row:1}
-  .hm-awards{grid-column:1;grid-row:2;align-content:start}
+  .hm-profile{grid-column:1;grid-row:1 / 3}
   .hm-main{grid-column:2;grid-row:1 / 3;gap:20px;grid-template-rows:auto 1fr}
   .hm-modes{gap:20px}
   #intro .hm-career{grid-template-rows:auto auto auto 1fr auto auto;padding:30px}
@@ -819,7 +818,6 @@ dialog:has(.concept){max-width:680px}
 }
 @media (max-width:959px){
   .hm-main{order:2}
-  .hm-awards{order:3}
 }
 @media (max-width:959px) and (min-width:701px){
   .hm-badges{grid-template-columns:repeat(8,minmax(0,1fr))}
@@ -880,6 +878,18 @@ dialog:has(.concept){max-width:680px}
 #intro .hm-modes .mode .d{min-height:2.9em}
 @media (max-width:959px){ .hm-track{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))} }
 @media (max-width:700px){ #intro .hm-modes .mode .d{min-height:0} .hm-track{display:none} }
+
+/* the stats panel has its own tint so it reads apart from the mode cards */
+:root{--panel:#e4e9de;--panel-line:#d3d9cc}
+:root[data-theme=dark]{--panel:#1d2a22;--panel-line:#2b3a30}
+#intro .hm-profile{background:var(--panel);box-shadow:none;--surface:var(--fill2);--sunk:var(--card);--line:var(--panel-line)}
+:root[data-theme=dark] #intro .hm-profile{--fill2:#2f4136}
+.hm-who{flex-wrap:nowrap}
+.hm-id{flex:1}
+.hm-streak{display:flex;align-items:center;gap:8px;flex:none;font-size:.74rem;font-weight:500;line-height:1.15;color:var(--ink2)}
+.hm-streak .flame{width:46px;height:54px}
+.hm-streak .flame b{font-size:1.2rem;margin-top:13px}
+@media (max-width:700px){ .hm-streak .flame{width:34px;height:40px} .hm-streak .flame b{font-size:.9rem;margin-top:9px} }
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
@@ -1066,6 +1076,7 @@ WHERE city = 'Austin';</pre>
         <div class="hm-who">
           <i class="lvl big" id="hBadge"><b id="hLvlNum">1</b></i>
           <div class="hm-id"><span id="hName">analyst</span><b id="hRank">Level 1 · Intern</b></div>
+          <div class="hm-streak" id="hStreakBox" title="Day streak"><span class="flame" id="hFlame"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c.6 3.6 2.8 5.7 4.6 7.7C18.6 10.9 20.5 13.3 20.5 17A8.5 8.5 0 0 1 12 27a8.5 8.5 0 0 1-8.5-8.5c0-2.8 1.1-4.9 2.7-6.6.2 1.9 1.1 3.3 2.4 4C8.4 11.5 9.6 5.5 12 1z"/></svg><b id="hStreak">0</b></span><span>day<br>streak</span></div>
         </div>
         <div class="hm-xp"><div class="bar lvlbar"><i id="hLvlFill"></i></div><span id="hXp">0 XP</span></div>
         <div class="hm-skills"><div class="hm-skills-h"><span class="hm-lab">Skills</span><span id="hSkillSum"></span></div><div id="hSkills"></div></div>
@@ -1073,11 +1084,11 @@ WHERE city = 'Austin';</pre>
           <div class="goal-top"><span>Daily goal</span><span id="hGoalText"></span></div>
           <div class="bar"><i id="hGoalFill"></i></div>
         </div>
-      </section>
-      <section class="hm-card hm-awards" aria-labelledby="hAwardsTitle">
+      <div class="hm-awards" role="group" aria-labelledby="hAwardsTitle">
         <div class="hm-awards-h"><span class="hm-lab" id="hAwardsTitle">Awards</span><b id="hAwardCount">0 / 0</b><button class="btn ghost" id="homeAwards" type="button">See all</button></div>
         <div class="hm-badges" id="hBadges"></div>
         <p class="hm-next" id="hNext"></p>
+      </div>
       </section>
       <div class="hm-main">
         <button class="mode hm-career" data-mode="career" disabled>
@@ -2441,6 +2452,7 @@ function renderMenu(){
   $("hName").textContent = displayName();
   $("hRank").textContent = `Level ${lp.level}  ·  ${rankOf(points)}`; $("hLvlNum").textContent = lp.level; setVar($("hBadge"), "--p", Math.round(100 * lp.frac));
   $("hXp").textContent = `${points} XP  ·  ${lp.next - points} to level ${lp.level + 1}`; $("hLvlFill").style.width = Math.round(100 * lp.frac) + "%";
+  { const ds = dayStreakNow(); $("hStreak").textContent = ds; $("hFlame").classList.toggle("on", stats.lastDay === today()); $("hStreakBox").setAttribute("aria-label", `${ds}-day streak`); }
   $("hGoalText").textContent = `${Math.min(xp, goal)} / ${goal} XP today`;
   $("hGoalFill").style.width = Math.min(100, Math.round(100*xp/goal)) + "%";
   document.querySelectorAll("[data-goal]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.goal===goal)));
