@@ -90,11 +90,11 @@ typography:
     lineHeight: 1.5
     fontFeature: "tnum"
 rounded:
-  sm: "8px"
-  md: "12px"
-  lg: "16px"
-  sheet: "20px"
-  panel: "24px"
+  sm: "5px"
+  md: "7px"
+  lg: "10px"
+  sheet: "12px"
+  panel: "12px"
   pill: "999px"
 spacing:
   xs: "4px"
@@ -217,7 +217,7 @@ This world replaced an earlier cool-grey dev-tool look and a sticky-note look; b
 - Geist for all interface text, Geist Mono only for code and data.
 - Filled controls, no outline rings: oat fills for secondary controls, ink fill for the selected choice.
 - Uppercase, heavy, tracked labels on buttons and tabs.
-- Rounded, friendly geometry: 12px controls, 16px cards, pill chips, speech-bubble corners on boss messages.
+- Crisp, lightly rounded geometry: 7px controls, 10px cards, 12px dialogs, pill chips, speech-bubble corners (3px/10px) on boss messages.
 - Soft spring press on every pressable surface.
 
 ## Colors
@@ -276,11 +276,11 @@ A warm, low-chroma neutral family carries the whole interface; a single saturate
 - **Data** (Geist Mono 400, 0.84rem, tabular numbers): result tables; table previews drop to 0.74rem. The library entry name uses mono 600 at 1.9rem as its headline.
 
 ### Named Rules
-**The Mono Means Work Rule.** Geist Mono is reserved for SQL, table names, column data and library entry names. Interface labels, buttons and headings are always Geist.
+**The Mono Means Work Rule.** Geist Mono is reserved for SQL, table names, column data, library entry names and bare numbers (level, streak, score, timer). Any line that reads as a sentence or a tag list (meta lines, task-of-the-day tags, XP captions) stays in Geist with tabular figures. Interface labels, buttons and headings are always Geist.
 
 **The Shouted Button Rule.** Buttons and tabs speak in short uppercase words, weight 800, tracked 0.06-0.07em. Headings and body text are never uppercase.
 
-**The Heavy Heads Rule.** Headings are weight 800 with negative tracking that grows with size (-0.015em to -0.04em); body text never goes below weight 500.
+**The Heavy Heads Rule.** Headings are weight 800 with negative tracking that grows with size (-0.015em to -0.04em); body text is weight 400.
 
 ## Layout
 
@@ -381,3 +381,15 @@ Pill track in Sand Line with a white knob; on, the track is Action Orange and th
 - **Don't** bring back the cool grey dev-tool look or the sticky-note look this world replaced.
 - **Don't** use monospace for interface labels or buttons.
 - **Don't** add a second accent colour; status green, red and amber appear only as feedback, always paired with their own pale tint.
+
+
+## Text hierarchy (2026-12 update)
+
+Four tiers, kept apart by weight, size and colour together:
+1. **Titles** (screen titles, card titles, mode names): ink, 700-800, negative tracking.
+2. **Content** (boss messages, task text, results): ink, 400-500, 0.9-0.95rem.
+3. **Supporting copy** (mode descriptions, definitions): ink2, 400.
+4. **Meta** (tags, counts, captions, "who" lines): muted, 400, 0.72-0.8rem.
+Panel labels ("Messages from your boss", "Your query", the tables panel title) are small uppercase muted labels (0.72rem, 600, 0.08em tracking), so the content inside the panel outranks its label.
+
+Radius scale is now 5 / 7 / 10 / 12px (small marks / controls / cards / dialogs) plus pill. Values above in this file that still name 12-16px for controls and cards are superseded by this scale.
