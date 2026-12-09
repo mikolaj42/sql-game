@@ -162,7 +162,15 @@ main > section:nth-of-type(2){grid-column:2;grid-row:1 / span 2}
 .msg.ok .who{color:var(--ok)}
 .msg.bad .who{color:var(--bad)}
 @media (prefers-reduced-motion:no-preference){.msg{animation:msgin .35s var(--ease)}@keyframes msgin{from{opacity:0;transform:translateY(6px)}}}
-.typing{color:var(--muted);font-size:.88rem;padding-left:4px}
+.msg-typing{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;padding:14px 16px;border-radius:4px 18px 18px 18px;background:var(--surface)}
+.msg-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.45}
+@media (prefers-reduced-motion:no-preference){
+  .msg-typing{animation:msgin .25s var(--ease)}
+  .msg-typing i{animation:dot 1.2s ease-in-out infinite}
+  .msg-typing i:nth-child(2){animation-delay:.15s}
+  .msg-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+}
 details{margin-top:20px;font-size:.88rem}
 summary{cursor:pointer;color:var(--ink2);font-weight:600}
 summary:hover{color:var(--ink)}
@@ -1300,14 +1308,39 @@ function chime(){
 }
 function renderSound(){ $("accSound").setAttribute("aria-checked", String(soundOn())); }
 
-// --- chat ---
-function say(text, cls="boss", who="Boss"){
-  const d = document.createElement("div"); d.className = "msg "+cls;
-  const w = document.createElement("span"); w.className = "who"; w.textContent = who;
-  d.append(w, document.createTextNode(text)); $("feed").append(d);
+// --- chat: messages are queued; when the boss sends several in a row, a typing bubble and a short pause sit between them ---
+const chat = { q: [], busy: false, gen: 0, last: 0 };
+const BURST_MS = 2500;
+function typingDelay(text){ return Math.max(650, Math.min(1600, 350 + String(text).length * 14)); }
+function say(text, cls="boss", who="Boss", opts={}){ chat.q.push({ text, cls, who, opts }); pumpChat(); }
+function clearFeed(){ chat.gen++; chat.q = []; chat.busy = false; $("feed").replaceChildren(); }
+function showTypingBubble(){
+  const t = document.createElement("div"); t.className = "msg-typing"; t.setAttribute("aria-label", "Boss is typing");
+  t.innerHTML = "<i></i><i></i><i></i>"; $("feed").append(t); $("feed").scrollTop = $("feed").scrollHeight; return t;
+}
+function renderMsg(m){
+  const d = document.createElement("div"); d.className = "msg "+m.cls;
+  const w = document.createElement("span"); w.className = "who"; w.textContent = m.who;
+  d.append(w, document.createTextNode(m.text)); $("feed").append(d);
   $("feed").scrollTop = $("feed").scrollHeight;
   if(isPhone() && $("work").dataset.tab !== "boss") $("bossDot").hidden = false;
-  chime();
+  chime(); chat.last = Date.now();
+}
+function pumpChat(){
+  if(chat.busy || !chat.q.length) return;
+  const m = chat.q.shift(), gen = chat.gen;
+  const burst = Date.now() - chat.last < BURST_MS;
+  const wait = m.opts.typing != null ? m.opts.typing : (burst ? typingDelay(m.text) : 0);
+  const show = () => {
+    if(gen !== chat.gen) return;
+    const ok = !m.opts.valid || m.opts.valid();
+    if(ok){ renderMsg(m); if(m.opts.onShow) m.opts.onShow(); }
+    chat.busy = false; pumpChat();
+  };
+  if(!wait) return show();
+  chat.busy = true;
+  const bubble = showTypingBubble();
+  setTimeout(() => { bubble.remove(); show(); }, wait);
 }
 const PREVIEW_ROWS = 5;
 function renderDataPanel(el){
@@ -1363,10 +1396,8 @@ function nextTask(forced, delay = 900){
   }
   current = t; hintUsed = false; wrong = 0; applyDb(); prepareInput(t); if(isPhone()) setTab("query");
   $("taskBar").hidden = false; $("taskText").textContent = "Boss is typing…";
-  const typing = document.createElement("div"); typing.className = "typing"; typing.textContent = "Boss is typing…";
-  $("feed").append(typing); $("feed").scrollTop = $("feed").scrollHeight;
   const tok = ++taskToken;
-  setTimeout(() => { typing.remove(); if(tok!==taskToken) return; say(current.text, "task"); $("taskText").textContent = current.text; if(mode==="endless") startTimer(); }, delay);
+  say(current.text, "task", "Boss", { typing: delay, valid: () => tok === taskToken, onShow: () => { $("taskText").textContent = current.text; if(mode==="endless") startTimer(); } });
 }
 
 // --- SQL engine ---
@@ -1572,7 +1603,7 @@ function careerShow(which){
   resetViews(); mode = "career";
   document.body.classList.add("pathmode", "careermap");
   $("careerView").hidden = false; $("careerBoard").hidden = which !== "board"; $("careerReport").hidden = which !== "report";
-  $("feed").replaceChildren();
+  clearFeed();
 }
 function showBoard(){
   careerShow("board");
@@ -1660,7 +1691,7 @@ function beginItem(p, it, t){
   resetViews(); mode = "career";
   document.body.classList.add("pathmode", "lesson");
   $("lessonBar").hidden = false; $("lessonReview").hidden = !it.c; $("skip").textContent = "Show answer";
-  $("feed").replaceChildren(); cm.setValue(""); $("result").hidden = true; setStatus("");
+  clearFeed(); cm.setValue(""); $("result").hidden = true; setStatus("");
   careerRun = { pid: p.id, key: itemKey(p, it), it, mistakes: 0, peeked: false, done: false };
   updateCareerBar(p);
   say(it.b, "boss", BOSS.name);
@@ -1804,7 +1835,7 @@ function libOpen(name){
 function libShow(){
   resetViews(); mode = "library";
   document.body.classList.add("pathmode", "librarymap");
-  $("libraryView").hidden = false; $("feed").replaceChildren();
+  $("libraryView").hidden = false; clearFeed();
   if(!libByName[libSel]) libSel = LIBRARY[0].n;
   renderLibCats(); renderLibList(); renderLibDetail(); $("lib").classList.remove("open");
 }
@@ -2262,7 +2293,7 @@ function renderMenu(){
   document.querySelectorAll("[data-mode]").forEach(b => { b.disabled = !sqlReady; b.setAttribute("aria-pressed", String(b.dataset.mode===menuMode)); });
 }
 function startFreeplay(){
-  mode = "classic"; resetViews(); $("feed").replaceChildren();
+  mode = "classic"; resetViews(); clearFeed();
   say(points ? "Welcome back. Your desk is just as you left it. New requests are coming in." : "Hi, welcome to the analytics team. I'll send you report requests. Type your query on the right and submit it.");
   setTimeout(nextTask, 700);
 }
@@ -2292,7 +2323,7 @@ function updateRunInfo(){ $("runInfo").textContent = `${LEVEL_NAMES[level]} · $
 function startEndless(){
   resetViews(); mode = "endless"; document.body.classList.add("endless");
   eRun = { alive:true, live:false, count:0, bag:[], deadline:0, timerId:null };
-  $("feed").replaceChildren(); cm.setValue(""); $("result").hidden = true; setStatus("");
+  clearFeed(); cm.setValue(""); $("result").hidden = true; setStatus("");
   $("timer").hidden = false; $("timeBar").style.width = "100%"; $("timeLeft").textContent = fmtTime(eTime); $("timer").classList.remove("low");
   updateRunInfo();
   say(`Endless mode. You get ${fmtTime(eTime)} for every request. One wrong report or a timeout and we are done. Here we go.`);
