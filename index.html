@@ -1036,6 +1036,7 @@ WHERE city = 'Austin';</pre>
       <button data-goal="100" aria-pressed="false">Serious · 100</button>
     </div>
     <button class="srow swrow" id="accTheme" role="switch" aria-checked="false"><div><b>Dark mode</b><span>Easier on the eyes in the evening</span></div><i class="sw2" aria-hidden="true"></i></button>
+    <button class="srow swrow" id="accSound" role="switch" aria-checked="true"><div><b>Sounds</b><span>A short chime when your boss writes</span></div><i class="sw2" aria-hidden="true"></i></button>
     <div id="accOut" hidden>
       <h3>Account</h3>
       <p class="tnote" id="accSync"></p>
@@ -1276,6 +1277,29 @@ function renderStats(){
   renderTrophies(); renderDaily(); renderMenu();
 }
 
+// --- sound: a short chime when a chat message arrives (synthesized, no audio file) ---
+let audioCtx = null, lastChime = 0;
+function soundOn(){ try{ return localStorage.getItem("sqlgame-sound") !== "off"; }catch(e){ return true; } }
+function unlockAudio(){
+  const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+  if(!audioCtx){ try{ audioCtx = new AC(); }catch(e){ return; } }
+  if(audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+}
+["pointerdown","keydown","touchend"].forEach(ev => document.addEventListener(ev, unlockAudio, { passive:true }));
+function chime(){
+  if(!soundOn() || !audioCtx || audioCtx.state !== "running") return;
+  const now = audioCtx.currentTime; if(now - lastChime < 0.6) return; lastChime = now;
+  [[659.25, 0], [987.77, 0.09]].forEach(([f, t]) => {
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, now + t);
+    g.gain.exponentialRampToValueAtTime(0.12, now + t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.45);
+    o.connect(g).connect(audioCtx.destination); o.start(now + t); o.stop(now + t + 0.5);
+  });
+}
+function renderSound(){ $("accSound").setAttribute("aria-checked", String(soundOn())); }
+
 // --- chat ---
 function say(text, cls="boss", who="Boss"){
   const d = document.createElement("div"); d.className = "msg "+cls;
@@ -1283,6 +1307,7 @@ function say(text, cls="boss", who="Boss"){
   d.append(w, document.createTextNode(text)); $("feed").append(d);
   $("feed").scrollTop = $("feed").scrollHeight;
   if(isPhone() && $("work").dataset.tab !== "boss") $("bossDot").hidden = false;
+  chime();
 }
 const PREVIEW_ROWS = 5;
 function renderDataPanel(el){
@@ -2136,6 +2161,8 @@ function applyGate(){
 $("menuAccount").onclick = () => { toggleProfile(false); showAccount(); };
 $("accClose").onclick = () => $("account").close();
 $("accTheme").onclick = () => setTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
+$("accSound").onclick = () => { try{ localStorage.setItem("sqlgame-sound", soundOn() ? "off" : "on"); }catch(e){} renderSound(); if(soundOn()){ unlockAudio(); setTimeout(chime, 50); } };
+renderSound();
 if(sb){
   $("accUserBtn").onclick = () => { $("accUserForm").hidden = false; $("accUserBtn").hidden = true; $("accUserInput").value = (profile && profile.username) || ""; $("accUserHint").textContent = ""; $("accUserHint").className = "uhint"; if($("accUserInput").focus) $("accUserInput").focus(); };
   $("accUserCancel").onclick = () => { $("accUserForm").hidden = true; $("accUserBtn").hidden = false; };
