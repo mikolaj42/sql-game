@@ -466,7 +466,7 @@ body.careermap main,body.librarymap main,body.pathmap main{display:none}
 .cproj.current .cnum{background:var(--btn);color:var(--act-ink)}
 .cproj.done .cnum{background:var(--note);color:var(--note-ink)}
 .cnum svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.cproj.locked .cnum{background:var(--fill2)}
+.cproj.locked .cnum{background:var(--fill2);color:var(--muted)}
 .cproj.locked .cnum svg{stroke-width:2;width:28px;height:28px}
 .chead{margin:8px 0 20px;display:flex;flex-direction:column}
 .ceyebrow{order:2;color:var(--muted);font-size:.92rem;font-weight:600;margin:0 0 12px}
@@ -762,7 +762,7 @@ dialog:has(.concept){max-width:680px}
 .hm-goal .goalpick{margin-top:12px}
 
 /* career hero */
-#intro .hm-career{display:grid;grid-template-columns:1fr auto;grid-template-areas:"eye eye" "title title" "desc desc" "track track" "chap chap" "prog cta";column-gap:20px;row-gap:6px;padding:26px 26px 22px;background:var(--card);text-align:left}
+#intro .hm-career{display:grid;grid-template-columns:1fr auto;grid-template-areas:"title title" "desc desc" "track track" "chap chap" "prog cta";column-gap:20px;row-gap:6px;padding:26px 26px 22px;background:var(--card);text-align:left}
 .hm-career .hm-eyebrow{grid-area:eye;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--act)}
 #intro .hm-career > b{grid-area:title;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin:2px 0 4px}
 #intro .hm-career .d{grid-area:desc;font-size:1rem;color:var(--ink2);max-width:52ch}
@@ -801,7 +801,7 @@ dialog:has(.concept){max-width:680px}
   .hm-profile{grid-column:1;grid-row:1 / 3}
   .hm-main{grid-column:2;grid-row:1 / 3;gap:20px;grid-template-rows:auto 1fr}
   .hm-modes{gap:20px}
-  #intro .hm-career{grid-template-rows:auto auto auto 1fr auto auto;padding:30px}
+  #intro .hm-career{grid-template-rows:auto auto 1fr auto auto;padding:30px}
   #intro .hm-career > b{font-size:clamp(2.6rem,3.4vw,3.6rem)}
   .hm-chapter{align-self:end}
   #intro .hm-modes .mode{grid-template-rows:1fr auto auto auto;padding:26px}
@@ -820,7 +820,7 @@ dialog:has(.concept){max-width:680px}
 }
 @media (max-width:959px) and (min-width:701px){
   .hm-badges{grid-template-columns:repeat(8,minmax(0,1fr))}
-  #hSavings{grid-template-columns:1fr 1fr;column-gap:20px}
+  #hSkills{grid-template-columns:1fr 1fr;column-gap:28px}
 }
 @media (max-width:700px){
   .home-wrap{padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 20px)}
@@ -837,7 +837,7 @@ dialog:has(.concept){max-width:680px}
   .hm-who .lvl.big{width:48px;height:48px}
   .hm-goal{padding-top:12px}
   .hm-goal .goalpick{margin-top:10px}
-  #intro .hm-career{padding:16px;grid-template-areas:"eye eye" "title title" "desc desc" "chap chap" "prog prog" "cta cta";row-gap:4px}
+  #intro .hm-career{padding:16px;grid-template-areas:"title title" "desc desc" "chap chap" "prog prog" "cta cta";row-gap:4px}
   #intro .hm-career > b{font-size:1.9rem}
   #intro .hm-career .d{font-size:.86rem}
   .hm-chapter{margin-top:8px;font-size:.8rem}
@@ -908,6 +908,50 @@ dialog:has(.concept){max-width:680px}
 .hm-sv.now i{background:var(--note);color:var(--btn)}
 .hm-sv.now i svg{fill:currentColor;stroke:none}
 @media (max-width:700px){ .hm-savings{display:none} .hm-balance{font-size:1.9rem !important} }
+
+/* Career account (balance + savings goals) on the Career board */
+.cbank{margin-top:20px;background:var(--panel);border-radius:var(--r);padding:20px 22px;display:grid;gap:18px;--line:var(--panel-line)}
+.cbank-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:end}
+.cbank-bal{display:grid;gap:2px}
+.cbank-lab{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cbank-bal b{font-family:var(--mono);font-size:2.2rem;font-weight:500;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
+.cbank-next{display:grid;gap:8px;padding-bottom:6px}
+.cbank-next .goal-top{margin:0}
+.cbank-next .goal-top span:first-child{font-weight:600}
+.cbank-next .bar{height:10px;background:var(--fill2)}
+.cbank-goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cgoal{position:relative;overflow:hidden;display:grid;grid-template-columns:20px 1fr;grid-template-rows:auto auto;column-gap:8px;row-gap:1px;align-items:center;padding:10px 10px 12px;border-radius:var(--rc);background:var(--sunk);color:var(--muted);font-size:.8rem}
+.cgoal i{grid-row:1 / 3;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--fill2)}
+.cgoal i svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cgoal span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cgoal small{font-family:var(--mono);font-size:.74rem;font-variant-numeric:tabular-nums}
+.cgoal em{position:absolute;left:0;bottom:0;height:3px;background:var(--act)}
+.cgoal.done{background:var(--note);color:var(--note-ink)}
+.cgoal.done i{background:var(--btn);color:var(--act-ink)}
+.cgoal.now{background:var(--card);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 2px var(--act)}
+.cgoal.now i{background:var(--note)}
+@media (max-width:900px){ .cbank-goals{grid-template-columns:repeat(2,minmax(0,1fr))} .cbank-top{grid-template-columns:1fr;gap:14px} }
+@media (max-width:700px){ .cbank{padding:14px;gap:14px;margin-top:14px} .cbank-bal b{font-size:1.8rem} .cgoal.done,.cgoal.far{display:none} }
+/* Freeplay card while Career is unfinished */
+#intro .mode.locked{opacity:1;cursor:not-allowed;background:var(--sunk);box-shadow:none}
+#intro .mode.locked b,#intro .mode.locked .d,#intro .mode.locked .micon{opacity:.55}
+
+/* desktop: the Career account sits in a side column next to the chapter list */
+@media (min-width:901px){
+  #careerBoard{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,25vw,380px);column-gap:clamp(20px,2vw,32px);align-items:start}
+  #careerBoard > .cboard-head{grid-column:1;grid-row:1}
+  #careerBoard > .cprojects{grid-column:1;grid-row:2}
+  #careerBoard > .cbank{grid-column:2;grid-row:1 / 3;position:sticky;top:88px;margin-top:0}   /* below the sticky header (68px) */
+  .cbank .cbank-top{grid-template-columns:1fr;gap:14px}
+  .cbank .cbank-goals{grid-template-columns:1fr;gap:6px}
+  .cbank .cgoal{grid-template-columns:20px 1fr auto;grid-template-rows:auto;padding:9px 10px}
+  .cbank .cgoal i{grid-row:auto}
+}
+
+.cboard-head h2{font-size:clamp(2.8rem,4vw,4rem);letter-spacing:-.045em;line-height:1;margin:4px 0 18px}
+@media (max-width:700px){ .cboard-head h2{font-size:2.3rem;margin-bottom:12px} }
+
+.cprojects-h{margin:4px 0 0;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
@@ -1092,14 +1136,10 @@ WHERE city = 'Austin';</pre>
     <div class="hm-grid">
       <section class="hm-card hm-profile" aria-label="Your progress">
         <div class="hm-who">
-          <div class="hm-id"><span class="hm-lab">Account balance</span><b class="hm-balance" id="hBalance">$0</b><span id="hName">analyst</span></div>
+          <div class="hm-id"><span class="hm-lab">Career account balance</span><b class="hm-balance" id="hBalance">$0</b><span id="hName">analyst</span></div>
           <div class="hm-streak" id="hStreakBox" title="Day streak"><span class="flame" id="hFlame"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c.6 3.6 2.8 5.7 4.6 7.7C18.6 10.9 20.5 13.3 20.5 17A8.5 8.5 0 0 1 12 27a8.5 8.5 0 0 1-8.5-8.5c0-2.8 1.1-4.9 2.7-6.6.2 1.9 1.1 3.3 2.4 4C8.4 11.5 9.6 5.5 12 1z"/></svg><b id="hStreak">0</b></span><span>day<br>streak</span></div>
         </div>
-        <div class="hm-target">
-          <div class="goal-top"><span id="hTargetName">Next goal</span><span id="hTargetText"></span></div>
-          <div class="bar"><i id="hTargetFill"></i></div>
-        </div>
-        <div class="hm-savings"><div class="hm-skills-h"><span class="hm-lab">Savings goals</span><span id="hSavedSum"></span></div><ol id="hSavings"></ol></div>
+        <div class="hm-skills"><div class="hm-skills-h"><span class="hm-lab">Skills</span><span id="hSkillSum"></span></div><div id="hSkills"></div></div>
         <div class="hm-goal">
           <div class="goal-top"><span>Daily goal</span><span id="hGoalText"></span></div>
           <div class="bar"><i id="hGoalFill"></i></div>
@@ -1112,7 +1152,6 @@ WHERE city = 'Austin';</pre>
       </section>
       <div class="hm-main">
         <button class="mode hm-career" data-mode="career" disabled>
-          <span class="hm-eyebrow">Story mode</span>
           <b>Career</b>
           <span class="d">Your story at OfficePlus: projects, lessons and a boss</span>
           <span class="hm-track" id="hTrack" aria-hidden="true"></span>
@@ -1316,6 +1355,8 @@ const SAVINGS = [   // "at" is in points; the first two match UNLOCK (HR and Lib
   { at:2250, name:"House deposit" },
   { at:5000, name:"Financial freedom" }
 ];
+const careerFinished = () => PROJECTS.every(projDone);
+const freeplayOpen = () => adminMode || careerFinished();
 const goalsReached = p => SAVINGS.filter(g => (p || 0) >= g.at).length;
 const nextSaving = p => SAVINGS.find(g => (p || 0) < g.at) || null;
 function savingsNote(p0, p1){
@@ -1808,21 +1849,43 @@ function showBoard(){
   careerShow("board");
   const box = $("careerBoard"); box.replaceChildren();
   const head = cel("div", "cboard-head");
-  head.append(cel("h2", null, "Career"), cel("p", "cboard-sub", `Your story at OfficePlus. Finish each project by ticking every line of its report. ${careerDone()} of ${careerItems()} lines done.`));
+  head.append(cel("h2", null, "Career"));
   const bar = cel("div", "bar"), fill = cel("i"); fill.style.width = Math.round(100 * careerDone() / careerItems()) + "%"; bar.append(fill); head.append(bar);
   const list = cel("div", "cprojects");
+  list.append(cel("h3", "cprojects-h", "Projects"));
   PROJECTS.forEach((p, i) => {
     const st = projState(i), n = projDoneCount(p), b = cel("button", "cproj " + st);
     b.type = "button"; b.disabled = st === "locked";
-    const num = cel("span", "cnum"); if(st === "done") num.innerHTML = CHECK_SVG; else if(st === "locked") num.innerHTML = LOCK_SVG; else num.textContent = String(i + 1);
+    const num = cel("span", "cnum"); if(st === "done") num.innerHTML = CHECK_SVG; else num.textContent = String(i + 1);   // locked chapters show their number too; the grey colours say they are locked
     const mid = cel("span", "cmid"), pb = cel("div", "bar"), pf = cel("i"); pf.style.width = Math.round(100 * n / p.items.length) + "%"; pb.append(pf);
     mid.append(cel("b", null, p.title), cel("small", null, p.sub), pb);
     b.append(num, mid, cel("span", "cprog", Math.round(100 * n / p.items.length) + "%"));
     b.onclick = () => showReport(p.id);
     list.append(b);
   });
-  box.append(head, list);
+  box.append(head, careerBank(), list);
   if(box.scrollIntoView && document.querySelector){ const cur = document.querySelector(".cproj.current"); if(cur && cur.scrollIntoView) cur.scrollIntoView({ block:"nearest" }); }
+}
+// Career account: balance and savings goals (shown on the Career board)
+function careerBank(){
+  const nx = nextSaving(points), i = SAVINGS.indexOf(nx), from = i > 0 ? SAVINGS[i - 1].at : 0;
+  const card = cel("section", "cbank"), top = cel("div", "cbank-top"), bal = cel("div", "cbank-bal");
+  card.setAttribute("aria-label", "Career account");
+  bal.append(cel("span", "cbank-lab", "Account balance"), cel("b", null, cash(points)));
+  const tgt = cel("div", "cbank-next"), row = cel("div", "goal-top"), bar = cel("div", "bar"), f = cel("i");
+  row.append(cel("span", null, nx ? `Next goal: ${nx.name}` : "Every savings goal reached"), cel("span", null, nx ? `${cash(points)} / ${cash(nx.at)}` : `${SAVINGS.length} of ${SAVINGS.length}`));
+  f.style.width = (nx ? Math.round(100 * (points - from) / (nx.at - from)) : 100) + "%"; bar.append(f); tgt.append(row, bar);
+  top.append(bal, tgt);
+  const goals = cel("ol", "cbank-goals");
+  SAVINGS.forEach((g, k) => {
+    const st = points >= g.at ? "done" : g === nx ? "now" : "todo", li = cel("li", "cgoal " + st + (st === "todo" && k > i + 3 ? " far" : "")), ic = cel("i");
+    if(st === "done") ic.innerHTML = CHECK_SVG;
+    li.append(ic, cel("span", null, g.name), cel("small", null, cash(g.at)));
+    if(st === "now"){ const gb = cel("em"); gb.style.width = Math.round(100 * (points - from) / (g.at - from)) + "%"; li.append(gb); }
+    goals.append(li);
+  });
+  card.append(top, goals);
+  return card;
 }
 function showReport(pid, banner){
   const p = careerP(pid); if(!p) return showBoard();
@@ -2478,16 +2541,6 @@ function renderMenu(){
     $("homeSub").textContent = msg; $("homeSub").hidden = !msg; }
   $("hName").textContent = displayName() + "'s account";
   $("hBalance").textContent = cash(points);
-  { const nx = nextSaving(points), i = SAVINGS.indexOf(nx), from = i > 0 ? SAVINGS[i - 1].at : 0;
-    $("hTargetName").textContent = nx ? `Next goal: ${nx.name}` : "Every savings goal reached";
-    $("hTargetText").textContent = nx ? `${cash(points)} / ${cash(nx.at)}` : cash(points);
-    $("hTargetFill").style.width = (nx ? Math.round(100 * (points - from) / (nx.at - from)) : 100) + "%";
-    $("hSavedSum").textContent = `${goalsReached(points)} of ${SAVINGS.length} reached`;
-    $("hSavings").replaceChildren(...SAVINGS.map(g => {
-      const st = points >= g.at ? "done" : g === nx ? "now" : "todo", li = cel("li", "hm-sv " + st), ic = cel("i");
-      ic.innerHTML = st === "done" ? CHECK_SVG : st === "now" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>' : "";
-      li.append(ic, cel("span", null, g.name), cel("small", null, cash(g.at))); return li;
-    })); }
   { const ds = dayStreakNow(); $("hStreak").textContent = ds; $("hFlame").classList.toggle("on", stats.lastDay === today()); $("hStreakBox").setAttribute("aria-label", `${ds}-day streak`); }
   $("hGoalText").textContent = `${cash(Math.min(xp, goal))} / ${cash(goal)} earned today`;
   $("hGoalFill").style.width = Math.min(100, Math.round(100*xp/goal)) + "%";
@@ -2502,12 +2555,24 @@ function renderMenu(){
       c.append(cel("b", null, String(i + 1)), cel("small", null, q.title), f); return c;
     })); }
   $("mLibrary").textContent = `${LIBRARY.length} entries`;
-  $("mFreeplay").textContent = `${TASKS.filter(t => solved.has(tid(t))).length} solved`;
+  $("mFreeplay").textContent = freeplayOpen() ? `${TASKS.filter(t => solved.has(tid(t))).length} solved` : "After Career";
   $("mEndless").textContent = `Best run: ${best}`;
   $("bestInfo").textContent = `Your best run on ${LEVEL_NAMES[level]} with ${fmtTime(eTime)} per request: ${best}`;
   document.querySelectorAll("[data-time]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.time===eTime)));
-  document.querySelectorAll("[data-mode]").forEach(b => { b.disabled = !sqlReady; b.setAttribute("aria-pressed", String(b.dataset.mode===menuMode)); });
-  renderHomeAwards();
+  document.querySelectorAll("[data-mode]").forEach(b => { b.disabled = !sqlReady || (b.dataset.mode === "classic" && !freeplayOpen()); b.setAttribute("aria-pressed", String(b.dataset.mode===menuMode)); });
+  { const fb = document.querySelector('#intro [data-mode="classic"]'); fb.classList.toggle("locked", !freeplayOpen()); fb.title = freeplayOpen() ? "" : "Finish every Career chapter to unlock Freeplay"; }
+  renderHomeAwards(); renderHomeSkills();
+}
+// skills list on the menu: progress per SQL topic (Freeplay requests solved)
+function renderHomeSkills(){
+  let all = 0, done = 0;
+  $("hSkills").replaceChildren(...Object.entries(TOPICS).map(([k, v]) => {
+    const ts = TASKS.filter(t => t.topic === k), n = ts.filter(t => solved.has(tid(t))).length; all += ts.length; done += n;
+    const row = cel("div", "hm-skill"), bar = cel("span", "bar"), f = cel("i");
+    f.style.width = (ts.length ? Math.round(100 * n / ts.length) : 0) + "%"; bar.append(f);
+    row.append(cel("span", null, v.label), bar, cel("small", null, `${n}/${ts.length}`)); return row;
+  }));
+  $("hSkillSum").textContent = `${done} of ${all} requests`;
 }
 // awards strip on the menu: the latest unlocked awards, then the next ones to get
 function renderHomeAwards(){
@@ -2536,6 +2601,7 @@ function launchMode(m){
   $("intro").hidden = true;
   if(m==="career") return showBoard();
   if(m==="library") return libShow();
+  if(!freeplayOpen()){ $("intro").hidden = false; renderMenu(); return; }   // Freeplay opens once Career is finished
   startFreeplay();
 }
 function goHome(){ leaveToMenu(); }
