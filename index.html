@@ -952,6 +952,9 @@ dialog:has(.concept){max-width:680px}
 @media (max-width:700px){ .cboard-head h2{font-size:2.3rem;margin-bottom:12px} }
 
 .cprojects-h{margin:4px 0 0;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+
+.cbubble-typing{background:var(--card);box-shadow:var(--sh)}
+@media (prefers-reduced-motion:no-preference){ .cbubble-in{animation:msgin .35s var(--ease)} }
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
@@ -1806,7 +1809,7 @@ function addPoints(n){
 const xpToday = () => stats.xpDay===today() ? stats.xpToday : 0;
 const goalReached = () => xpToday() >= (stats.goal || 50);
 function resetViews(){
-  taskToken++; careerRun = null;
+  taskToken++; careerRun = null; storyToken++;
   document.body.classList.remove("endless","pathmode","careermap","librarymap","lesson");
   $("timer").hidden = true; $("lessonBar").hidden = true; $("libraryView").hidden = true; $("careerView").hidden = true; $("lessonReview").hidden = true;
   $("skip").textContent = "Skip task"; showWriteInput();
@@ -1887,6 +1890,7 @@ function careerBank(){
   card.append(top, goals);
   return card;
 }
+let storyToken = 0;   // bumped whenever a project report is (re)drawn, so an old typing animation stops
 function showReport(pid, banner){
   const p = careerP(pid); if(!p) return showBoard();
   careerShow("report");
@@ -1898,8 +1902,24 @@ function showReport(pid, banner){
   if(banner) box.append(cel("div", "cbanner", banner));
   const grid = cel("div", "cgrid"), story = cel("section", "cstory");
   const bubble = (who, text) => { const b = cel("div", "cbubble"); b.append(cel("span", "who", who), document.createTextNode(text)); return b; };
-  p.intro.forEach((t, i) => story.append(bubble(i === 0 ? `${BOSS.name}  ·  ${BOSS.role}` : BOSS.name, t)));
-  if(projDone(p)) story.append(bubble(BOSS.name, p.outro));
+  const lines = p.intro.map((t, i) => [i === 0 ? `${BOSS.name}  ·  ${BOSS.role}` : BOSS.name, t]);
+  if(projDone(p)) lines.push([BOSS.name, p.outro]);
+  // opening a project: the boss "types" each message like in the chat; coming back from a task shows them at once
+  const animate = !banner && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const tok = ++storyToken;
+  if(!animate) lines.forEach(([w, t]) => story.append(bubble(w, t)));
+  else {
+    const step = k => {
+      if(tok !== storyToken || k >= lines.length) return;
+      const typing = cel("div", "msg-typing cbubble-typing"); typing.setAttribute("aria-label", `${BOSS.name} is typing`);
+      typing.innerHTML = "<i></i><i></i><i></i>"; story.append(typing);
+      setTimeout(() => {
+        typing.remove(); if(tok !== storyToken) return; const b = bubble(...lines[k]); b.classList.add("cbubble-in"); story.append(b); chime();
+        setTimeout(() => step(k + 1), 350);
+      }, k === 0 ? 700 : typingDelay(lines[k][1]));
+    };
+    step(0);
+  }
   const list = cel("section", "cchecklist"), ol = cel("ol", "citems");
   list.append(cel("h3", null, p.report));
   p.items.forEach(it => {
