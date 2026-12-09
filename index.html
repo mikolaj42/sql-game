@@ -473,7 +473,7 @@ body.careermap main,body.librarymap main,body.pathmap main{display:none}
 .cproj small{display:block;color:var(--muted);font-size:.8rem;font-weight:400;margin-bottom:10px}
 .cproj .bar{height:6px}
 .cproj .cmid{align-self:center;padding:18px 0;min-width:0}
-.cproj .cprog{align-self:center;padding-right:20px;font-size:.8rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.cproj .cprog{align-self:center;padding-right:20px;min-width:calc(3.4em + 20px);text-align:right;justify-content:flex-end;font-size:.8rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 /* chapter state: a full-height coloured band on the left with a big number, check or lock */
 .cnum{display:grid;place-items:center;font-size:2.1rem;font-weight:800;letter-spacing:-.03em;line-height:1;background:var(--surface);color:var(--ink)}
 .cproj.current .cnum{background:var(--btn);color:var(--act-ink)}
@@ -704,7 +704,7 @@ dialog:has(.concept){max-width:680px}
   #libraryView{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px}
   .cproj{grid-template-columns:64px 1fr auto;gap:14px}
   .cproj .cmid{padding:14px 0}
-  .cproj .cprog{padding-right:14px}
+  .cproj .cprog{padding-right:14px;min-width:calc(3.4em + 14px)}
   .cnum{font-size:1.7rem}
   .cnum svg{width:28px;height:28px}
   .chead h2,.cboard-head h2{font-size:1.6rem}
@@ -1647,7 +1647,7 @@ function showBoard(){
     const num = cel("span", "cnum"); if(st === "done") num.innerHTML = CHECK_SVG; else if(st === "locked") num.innerHTML = LOCK_SVG; else num.textContent = String(i + 1);
     const mid = cel("span", "cmid"), pb = cel("div", "bar"), pf = cel("i"); pf.style.width = Math.round(100 * n / p.items.length) + "%"; pb.append(pf);
     mid.append(cel("b", null, p.title), cel("small", null, p.sub), pb);
-    b.append(num, mid, cel("span", "cprog", `${n}/${p.items.length}`));
+    b.append(num, mid, cel("span", "cprog", Math.round(100 * n / p.items.length) + "%"));
     b.onclick = () => showReport(p.id);
     list.append(b);
   });
