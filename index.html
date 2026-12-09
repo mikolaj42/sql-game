@@ -423,15 +423,6 @@ html.gate:not(.authed) #intro,html.gate:not(.authed) .admin{display:none}
 #intro[hidden]{display:none}
 #intro p{margin:0 0 12px}
 .home-wrap{width:100%;max-width:1160px;margin:auto;padding:24px 28px 44px}
-.home-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:40px}
-.home-actions{display:flex;align-items:center;gap:8px}
-.home{width:100%;margin:0 auto}
-.home-h{font-size:2.6rem;font-weight:800;letter-spacing:-.035em;line-height:1.05;color:var(--ink);margin:0 0 8px}
-.home-sub{color:var(--ink2);font-size:1.05rem;font-weight:400;margin:0 0 24px}
-.boss-note{max-width:440px;margin:0 0 20px;padding:14px 18px;border-radius:3px 10px 10px 10px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font-weight:600;font-size:1rem}
-.boss-note small{display:block;font-size:.78rem;color:var(--muted);font-weight:700;margin-bottom:2px}
-.home-summary{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px;max-width:440px}
-.home-summary .lvlbar{margin-bottom:16px}
 .goal-top{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;font-weight:600;margin-bottom:8px}
 .goal-top span:last-child{color:var(--muted);font-weight:400;font-size:.8rem}
 .modes{display:grid;gap:12px}
@@ -452,9 +443,6 @@ html.gate:not(.authed) #intro,html.gate:not(.authed) .admin{display:none}
 .mode.primary .go{background:var(--btn);color:var(--act-ink)}
 .mode.primary .m{color:var(--ink2)}
 .mode:disabled{opacity:.55;cursor:wait}
-@media (min-width:900px){
-  .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1fr);gap:clamp(32px,3.6vw,64px);align-items:center}
-}
 
 /* ---- Career ---- */
 body.careermap main,body.librarymap main,body.pathmap main{display:none}
@@ -587,13 +575,6 @@ dialog:has(.concept){max-width:680px}
   .lessonbar{max-width:var(--wrap);padding-left:var(--gut);padding-right:var(--gut)}
   main{max-width:var(--wrap);padding-left:var(--gut);padding-right:var(--gut);gap:clamp(16px,1.6vw,28px);grid-template-columns:clamp(320px,28vw,470px) minmax(0,1fr)}
   .home-wrap{max-width:min(var(--wrap),1400px);padding-left:var(--gut);padding-right:var(--gut)}
-  .home-h{font-size:clamp(3rem,4.6vw,5rem);letter-spacing:-.04em;margin-bottom:12px}
-  .home-sub{font-size:clamp(1.05rem,1.2vw,1.3rem)}
-  .home-summary,.boss-note{max-width:clamp(420px,34vw,600px)}
-  .boss-note{font-size:clamp(1rem,1.1vw,1.2rem)}
-  .mode b{font-size:clamp(1.5rem,1.8vw,2rem)}
-  .mode.primary b{font-size:clamp(1.9rem,2.5vw,2.7rem)}
-  .mode .d{font-size:clamp(.92rem,1vw,1.05rem)}
   .CodeMirror,.CodeMirror-scroll{min-height:clamp(180px,30vh,480px)}
   .CodeMirror-scroll{max-height:56vh}
   #feed{max-height:60vh}
@@ -744,34 +725,161 @@ dialog:has(.concept){max-width:680px}
   /* start screen: everything visible at once */
   #intro{padding:0}
   .home-wrap{padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
-  .home-top{margin-bottom:16px}
-  .home-top .brandmark{font-size:1rem;gap:10px}
-  .home-h{font-size:1.6rem;margin-bottom:2px}
-  .home-sub{margin:0 0 12px;font-size:.9rem}
-  .boss-note{display:none}
-  .home-summary{padding:14px;margin-bottom:12px;max-width:none}
   .lvl-row{gap:12px;margin-bottom:10px}
   .lvl.big{width:46px;height:46px}
-  .home-summary .lvlbar{margin-bottom:10px}
   .goalpick button{padding:9px 2px;font-size:.8rem}
-  .modes{gap:8px}
-  .mode{padding:14px}
-  .mode.primary{padding:16px}
-  .mode b{font-size:1.3rem}
-  .mode.primary b{font-size:1.6rem}
-  .mode .d{font-size:.82rem}
-  .mode .m{margin-top:4px}
-  .mode .go{width:40px;height:40px;border-radius:8px}
-  .micon{width:32px;height:32px;border-radius:6px;margin-bottom:6px}
-  .micon svg{width:17px;height:17px}
-  .modes-row,.modes-row.three{grid-template-columns:1fr 1fr;gap:8px}
-  .modes-row.three .mode:first-child{grid-column:1/-1}
 }
 
 /* numbers use the mono face (Geist Mono) */
 .lvl b,.streak-chip b,.goscore b,.timer .trow b{font-family:var(--mono);font-variant-numeric:tabular-nums}
 #lvlXp,#hXp,#hGoalText,#dailyInfo,.lessonbar span,.cprog,.cprog span{font-variant-numeric:tabular-nums}
 .lvl b,.streak-chip b,.goscore b,.stats b{letter-spacing:-.02em}
+
+/* ===== home / mode menu (#intro): big logo, profile card, career hero, modes, awards ===== */
+.home-wrap{width:100%;max-width:1240px;margin:auto;padding:28px 28px 44px}
+.hm-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.hm-logo{display:flex;align-items:center;gap:16px;color:var(--ink)}
+.hm-logo i{width:68px;height:68px;flex:none;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.5rem;letter-spacing:-.04em}
+.hm-logo span{font-size:2rem;font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hm-settings{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.hm-settings:hover{background:var(--surface)}
+.hm-settings svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-status{margin:-12px 0 20px !important;padding:10px 14px;border-radius:var(--rc);background:var(--warn-bg);color:var(--warn);font-size:.88rem}
+.hm-grid{display:grid;gap:16px}
+.hm-main{display:grid;gap:16px;min-width:0}
+.hm-card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.hm-lab{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* profile */
+.hm-profile{display:grid;gap:18px;align-content:start}
+.hm-who{display:flex;align-items:center;gap:14px}
+.hm-who .lvl.big{width:60px;height:60px}
+.hm-id{display:grid;min-width:0;line-height:1.25}
+.hm-id span{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-id b{font-size:1.2rem;font-weight:700;letter-spacing:-.015em}
+.hm-xp{display:grid;gap:6px}
+.hm-xp span{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.hm-goal{border-top:1px solid var(--line);padding-top:16px}
+.hm-goal .goalpick{margin-top:12px}
+
+/* career hero */
+#intro .hm-career{display:grid;grid-template-columns:1fr auto;grid-template-areas:"eye eye" "title title" "desc desc" "track track" "chap chap" "prog cta";column-gap:20px;row-gap:6px;padding:26px 26px 22px;background:var(--card);text-align:left}
+.hm-career .hm-eyebrow{grid-area:eye;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--act)}
+#intro .hm-career > b{grid-area:title;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin:2px 0 4px}
+#intro .hm-career .d{grid-area:desc;font-size:1rem;color:var(--ink2);max-width:52ch}
+.hm-chapter{grid-area:chap;margin-top:14px;font-size:.86rem;font-weight:600;color:var(--ink)}
+.hm-cprog{grid-area:prog;display:flex;align-items:center;gap:12px;align-self:center}
+.hm-cprog .bar{flex:1;height:8px}
+.hm-cprog .bar i{display:block;height:100%}
+.hm-cprog > span:last-child{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.hm-cta{grid-area:cta;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:var(--rc);background:var(--btn);color:var(--act-ink);font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;box-shadow:var(--glow)}
+.hm-cta span:last-child{font-size:1.05rem;letter-spacing:0}
+
+/* other modes */
+.hm-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#intro .hm-modes .mode{grid-template-columns:1fr;align-content:start;padding:20px}
+#intro .hm-modes .mode b{font-size:1.4rem;font-weight:700;letter-spacing:-.025em;margin:0}
+#intro .hm-modes .mode .d{font-size:.86rem;color:var(--ink2)}
+.hm-stat{justify-self:start;margin-top:12px;padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--ink2);font-size:.74rem;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* awards */
+.hm-awards{display:grid;gap:14px}
+.hm-awards-h{display:flex;align-items:center;gap:10px}
+.hm-awards-h b{font-family:var(--mono);font-size:.86rem;font-weight:500;color:var(--ink2)}
+.hm-awards-h .btn{margin-left:auto;min-height:34px;padding:6px 12px;font-size:.72rem}
+.hm-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
+.hm-badge{display:grid;justify-items:center;gap:6px;text-align:center;min-width:0}
+.hm-badge i{width:100%;max-width:56px;aspect-ratio:1;border-radius:var(--rc);display:grid;place-items:center;background:var(--surface);color:var(--muted)}
+.hm-badge i svg{width:45%;height:45%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hm-badge small{font-size:.68rem;line-height:1.25;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-badge.on i{background:var(--note);color:var(--btn)}
+.hm-badge.on small{color:var(--ink)}
+.hm-next{margin:0 !important;font-size:.82rem;color:var(--ink2)}
+.hm-next b{font-weight:600;color:var(--ink)}
+
+@media (min-width:960px){
+  .hm-grid{grid-template-columns:clamp(330px,30vw,420px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-items:stretch}
+  .hm-profile{grid-column:1;grid-row:1}
+  .hm-awards{grid-column:1;grid-row:2;align-content:start}
+  .hm-main{grid-column:2;grid-row:1 / 3;gap:20px;grid-template-rows:auto 1fr}
+  .hm-modes{gap:20px}
+  #intro .hm-career{grid-template-rows:auto auto auto 1fr auto auto;padding:30px}
+  #intro .hm-career > b{font-size:clamp(2.6rem,3.4vw,3.6rem)}
+  .hm-chapter{align-self:end}
+  #intro .hm-modes .mode{grid-template-rows:1fr auto auto auto;padding:26px}
+  #intro .hm-modes .micon{align-self:start}
+  #intro .hm-modes .mode b{font-size:clamp(1.6rem,2vw,2.1rem)}
+  #intro .hm-modes .mode .d{font-size:.95rem}
+  #intro .hm-modes .micon{width:48px;height:48px;margin-bottom:24px}
+  #intro .hm-modes .micon svg{width:23px;height:23px}
+  .hm-modes{gap:20px}
+}
+@media (min-width:901px){
+  .home-wrap{max-width:min(var(--wrap),1400px);padding-left:var(--gut);padding-right:var(--gut)}
+}
+@media (max-width:959px){
+  .hm-main{order:2}
+  .hm-awards{order:3}
+}
+@media (max-width:959px) and (min-width:701px){
+  .hm-badges{grid-template-columns:repeat(8,minmax(0,1fr))}
+  #hSkills{grid-template-columns:1fr 1fr;column-gap:28px}
+}
+@media (max-width:700px){
+  .home-wrap{padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 20px)}
+  .hm-top{margin-bottom:14px}
+  .hm-logo{gap:10px}
+  .hm-logo i{width:42px;height:42px;border-radius:9px;font-size:.95rem}
+  .hm-logo span{font-size:1.15rem;line-height:1.05}
+  .hm-logo br{display:none}
+  .hm-settings{width:42px;height:42px;padding:0;justify-content:center}
+  .hm-settings span{display:none}
+  .hm-grid,.hm-main{gap:10px}
+  .hm-card{padding:14px}
+  .hm-profile{gap:12px}
+  .hm-who .lvl.big{width:48px;height:48px}
+  .hm-goal{padding-top:12px}
+  .hm-goal .goalpick{margin-top:10px}
+  #intro .hm-career{padding:16px;grid-template-areas:"eye eye" "title title" "desc desc" "chap chap" "prog prog" "cta cta";row-gap:4px}
+  #intro .hm-career > b{font-size:1.9rem}
+  #intro .hm-career .d{font-size:.86rem}
+  .hm-chapter{margin-top:8px;font-size:.8rem}
+  .hm-cta{margin-top:10px;height:44px;justify-content:center}
+  .hm-modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #intro .hm-modes .mode{padding:12px}
+  #intro .hm-modes .mode b{font-size:1.02rem}
+  #intro .hm-modes .mode .d{display:none}
+  #intro .hm-modes .micon{width:32px;height:32px;margin-bottom:8px}
+  #intro .hm-modes .micon svg{width:17px;height:17px}
+  .hm-stat{margin-top:6px;padding:2px 7px;font-size:.64rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hm-badges{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .hm-badge:nth-child(n+5){display:none}
+  .hm-badge small{font-size:.62rem}
+}
+
+.hm-skills{display:grid;gap:10px}
+.hm-skills-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hm-skills-h span:last-child{font-size:.74rem;color:var(--muted)}
+#hSkills{display:grid;gap:7px}
+.hm-skill{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3.2em;align-items:center;gap:10px;font-size:.8rem}
+.hm-skill > span:first-child{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-skill .bar{height:6px}
+.hm-skill .bar i{display:block;height:100%}
+.hm-skill small{text-align:right;color:var(--muted);font-size:.72rem;font-variant-numeric:tabular-nums}
+@media (max-width:700px){ .hm-skills{display:none} }
+
+.hm-track{grid-area:track;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;align-self:center;margin:20px 0 6px}
+.hm-ch{position:relative;overflow:hidden;display:grid;gap:4px;align-content:start;padding:12px 12px 14px;border-radius:var(--rc);background:var(--sunk);color:var(--muted);min-height:76px}
+.hm-ch b{font-family:var(--mono);font-size:1.3rem;font-weight:500;letter-spacing:-.03em;line-height:1}
+.hm-ch small{font-size:.72rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-ch i{position:absolute;left:0;bottom:0;height:3px;background:var(--act)}
+.hm-ch.done{background:var(--note);color:var(--note-ink)}
+.hm-ch.done i{display:none}
+.hm-ch.now{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--act)}
+.hm-ch.lock{opacity:.7}
+#intro .hm-modes .mode .d{min-height:2.9em}
+@media (max-width:959px){ .hm-track{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))} }
+@media (max-width:700px){ #intro .hm-modes .mode .d{min-height:0} .hm-track{display:none} }
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
@@ -946,46 +1054,45 @@ WHERE city = 'Austin';</pre>
   </div>
 </div>
 
-<div id="intro" role="dialog" aria-modal="true" aria-labelledby="homeTitle">
+<div id="intro" role="dialog" aria-modal="true" aria-label="Report Due Yesterday: main menu">
   <div class="home-wrap">
-    <div class="home-top">
-      <div class="home-logo"><span class="brandmark lg"><i aria-hidden="true">RD</i>Report Due Yesterday</span></div>
-      <div class="home-actions">
-        <button class="icon" id="themeHome" aria-label="Switch between light and dark mode" title="Switch theme"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-        <div class="dd" id="homeProfileDd">
-          <button class="icon" id="homeProfileBtn" aria-label="Profile and settings" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu" title="Profile">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-          </button>
-        </div>
-      </div>
+    <div class="hm-top">
+      <div class="hm-logo"><i aria-hidden="true">RD</i><span>Report Due <br>Yesterday</span></div>
+      <button class="hm-settings" id="homeSettings" type="button" aria-label="Account and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></button>
     </div>
-    <div class="home">
-      <div class="home-hero">
-      <h2 class="home-h" id="homeTitle">Welcome</h2>
-      <p class="home-sub" id="homeSub">Loading the SQL engine…</p>
-      <div class="boss-note"><small>Boss</small><span id="bossLine"></span></div>
-      <div class="home-summary">
-        <div class="lvl-row">
+    <p class="hm-status" id="homeSub" hidden></p>
+    <div class="hm-grid">
+      <section class="hm-card hm-profile" aria-label="Your progress">
+        <div class="hm-who">
           <i class="lvl big" id="hBadge"><b id="hLvlNum">1</b></i>
-          <div class="lvl-info"><b id="hRank">Intern</b><span id="hXp">0 XP</span></div>
-          <span class="streak-chip"><b id="hStreak">0</b>day streak</span>
+          <div class="hm-id"><span id="hName">analyst</span><b id="hRank">Level 1 · Intern</b></div>
         </div>
-        <div class="bar lvlbar"><i id="hLvlFill"></i></div>
-        <div class="goal-top"><span>Daily goal</span><span id="hGoalText"></span></div>
-        <div class="bar"><i id="hGoalFill"></i></div>
-        <div class="goalpick" role="group" aria-label="Daily XP goal">
-          <button data-goal="20" aria-pressed="false">Casual · 20</button>
-          <button data-goal="50" aria-pressed="true">Regular · 50</button>
-          <button data-goal="100" aria-pressed="false">Serious · 100</button>
+        <div class="hm-xp"><div class="bar lvlbar"><i id="hLvlFill"></i></div><span id="hXp">0 XP</span></div>
+        <div class="hm-skills"><div class="hm-skills-h"><span class="hm-lab">Skills</span><span id="hSkillSum"></span></div><div id="hSkills"></div></div>
+        <div class="hm-goal">
+          <div class="goal-top"><span>Daily goal</span><span id="hGoalText"></span></div>
+          <div class="bar"><i id="hGoalFill"></i></div>
         </div>
-      </div>
-      </div>
-      <div class="modes" role="group" aria-label="Game mode">
-        <button class="mode primary" data-mode="career" disabled><b>Career</b><span class="d">Your story at OfficePlus: projects, lessons and a boss</span><span class="m" id="mStory"></span><span class="go" aria-hidden="true">→</span></button>
-        <div class="modes-row three">
-          <button class="mode" data-mode="library" disabled><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/><path d="M7 8h1.5M15.5 8H17"/></svg></span><b>Library</b><span class="d">Every command and function, with examples</span><span class="m" id="mLibrary"></span></button>
-          <button class="mode" data-mode="classic" disabled><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l10 10h3"/><path d="M4 17h3l3-3M14 10l3-3h3"/><path d="M18 5l2 2-2 2M18 15l2 2-2 2"/></svg></span><b>Freeplay</b><span class="d">Free practice at any difficulty</span><span class="m" id="mFreeplay"></span></button>
-          <button class="mode" data-mode="endless" disabled><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></span><b>Endless</b><span class="d">Beat the clock. One mistake ends the run</span><span class="m" id="mEndless"></span></button>
+      </section>
+      <section class="hm-card hm-awards" aria-labelledby="hAwardsTitle">
+        <div class="hm-awards-h"><span class="hm-lab" id="hAwardsTitle">Awards</span><b id="hAwardCount">0 / 0</b><button class="btn ghost" id="homeAwards" type="button">See all</button></div>
+        <div class="hm-badges" id="hBadges"></div>
+        <p class="hm-next" id="hNext"></p>
+      </section>
+      <div class="hm-main">
+        <button class="mode hm-career" data-mode="career" disabled>
+          <span class="hm-eyebrow">Story mode</span>
+          <b>Career</b>
+          <span class="d">Your story at OfficePlus: projects, lessons and a boss</span>
+          <span class="hm-track" id="hTrack" aria-hidden="true"></span>
+          <span class="hm-chapter" id="mStory"></span>
+          <span class="hm-cprog"><span class="bar"><i id="hCareerFill"></i></span><span id="hCareerPct">0%</span></span>
+          <span class="hm-cta"><span id="hCareerCta">Start</span><span aria-hidden="true">→</span></span>
+        </button>
+        <div class="hm-modes" role="group" aria-label="Other modes">
+          <button class="mode" data-mode="library" disabled><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 4h5.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H13z"/><path d="M7 8h1.5M15.5 8H17"/></svg></span><b>Library</b><span class="d">Every command and function, with examples</span><span class="hm-stat" id="mLibrary"></span></button>
+          <button class="mode" data-mode="classic" disabled><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l10 10h3"/><path d="M4 17h3l3-3M14 10l3-3h3"/><path d="M18 5l2 2-2 2M18 15l2 2-2 2"/></svg></span><b>Freeplay</b><span class="d">Free practice at any difficulty</span><span class="hm-stat" id="mFreeplay"></span></button>
+          <button class="mode" data-mode="endless" disabled><span class="micon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg></span><b>Endless</b><span class="d">Beat the clock. One mistake ends the run</span><span class="hm-stat" id="mEndless"></span></button>
         </div>
       </div>
     </div>
@@ -1544,14 +1651,14 @@ $("adminToggle").onclick = () => { adminMode = !adminMode; adminWanted = adminMo
 
 function toggleDd(open){ $("levelMenu").hidden = !open; $("levelBtn").setAttribute("aria-expanded", String(open)); }
 function toggleProfile(open, host){
-  const menu = $("profileMenu"), hdr = $("profileDd"), home = $("homeProfileDd");
+  const menu = $("profileMenu"), hdr = $("profileDd"), home = null;   // the menu screen has no profile icon any more (Settings button instead)
   if(open){ const h = host || hdr; if(menu.parentNode !== h) h.append(menu); menu.classList.toggle("on-home", h === home); }   // one menu, shown under whichever icon was pressed
   menu.hidden = !open;
   const inHome = menu.parentNode === home;
-  $("profileBtn").setAttribute("aria-expanded", String(open && !inHome)); $("homeProfileBtn").setAttribute("aria-expanded", String(open && inHome));
+  $("profileBtn").setAttribute("aria-expanded", String(open && !inHome)); 
 }
 $("levelBtn").onclick = e => { e.stopPropagation(); toggleProfile(false); toggleDd($("levelBtn").getAttribute("aria-expanded")!=="true"); };
-$("homeProfileBtn").onclick = e => { e.stopPropagation(); toggleDd(false); toggleProfile($("homeProfileBtn").getAttribute("aria-expanded")!=="true", $("homeProfileDd")); };
+
 $("profileBtn").onclick = e => { e.stopPropagation(); toggleDd(false); toggleProfile($("profileBtn").getAttribute("aria-expanded")!=="true"); };
 $("profileMenu").addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", () => { toggleDd(false); toggleProfile(false); });
@@ -2118,7 +2225,7 @@ const setAuthMsg = t => { $("authMsg").textContent = t; $("authMsgScreen").textC
 function renderAccount(){
   const prov = (authUser && authUser.app_metadata && authUser.app_metadata.provider) || "email", name = profile && profile.username;
   $("menuAccountSub").textContent = authUser ? ((name ? "@" + name + "  ·  " : "") + (authUser.email || "Signed in")) : "Preferences";
-  $("profileBtn").classList.toggle("in", !!authUser); $("homeProfileBtn").classList.toggle("in", !!authUser);
+  $("profileBtn").classList.toggle("in", !!authUser);
   const showIn = !!authUser && !recoveryMode;
   $("accIn").hidden = !showIn; $("accOut").hidden = !showIn; $("accRecover").hidden = !recoveryMode;
   if(authUser){
@@ -2325,27 +2432,61 @@ function bossLine(){
   let h = 7; for(const ch of today()) h = (h*31 + ch.charCodeAt(0)) | 0;
   return BOSS_LINES[Math.abs(h) % BOSS_LINES.length];
 }
+const MEDAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.6 13.9 7 22l5-3 5 3-1.6-8.1"/></svg>';
 function renderMenu(){
-  $("bossLine").textContent = bossLine();
   const goal = stats.goal || 50, xp = xpToday(), best = endlessBest[level+"-"+eTime] || 0;
-  $("homeTitle").textContent = (careerDone() || points) ? `Welcome back, ${displayName()}` : `Welcome, ${displayName()}`;
-  $("homeSub").textContent = sqlFailed ? "Could not load the SQL engine: " + sqlError + ". Reload the page to try again." : profileError ? "Could not load your profile: " + profileError : sqlReady ? "Pick how you want to practise today." : "Loading the SQL engine…";
+  { const msg = sqlFailed ? "Could not load the SQL engine: " + sqlError + ". Reload the page to try again." : profileError ? "Could not load your profile: " + profileError : sqlReady ? "" : "Loading the SQL engine…";
+    $("homeSub").textContent = msg; $("homeSub").hidden = !msg; }
   const lp = levelProgress(points);
+  $("hName").textContent = displayName();
   $("hRank").textContent = `Level ${lp.level}  ·  ${rankOf(points)}`; $("hLvlNum").textContent = lp.level; setVar($("hBadge"), "--p", Math.round(100 * lp.frac));
   $("hXp").textContent = `${points} XP  ·  ${lp.next - points} to level ${lp.level + 1}`; $("hLvlFill").style.width = Math.round(100 * lp.frac) + "%";
-  $("hStreak").textContent = dayStreakNow();
   $("hGoalText").textContent = `${Math.min(xp, goal)} / ${goal} XP today`;
   $("hGoalFill").style.width = Math.min(100, Math.round(100*xp/goal)) + "%";
-  $("mLibrary").textContent = `${LIBRARY.length} entries  ·  from SELECT to window functions`;
   document.querySelectorAll("[data-goal]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.goal===goal)));
-  { const cp = PROJECTS.find(q => !projDone(q));
-    $("mStory").textContent = !cp ? "Every project finished. Reopen any lesson from the board." : `${projDoneCount(cp) ? "Continue" : "Start"}: project ${PROJECTS.indexOf(cp) + 1}, ${cp.title}  ·  ${careerDone()} of ${careerItems()} lines done`; }
-  $("mFreeplay").textContent = `${LEVEL_NAMES[level]} difficulty  ·  ${TASKS.filter(t => solved.has(tid(t))).length} requests solved`;
-  $("mEndless").textContent = `Best on ${LEVEL_NAMES[level]}, ${fmtTime(eTime)} per request: ${best}`;
+  { const cp = PROJECTS.find(q => !projDone(q)), pct = Math.round(100 * careerDone() / Math.max(1, careerItems()));
+    $("mStory").textContent = !cp ? "Every chapter finished" : `Chapter ${PROJECTS.indexOf(cp) + 1} of ${PROJECTS.length}  ·  ${cp.title}`;
+    $("hCareerFill").style.width = pct + "%"; $("hCareerPct").textContent = pct + "%";
+    $("hCareerCta").textContent = !cp ? "Review" : careerDone() ? "Continue" : "Start";
+    $("hTrack").replaceChildren(...PROJECTS.map((q, i) => {
+      const n = projDoneCount(q), st = n === q.items.length ? "done" : q === cp ? "now" : "lock", c = cel("span", "hm-ch " + st);
+      const f = cel("i"); f.style.width = Math.round(100 * n / q.items.length) + "%";
+      c.append(cel("b", null, String(i + 1)), cel("small", null, q.title), f); return c;
+    })); }
+  $("mLibrary").textContent = `${LIBRARY.length} entries`;
+  $("mFreeplay").textContent = `${TASKS.filter(t => solved.has(tid(t))).length} solved`;
+  $("mEndless").textContent = `Best run: ${best}`;
   $("bestInfo").textContent = `Your best run on ${LEVEL_NAMES[level]} with ${fmtTime(eTime)} per request: ${best}`;
   document.querySelectorAll("[data-time]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.time===eTime)));
   document.querySelectorAll("[data-mode]").forEach(b => { b.disabled = !sqlReady; b.setAttribute("aria-pressed", String(b.dataset.mode===menuMode)); });
+  renderHomeAwards(); renderHomeSkills();
 }
+// skills list on the menu: progress per SQL topic (Freeplay requests solved)
+function renderHomeSkills(){
+  let all = 0, done = 0;
+  $("hSkills").replaceChildren(...Object.entries(TOPICS).map(([k, v]) => {
+    const ts = TASKS.filter(t => t.topic === k), n = ts.filter(t => solved.has(tid(t))).length; all += ts.length; done += n;
+    const row = cel("div", "hm-skill"), bar = cel("span", "bar"), f = cel("i");
+    f.style.width = (ts.length ? Math.round(100 * n / ts.length) : 0) + "%"; bar.append(f);
+    row.append(cel("span", null, v.label), bar, cel("small", null, `${n}/${ts.length}`)); return row;
+  }));
+  $("hSkillSum").textContent = `${done} of ${all} requests`;
+}
+// awards strip on the menu: the latest unlocked awards, then the next ones to get
+function renderHomeAwards(){
+  const got = ACH.filter(a => unlocked.has(a.id)), locked = ACH.filter(a => !unlocked.has(a.id));
+  $("hAwardCount").textContent = `${got.length} / ${ACH.length}`;
+  const recent = got.slice(-6).reverse(), show = recent.concat(locked.slice(0, 8 - recent.length));
+  $("hBadges").replaceChildren(...show.map(a => {
+    const on = unlocked.has(a.id), t = cel("span", "hm-badge" + (on ? " on" : "")), ic = cel("i");
+    ic.innerHTML = MEDAL_SVG; t.title = `${a.name}: ${a.desc}`; t.setAttribute("aria-label", `${a.name}, ${on ? "unlocked" : "locked"}`);
+    t.append(ic, cel("small", null, a.name)); return t;
+  }));
+  const nx = locked[0], p = $("hNext"); p.replaceChildren();
+  if(nx) p.append("Next: ", cel("b", null, nx.name), `  ·  ${nx.desc}`); else p.textContent = "Every award unlocked. Impressive.";
+}
+$("homeSettings").onclick = () => showAccount();
+$("homeAwards").onclick = () => { renderTrophies(); $("trophies").showModal(); };
 function startFreeplay(){
   mode = "classic"; resetViews(); clearFeed();
   say(points ? "Welcome back. Your desk is just as you left it. New requests are coming in." : "Hi, welcome to the analytics team. I'll send you report requests. Type your query on the right and submit it.");
@@ -2465,7 +2606,7 @@ document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => launchMo
 document.querySelectorAll("[data-time]").forEach(b => b.onclick = () => { eTime = +b.dataset.time; save(); renderMenu(); });
 $("esGo").onclick = () => { $("endlessSetup").close(); $("intro").hidden = true; startEndless(); };
 $("esClose").onclick = () => $("endlessSetup").close();
-$("themeAuth").onclick = $("themeHome").onclick = () => setTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
+$("themeAuth").onclick = () => setTheme(document.documentElement.dataset.theme==="dark" ? "light" : "dark");
 
 if(typeof navigator!=="undefined" && "serviceWorker" in navigator && typeof location!=="undefined" && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1"))
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

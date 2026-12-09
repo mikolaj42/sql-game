@@ -34,7 +34,7 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 - **Library**: a searchable reference of SQL commands and functions. Replaced the old Path mode (guided lessons, removed). The lessons now live in Career.
 - **Freeplay** (internal mode id `classic`, function `startCareer`, element `#mCareer`; it used to be called Career): random tasks by difficulty, XP, awards, daily task. Difficulties unlock by solving tasks, databases unlock by XP (`LEVEL_LOCK`, `UNLOCK`). The difficulty **Random** serves any question of any difficulty and is unlocked at exactly the same moment as Senior (`lockFor`, `isLevelUnlocked`). It has no task of the day, and it is also available in Endless.
 - **Endless**: timed run, one mistake ends it. Does not change XP. Level and time are chosen in the `#endlessSetup` dialog.
-- The home screen (`#intro`) lists the three modes as cards. `launchMode()` starts them.
+- The home screen (`#intro`) is a dashboard: big logo and a Settings button (`#homeSettings` -> `showAccount()`) on top; left column: a profile card (level, XP, skills per topic, daily goal) and the latest awards (`renderHomeAwards()`, "See all" opens `#trophies`); right column only the modes: a Career hero card with a map of the chapters (`#hTrack`) and progress, then Library, Freeplay and Endless cards. On narrow screens the modes come before the awards. `renderMenu()` fills it, `launchMode()` starts the modes. There is no theme icon or profile icon on this screen on purpose (dark mode lives in Account & settings).
 - **Admin mode** (toggle bottom right) also accepts every submission in Freeplay, Career and Endless without looking at the query (empty editor and empty gaps included; the status line says so). It is a testing aid and, like the rest of admin mode, only a client-side switch.
 - **Admin mode** (toggle bottom right) bypasses every lock. Use it to test. With accounts configured it is visible only to emails listed in the `admins` table (`supabase_admins.sql`), checked with the `is_admin()` function after login. Without keys (local development) it is always visible. It is a UI convenience: it only skips client-side locks, so real protection of paid content still needs server-side checks.
 
@@ -68,7 +68,7 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 - Mode id is `career`; the engine is the block "career mode" in `index.html` (`showBoard`, `showReport`, `showConcept`, `startItem`, `beginItem`, `careerSubmit`). Freeplay's internal id is still `classic` / `startFreeplay`.
 
 ## Account and settings
-- The profile icon exists twice: in the header and on the start screen (top right, where the username and sign-out button used to be). There is only one dropdown, `#profileMenu`; `toggleProfile(open, host)` moves it under whichever icon was pressed. Its items: Home (phones only, hidden on the start screen), Progress, Account & settings, Dark mode. Signing out is only in Account & settings.
+- The profile icon is only in the header (the start screen has a Settings button instead). There is one dropdown, `#profileMenu`, opened by `toggleProfile(open)`. Its items: Home (phones only, hidden on the start screen), Progress, Account & settings, Dark mode. Signing out is only in Account & settings.
 - "Account & settings" (`#account`) works with or without an accounts service: Profile block (username change through the RPC `change_username`, or `set_username` when there is no username yet; email; password change through `auth.updateUser`, hidden for Google accounts), Preferences (daily XP goal, dark mode), Account block (sync status, sign out, delete). The server side of username changes is `supabase_settings.sql`; without it the game shows "not available yet".
 
 ## Progress belongs to one account
@@ -78,7 +78,7 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 ## Library
 - Content: `library.js` (loaded before the main script, listed in `sw.js` SHELL). Entry: name `n`, category `c`, definition `d`, syntax `s`, examples `x` (`[sql, note]`), options `g` tip, `r` related entry names, `l` Career lesson id, `b` database (shop/hr/lib), `live:false` for statements that change data (shown, never run). Examples run live on the sample databases; keep to syntax that SQLite 3.39 understands.
 - Search shows one list ordered by relevance (name match first); without a search the list is grouped by category. The detail view has a Copy button per example, "See also" chips and a button that opens the full Career lesson.
-- The old Path mode is gone: no `path.js`, no lesson map, no stars. The daily XP goal is now chosen on the start screen. Old saves with menu mode "path" open on Career.
+- The old Path mode is gone: no `path.js`, no lesson map, no stars. The daily XP goal is chosen only in Account & settings; the start screen just shows the progress. Old saves with menu mode "path" open on Career.
 - `validate_library.py` checks unique names, categories, related entries, lesson links and that every live example runs and returns rows.
 
 ## Wide screens
