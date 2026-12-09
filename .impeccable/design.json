@@ -4,9 +4,9 @@
   "title": "Design System: Report Due Yesterday",
   "extensions": {
     "colorMeta": {
-      "action-orange": {
+      "action-green": {
         "role": "primary",
-        "displayName": "Action Orange",
+        "displayName": "Ledger Green",
         "canonical": "oklch(68.2% 0.211 37.7)",
         "tonalRamp": [
           "#1f0000",
@@ -19,9 +19,9 @@
           "#ffd6bc"
         ]
       },
-      "button-orange": {
+      "button-green": {
         "role": "primary",
-        "displayName": "Button Orange",
+        "displayName": "Button Green",
         "canonical": "oklch(58.6% 0.190 37.2)",
         "tonalRamp": [
           "#1d0100",
@@ -34,9 +34,9 @@
           "#ffd9c1"
         ]
       },
-      "button-orange-press": {
+      "button-green-press": {
         "role": "primary",
-        "displayName": "Button Orange Pressed",
+        "displayName": "Button Green Pressed",
         "canonical": "oklch(53.7% 0.175 37.1)",
         "tonalRamp": [
           "#1c0200",
@@ -51,7 +51,7 @@
       },
       "apricot-tint": {
         "role": "secondary",
-        "displayName": "Apricot Tint",
+        "displayName": "Mint Tint",
         "canonical": "oklch(94.2% 0.033 49.3)",
         "tonalRamp": [
           "#0f0a08",
@@ -66,7 +66,7 @@
       },
       "apricot-ink": {
         "role": "secondary",
-        "displayName": "Apricot Ink",
+        "displayName": "Mint Ink",
         "canonical": "oklch(43.5% 0.132 38.9)",
         "tonalRamp": [
           "#180501",
@@ -79,9 +79,9 @@
           "#ffe0ce"
         ]
       },
-      "warm-ground": {
+      "cool-ground": {
         "role": "neutral",
-        "displayName": "Warm Ground",
+        "displayName": "Cool Paper",
         "canonical": "oklch(96.0% 0.011 76.6)",
         "tonalRamp": [
           "#0c0b0a",
@@ -111,7 +111,7 @@
       },
       "oat-fill": {
         "role": "neutral",
-        "displayName": "Oat Fill",
+        "displayName": "Sage Fill",
         "canonical": "oklch(93.1% 0.017 76.1)",
         "tonalRamp": [
           "#0c0b09",
@@ -141,7 +141,7 @@
       },
       "oat-press": {
         "role": "neutral",
-        "displayName": "Oat Press",
+        "displayName": "Sage Press",
         "canonical": "oklch(89.8% 0.023 78.2)",
         "tonalRamp": [
           "#0d0b08",
@@ -186,7 +186,7 @@
       },
       "espresso-ink": {
         "role": "neutral",
-        "displayName": "Espresso Ink",
+        "displayName": "Forest Ink Ink",
         "canonical": "oklch(22.5% 0.011 73.3)",
         "tonalRamp": [
           "#0c0b0a",
@@ -394,9 +394,9 @@
           "#f1eeea"
         ]
       },
-      "night-orange": {
+      "night-green": {
         "role": "primary",
-        "displayName": "Night Orange",
+        "displayName": "Night Green",
         "canonical": "oklch(70.3% 0.194 39.3)",
         "tonalRamp": [
           "#1e0100",
@@ -468,7 +468,7 @@
       {
         "name": "focus-ring",
         "value": "inset 0 0 0 2px var(--act)",
-        "purpose": "Focus on fields, the editor and the library search; other controls use a 2px orange outline offset 2px."
+        "purpose": "Focus on fields, the editor and the library search; other controls use a 2px green outline offset 2px."
       },
       {
         "name": "card-dark",
@@ -555,7 +555,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one orange action per view: Run, Submit, Sign in, Start.",
+      "description": "The one green action per view: Run, Submit, Sign in, Start.",
       "html": "<button class=\"ds-btn ds-btn-primary\">Submit</button>",
       "css": ".ds-btn{font-family:var(--sans);font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:10px 20px;min-height:46px;border-radius:var(--rc);border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-btn:active{transform:scale(.97)} .ds-btn:focus-visible{outline:2px solid var(--act);outline-offset:2px} .ds-btn-primary{background:var(--btn);color:var(--act-ink);box-shadow:0 1px 2px rgba(200,60,10,.2),0 6px 16px rgba(255,90,31,.22)} .ds-btn-primary:hover{background:var(--btn-press);box-shadow:0 1px 2px rgba(200,60,10,.25),0 8px 20px rgba(255,90,31,.3)}"
     },
@@ -579,7 +579,7 @@
       "name": "Text Field",
       "kind": "input",
       "refersTo": "field",
-      "description": "Oat-filled input with no ring; focus adds a 2px orange inset ring and turns the fill white.",
+      "description": "Oat-filled input with no ring; focus adds a 2px green inset ring and turns the fill white.",
       "html": "<input class=\"ds-field\" placeholder=\"Email\">",
       "css": ".ds-field{width:100%;padding:12px 14px;border:0;border-radius:var(--rc);background:var(--surface);color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:500;transition:box-shadow .2s,background-color .2s} .ds-field::placeholder{color:var(--muted)} .ds-field:focus{outline:none;box-shadow:inset 0 0 0 2px var(--act);background:var(--card)}"
     },
@@ -587,7 +587,7 @@
       "name": "Word-bank Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Oat-filled mono pills for gap exercises; Oat Press on hover.",
+      "description": "Oat-filled mono pills for gap exercises; Sage Press on hover.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">SELECT</button><button class=\"ds-chip\">WHERE</button><button class=\"ds-chip\">GROUP BY</button></div>",
       "css": ".ds-chips{display:flex;gap:8px;flex-wrap:wrap} .ds-chip{font-family:var(--mono);font-size:.9rem;padding:9px 14px;border-radius:999px;border:0;background:var(--surface);color:var(--ink);cursor:pointer;transition:background-color .2s,box-shadow .2s,transform .25s cubic-bezier(.22,1,.36,1);} .ds-chip:hover{background:var(--fill2)} .ds-chip:active{transform:scale(.96)} .ds-chip:focus-visible{outline:2px solid var(--act);outline-offset:2px}"
     },
@@ -611,7 +611,7 @@
       "name": "Segmented Tabs",
       "kind": "nav",
       "refersTo": "segmented-tabs",
-      "description": "Oat track with a white selected pill; phone workspace tabs and login/register.",
+      "description": "Sage track with a white selected pill; phone workspace tabs and login/register.",
       "html": "<div class=\"ds-tabs\" role=\"tablist\"><button aria-selected=\"true\">Query</button><button>Result</button><button>Tables</button><button>Boss<i></i></button></div>",
       "css": ".ds-tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border-radius:14px;max-width:420px} .ds-tabs button{flex:1;position:relative;font-family:var(--sans);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);background:transparent;border:0;border-radius:10px;padding:9px 0;cursor:pointer;transition:background-color .2s,color .2s} .ds-tabs button:hover{color:var(--ink)} .ds-tabs button:focus-visible{outline:2px solid var(--act);outline-offset:2px} .ds-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,40,20,.14)} .ds-tabs i{position:absolute;top:6px;right:calc(50% - 26px);width:8px;height:8px;border-radius:50%;background:var(--act)}"
     },
@@ -627,17 +627,17 @@
       "name": "Level Ring and Progress",
       "kind": "custom",
       "refersTo": "progress-bar",
-      "description": "Orange conic level ring and pill progress bar on an oat track.",
+      "description": "Green conic level ring and pill progress bar on an oat track.",
       "html": "<div class=\"ds-lvl\"><span class=\"ds-ring\" style=\"--p:62\"><b>4</b></span><div class=\"ds-bar\"><i style=\"width:62%\"></i></div></div>",
       "css": ".ds-lvl{display:flex;align-items:center;gap:14px;max-width:380px;font-family:var(--sans)} .ds-ring{--p:0;position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:conic-gradient(var(--act) calc(var(--p) * 1%),var(--surface) 0)} .ds-ring::before{content:\"\";position:absolute;inset:4px;border-radius:50%;background:var(--card)} .ds-ring b{position:relative;font-weight:800;font-size:.95rem;color:var(--ink)} .ds-bar{flex:1;height:8px;border-radius:999px;background:var(--surface);overflow:hidden} .ds-bar i{display:block;height:100%;background:var(--act);border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}"
     }
   ],
   "narrative": {
     "northStar": "The Friendly Desk",
-    "overview": "A warm consumer app, not a developer tool. Soft white cards float on a warm oat ground, text is a deep espresso ink with warm greys, and labels are written in plain language. The player's attention is pulled along one line: who is asking (the boss), what to write (the editor), whether it worked (the result), and then the one orange button to press. Everything else stays quiet, tinted and warm, so the next step is always obvious.\n\nDensity is comfortable rather than compact: generous card padding (20px), 44px minimum touch targets, a 15px medium-weight body. Depth comes from soft, warm-tinted two-layer shadows rather than borders, and controls are solid tonal fills rather than outlines: secondary buttons, chips, choices and fields sit on Oat Fill and darken one step on hover. Button labels and tab labels are short uppercase words in heavy, tracked Geist, so every pressable thing reads as a button at a glance. Motion is small and physical: cards lift 2px on hover, every button and card compresses slightly on press, chat messages and dialogs ease in on a long-tail curve.\n\nThis world replaced an earlier cool-grey dev-tool look and a sticky-note look; both are rejected. The light and dark themes are the same world: the dark theme is a warm brown-black, never a blue-grey.",
+    "overview": "A cool consumer app, not a developer tool. Soft white cards float on a cool oat ground, text is a deep espresso ink with cool greys, and labels are written in plain language. The player's attention is pulled along one line: who is asking (the boss), what to write (the editor), whether it worked (the result), and then the one green button to press. Everything else stays quiet, tinted and cool, so the next step is always obvious.\n\nDensity is comfortable rather than compact: generous card padding (20px), 44px minimum touch targets, a 15px medium-weight body. Depth comes from soft, cool-tinted two-layer shadows rather than borders, and controls are solid tonal fills rather than outlines: secondary buttons, chips, choices and fields sit on Sage Fill and darken one step on hover. Button labels and tab labels are short uppercase words in heavy, tracked Geist, so every pressable thing reads as a button at a glance. Motion is small and physical: cards lift 2px on hover, every button and card compresses slightly on press, chat messages and dialogs ease in on a long-tail curve.\n\nThis world replaced an earlier cool-grey dev-tool look and a sticky-note look; both are rejected. The light and dark themes are the same world: the dark theme is a cool brown-black, never a blue-grey.",
     "keyCharacteristics": [
-      "Warm oat ground, white cards with no border, soft warm shadow.",
-      "One action colour (orange), used only on things you can press or that are currently active.",
+      "Warm oat ground, white cards with no border, soft cool shadow.",
+      "One action colour (green), used only on things you can press or that are currently active.",
       "Geist for all interface text, Geist Mono only for code and data.",
       "Filled controls, no outline rings: oat fills for secondary controls, ink fill for the selected choice.",
       "Uppercase, heavy, tracked labels on buttons and tabs.",
@@ -647,22 +647,22 @@
     "rules": [
       {
         "name": "The Press-Me Rule",
-        "body": "Orange appears only on something you can press or something that is currently active (a selected choice, the current step, progress you have made). Static text, headings, decorative marks and illustrations are never orange.",
+        "body": "Green appears only on something you can press or something that is currently active (a selected choice, the current step, progress you have made). Static text, headings, decorative marks and illustrations are never green.",
         "section": "colors"
       },
       {
-        "name": "The Two Oranges Rule",
-        "body": "Button Orange fills surfaces that carry text; Action Orange draws marks that carry no text. Never put white text on Action Orange.",
+        "name": "The Two Greens Rule",
+        "body": "Button Green fills surfaces that carry text; Ledger Green draws marks that carry no text. Never put white text on Ledger Green.",
         "section": "colors"
       },
       {
         "name": "The Ink Select Rule",
-        "body": "A selected choice (difficulty, time, goal pick, library category) flips to solid Espresso Ink with Warm Ground text (15:1). Selection is shown by inverting, not by an orange ring.",
+        "body": "A selected choice (difficulty, time, goal pick, library category) flips to solid Forest Ink Ink with Cool Paper text (15:1). Selection is shown by inverting, not by an green ring.",
         "section": "colors"
       },
       {
         "name": "The Warm Dark Rule",
-        "body": "The dark theme mirrors the light one with warm brown-blacks (ground #171411, cards #221e1a, fill #2c2722, sunk #1b1815). No blue or neutral greys in either theme.",
+        "body": "The dark theme mirrors the light one with cool brown-blacks (ground #101512, cards #18201b, fill #212a24, sunk #131915). No blue or neutral greys in either theme.",
         "section": "colors"
       },
       {
@@ -682,7 +682,7 @@
       },
       {
         "name": "The No-Border Card Rule",
-        "body": "Cards never carry a stroke; they are separated by shadow and the ground colour. Controls and wells carry no stroke either; the only ring in the system is the 2px orange focus ring.",
+        "body": "Cards never carry a stroke; they are separated by shadow and the ground colour. Controls and wells carry no stroke either; the only ring in the system is the 2px green focus ring.",
         "section": "elevation"
       },
       {
@@ -692,22 +692,22 @@
       }
     ],
     "dos": [
-      "Do keep orange for pressable or active things: Button Orange (#d4430c) for filled buttons with text, Action Orange (#ff5a1f) for bars, rings, dots, ticks and focus outlines.",
-      "Do put content in white cards (16px radius, Card shadow, no border) on the Warm Ground (#f6f1ea).",
-      "Do fill secondary controls (buttons, chips, choices, fields) with Oat Fill (#efe7dc), stepping to Oat Press (#e6dccd) on hover.",
-      "Do show a selected choice as solid Espresso Ink (#1f1b16) with Warm Ground (#f6f1ea) text.",
+      "Do keep green for pressable or active things: Button Green (#1d6b45) for filled buttons with text, Ledger Green (#2a9259) for bars, rings, dots, ticks and focus outlines.",
+      "Do put content in white cards (16px radius, Card shadow, no border) on the Cool Paper (#f3f4ef).",
+      "Do fill secondary controls (buttons, chips, choices, fields) with Sage Fill (#e7e9e1), stepping to Sage Press (#dcdfd4) on hover.",
+      "Do show a selected choice as solid Forest Ink Ink (#151a16) with Cool Paper (#f3f4ef) text.",
       "Do write button and tab labels as short uppercase words, weight 800, tracked 0.06-0.07em.",
-      "Do show focus with a 2px Action Orange ring.",
+      "Do show focus with a 2px Ledger Green ring.",
       "Do use Geist Mono for SQL, table data and entry names, and Geist for everything else.",
       "Do give every button and pressable card the soft press (scale .97 to .985) and keep motion inside `prefers-reduced-motion: no-preference`.",
       "Do keep touch targets at 44px or more and primary actions at 48px or more.",
-      "Do mirror every light token in the warm dark theme."
+      "Do mirror every light token in the cool dark theme."
     ],
     "donts": [
-      "Don't use orange for headings, static numbers, icons that do nothing, or decoration.",
-      "Don't put white text on Action Orange (#ff5a1f); it fails contrast.",
+      "Don't use green for headings, static numbers, icons that do nothing, or decoration.",
+      "Don't put white text on Ledger Green (#2a9259); it fails contrast.",
       "Don't draw borders around cards or outline rings around controls and wells, or use cool or blue-grey neutrals in either theme.",
-      "Don't mark a selected choice with an orange ring or apricot tint; selection inverts to ink.",
+      "Don't mark a selected choice with an green ring or apricot tint; selection inverts to ink.",
       "Don't bring back the cool grey dev-tool look or the sticky-note look this world replaced.",
       "Don't use monospace for interface labels or buttons.",
       "Don't add a second accent colour; status green, red and amber appear only as feedback, always paired with their own pale tint."

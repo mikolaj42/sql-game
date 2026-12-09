@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f1ea">
+<meta name="theme-color" content="#f3f4ef">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -28,22 +28,27 @@
 /* ==== Report Due Yesterday: warm consumer app ====
    Warm ground, white cards, ink text, one action colour (orange) only on things you can press or that are active. */
 :root{
-  --bg:#f6f1ea; --card:#ffffff; --surface:#efe7dc; --sunk:#f7f1e9; --fill2:#e6dccd; --ink:#1f1b16; --ink2:#5e554b; --muted:#6b6157; --line:#e8dfd3;
-  --act:#ff5a1f; --act-press:#e84a12; --act-ink:#ffffff; --btn:#d4430c; --btn-press:#bd3a08; --note:#ffe6d9; --note-ink:#8a2f0b;
-  --ok:#2f7a55; --ok-bg:#e5f3ea; --bad:#c2362b; --bad-bg:#fbe7e4; --warn:#8a5300; --warn-bg:#fdf0d9;
-  --kw:#b2410f; --str:#2f7a55; --num:#9a5b00; --com:#a3988b; --fn:#3c4f8a;
-  --sh:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.06);
-  --sh-pop:0 2px 6px rgba(60,40,20,.08),0 18px 48px rgba(60,40,20,.16);
+  /* palette: Ledger Green (cool paper, bookkeeping green) */
+  --bg:#f3f4ef; --card:#ffffff; --surface:#e7e9e1; --sunk:#f6f7f2; --fill2:#dcdfd4; --ink:#151a16; --ink2:#4b544d; --muted:#5f685f; --line:#dfe2d8;
+  --act:#2a9259; --act-press:#23804d; --act-ink:#ffffff; --btn:#1d6b45; --btn-press:#175a3a; --note:#dcefe3; --note-ink:#174d33;
+  --ok:#1d6b45; --ok-bg:#e1f1e7; --bad:#c2362b; --bad-bg:#fbe7e4; --warn:#8a5300; --warn-bg:#fdf0d9;
+  --kw:#1d6b45; --str:#a0522d; --num:#8a5300; --com:#959e96; --fn:#3c4f8a;
+  --sh:0 1px 2px rgba(20,35,25,.06),0 8px 24px rgba(20,35,25,.06);
+  --sh-pop:0 2px 6px rgba(20,35,25,.08),0 18px 48px rgba(20,35,25,.16);
+  --glow:0 1px 2px rgba(20,80,50,.2),0 6px 16px rgba(30,110,70,.22); --glow-hover:0 1px 2px rgba(20,80,50,.25),0 8px 20px rgba(30,110,70,.3);
+  --tab-sh:0 1px 3px rgba(20,35,25,.12); --scrim:rgba(21,26,22,.42); --theme:#f3f4ef;
   --r:10px; --rc:7px; --rs:5px;
   --sans:'Geist',system-ui,-apple-system,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#171411; --card:#221e1a; --surface:#2c2722; --sunk:#1b1815; --fill2:#38312a; --ink:#f3ede6; --ink2:#c9bfb3; --muted:#a2978a; --line:#36302a;
-  --act:#ff6a33; --act-press:#ff7d4d; --act-ink:#1a0d06; --btn:#ff6a33; --btn-press:#ff7d4d; --note:#3d2418; --note-ink:#ffc3a6;
-  --ok:#6cc495; --ok-bg:#1d3127; --bad:#ff8a7d; --bad-bg:#3b211d; --warn:#f0b454; --warn-bg:#36291a;
-  --kw:#ff9a6b; --str:#86d1a6; --num:#f0b454; --com:#7d7368; --fn:#a9b8ee;
+  --bg:#101512; --card:#18201b; --surface:#212a24; --sunk:#131915; --fill2:#2d362f; --ink:#ecf1ec; --ink2:#bfc8c0; --muted:#8f9a91; --line:#28322b;
+  --act:#4cc485; --act-press:#63d295; --act-ink:#07150d; --btn:#4cc485; --btn-press:#63d295; --note:#1c3326; --note-ink:#a6e3bf;
+  --ok:#6fd29b; --ok-bg:#18291f; --bad:#ff8a7d; --bad-bg:#3b211d; --warn:#f0b454; --warn-bg:#36291a;
+  --kw:#6fd29b; --str:#e0a878; --num:#f0b454; --com:#6f7b71; --fn:#a9b8ee;
+  --glow:0 6px 16px rgba(76,196,133,.18); --glow-hover:0 8px 20px rgba(76,196,133,.26);
+  --tab-sh:0 1px 3px rgba(0,0,0,.4); --scrim:rgba(0,0,0,.55); --theme:#101512;
   --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   --sh-pop:0 2px 6px rgba(0,0,0,.35),0 18px 48px rgba(0,0,0,.45);
   color-scheme:dark;
@@ -84,7 +89,7 @@ html{scroll-padding-top:var(--header-h,0px)}
 .flame svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--fill2);transition:fill .3s var(--ease)}
 .flame b{position:relative;margin-top:9px;font-family:var(--sans);letter-spacing:0;font-size:.9rem;font-weight:700;color:var(--ink2);line-height:1}
 .flame.on svg{fill:var(--act)}
-.flame.on b{color:#fff}
+.flame.on b{color:var(--act-ink)}
 .flame.bump svg{animation:flamebump .45s var(--ease)}
 @keyframes flamebump{40%{transform:scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.flame.bump svg{animation:none}}
@@ -135,8 +140,8 @@ html{scroll-padding-top:var(--header-h,0px)}
 .btn{font:inherit;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:10px 20px;min-height:46px;border-radius:var(--rc);border:0;background:var(--surface);box-shadow:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:hover{background:var(--fill2)}
 .btn:active:not(:disabled){transform:scale(.97)}
-.btn.primary{background:var(--btn);color:var(--act-ink);box-shadow:0 1px 2px rgba(200,60,10,.2),0 6px 16px rgba(255,90,31,.22)}
-.btn.primary:hover{background:var(--btn-press);box-shadow:0 1px 2px rgba(200,60,10,.25),0 8px 20px rgba(255,90,31,.3)}
+.btn.primary{background:var(--btn);color:var(--act-ink);box-shadow:var(--glow)}
+.btn.primary:hover{background:var(--btn-press);box-shadow:var(--glow-hover)}
 .btn.ghost{background:transparent;box-shadow:none;color:var(--ink2)}
 .btn.ghost:hover{background:var(--surface);color:var(--ink)}
 .dd-btn,.icon,.lib-copy{text-transform:none;letter-spacing:0}
@@ -274,7 +279,7 @@ tbody tr:hover td{background:var(--sunk)}
 
 /* ---- dialogs ---- */
 dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);padding:0;width:calc(100% - 32px);max-width:500px;max-height:85vh;overflow:auto;box-shadow:var(--sh-pop)}
-dialog::backdrop{background:rgba(31,27,22,.42);backdrop-filter:blur(2px)}
+dialog::backdrop{background:var(--scrim);backdrop-filter:blur(2px)}
 @media (prefers-reduced-motion:no-preference){dialog[open]{animation:dlgin .28s var(--ease)}@keyframes dlgin{from{opacity:0;transform:translateY(12px) scale(.98)}}}
 .tcard{padding:28px}
 .thead{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -386,7 +391,7 @@ html.gate:not(.authed) #intro,html.gate:not(.authed) .admin{display:none}
 .auth-mlogo{display:none;margin:0 0 24px}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface);border-radius:8px;margin-bottom:24px}
 .auth-tabs button{font:inherit;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);background:transparent;border:0;padding:10px 0;border-radius:6px;cursor:pointer}
-.auth-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,40,20,.12)}
+.auth-tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--tab-sh)}
 .auth-title{font-size:1.7rem;font-weight:800;letter-spacing:-.025em;color:var(--ink);margin:0 0 6px}
 .auth-sub{color:var(--ink2);margin:0 0 20px}
 .auth-card .acc-oauth{margin:0}
@@ -650,7 +655,7 @@ dialog:has(.concept){max-width:680px}
   main h2,.daily,.schemaMini,#tablesBtn{display:none !important}
   .mtabs{display:flex;order:1;flex:none;gap:4px;padding:4px;background:var(--surface);border-radius:8px}
   .mtabs button{flex:1;position:relative;font:inherit;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);background:transparent;border:0;border-radius:6px;padding:9px 0;cursor:pointer}
-  .mtabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(60,40,20,.14)}
+  .mtabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--tab-sh)}
   .mtabs .dot{position:absolute;top:6px;right:calc(50% - 30px);width:8px;height:8px;border-radius:50%;background:var(--act)}
   .mtabs .dot[hidden]{display:none}
   .timer{order:0;margin:0}
@@ -1519,7 +1524,7 @@ $("profileMenu").addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", () => { toggleDd(false); toggleProfile(false); });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ toggleDd(false); toggleProfile(false); } });
 
-function renderTheme(){ $("accTheme").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); if(document.querySelector){ const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = document.documentElement.dataset.theme==="dark" ? "#171411" : "#f6f1ea"; } $("themeRow").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); }
+function renderTheme(){ $("accTheme").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); if(document.querySelector){ const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = document.documentElement.dataset.theme==="dark" ? "#101512" : "#f3f4ef"; } $("themeRow").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); }
 function setTheme(t){ document.documentElement.dataset.theme = t; try{ localStorage.setItem("sqlgame-theme", t); }catch(e){} renderTheme(); }
 $("dailyBtn").onclick = () => { if(level==="random" || stats.dailyDone[level]===today()) return; say("Special request for today. It pays double.", "boss"); nextTask(dailyTask()); };
 $("awards").onclick = () => { toggleProfile(false); renderTrophies(); $("trophies").showModal(); };
