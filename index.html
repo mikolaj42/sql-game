@@ -465,19 +465,22 @@ body.careermap main,body.librarymap main,body.pathmap main{display:none}
 .cboard-sub{color:var(--ink2);margin:0 0 14px;max-width:60ch}
 .cboard-head .bar{max-width:520px;height:10px}
 .cprojects{display:grid;gap:12px;margin-top:20px}
-.cproj{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-align:left;width:100%;padding:18px 20px;border-radius:var(--r);background:var(--card);border:0;box-shadow:var(--sh);color:var(--ink);cursor:pointer;font:inherit}
+.cproj{display:grid;grid-template-columns:88px 1fr auto;gap:20px;align-items:stretch;overflow:hidden;text-align:left;width:100%;padding:0;border-radius:var(--r);background:var(--card);border:0;box-shadow:var(--sh);color:var(--ink);cursor:pointer;font:inherit}
 .cproj:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--sh-pop)}
 .cproj:disabled{cursor:not-allowed;background:var(--surface);box-shadow:none}
 .cproj:disabled b,.cproj:disabled .cnum{color:var(--muted)}
 .cproj b{display:block;font-size:1.08rem;font-weight:700;letter-spacing:-.01em}
 .cproj small{display:block;color:var(--muted);font-size:.8rem;font-weight:400;margin-bottom:10px}
 .cproj .bar{height:6px}
-.cproj .cprog{font-size:.8rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
-.cnum{width:48px;height:48px;border-radius:8px;display:grid;place-items:center;font-weight:800;background:var(--surface);color:var(--ink)}
+.cproj .cmid{align-self:center;padding:18px 0;min-width:0}
+.cproj .cprog{align-self:center;padding-right:20px;font-size:.8rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+/* chapter state: a full-height coloured band on the left with a big number, check or lock */
+.cnum{display:grid;place-items:center;font-size:2.1rem;font-weight:800;letter-spacing:-.03em;line-height:1;background:var(--surface);color:var(--ink)}
 .cproj.current .cnum{background:var(--btn);color:var(--act-ink)}
 .cproj.done .cnum{background:var(--note);color:var(--note-ink)}
-.cnum svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.cproj.locked .cnum svg{stroke-width:2.2;width:20px;height:20px}
+.cnum svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cproj.locked .cnum{background:var(--fill2)}
+.cproj.locked .cnum svg{stroke-width:2;width:28px;height:28px}
 .chead{margin:8px 0 20px;display:flex;flex-direction:column}
 .ceyebrow{order:2;color:var(--muted);font-size:.92rem;font-weight:600;margin:0 0 12px}
 .chead h2{order:1;font-size:2rem;font-weight:800;letter-spacing:-.03em;margin:2px 0 4px}
@@ -699,8 +702,11 @@ dialog:has(.concept){max-width:680px}
   /* views that scroll on their own */
   #careerView{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;max-width:none;padding:4px 16px 24px}
   #libraryView{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px}
-  .cproj{padding:14px;gap:12px}
-  .cnum{width:42px;height:42px;border-radius:8px}
+  .cproj{grid-template-columns:64px 1fr auto;gap:14px}
+  .cproj .cmid{padding:14px 0}
+  .cproj .cprog{padding-right:14px}
+  .cnum{font-size:1.7rem}
+  .cnum svg{width:28px;height:28px}
   .chead h2,.cboard-head h2{font-size:1.6rem}
   .cmeta .clesson{display:none}
   .lib-name{font-size:1.5rem}
