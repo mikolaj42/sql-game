@@ -87,7 +87,8 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 
 ## Testing
 - `python3 tools/validate_content.py` for tasks and exercises, `python3 tools/validate_career.py` for Career, `python3 tools/validate_library.py` for the Library. Run the one that matches after every content change.
-- No automated UI tests yet. Open with Live Server (port 5500) on the Mac, and the live site on the iPhone.
+- `/check` (in Claude Code) runs the three validators plus a service-worker shell check. The old simulation tests (fake DOM + node:sqlite) lived outside the project and were lost; rebuilding a small headless test with Playwright is a good next task.
+- No automated UI tests in the repo yet. Open with Live Server (port 5500) on the Mac, and the live site on the iPhone.
 - Phone layout is under `@media (max-width:700px)` and `(hover:none) and (pointer:coarse)`.
 
 ## Roadmap (agreed direction: Duolingo-style)
@@ -96,3 +97,9 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 3. Then: streak freeze, missions, coins and shop, spaced repetition of mistakes.
 4. Later: leagues and friends (needs server-side checks), split `index.html` into modules with a bundler, App Store and Google Play via a wrapper (Sign in with Apple needed), payments for the premium units (`premium: true` in `career.js`, `hasPremium()` in `index.html`).
 5. Before a public launch: privacy policy and terms (the site collects emails).
+
+## Working in Claude Code
+- The owner is not a programmer: explain in plain Polish, give deploy steps, say what was only tested in simulation and not seen on screen.
+- Work directly in the repo (no more copying files). Use `/check` before committing and `/deploy` to commit and push. Bump `VERSION` in `sw.js` whenever a shell file changes.
+- Still open on the owner's side: run the four `supabase_*.sql` files in Supabase, Google OAuth, Supabase Site URL/redirect URLs, test on a real iPhone, privacy policy and terms before launch. After deploying the ownership fix, accounts with mixed progress need Reset progress.
+- Ideas offered, not decided: tie level titles to Career projects, remove unused Path CSS, remove the theme icon next to the profile icon.
