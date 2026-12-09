@@ -634,11 +634,11 @@
   ],
   "narrative": {
     "northStar": "The Friendly Desk",
-    "overview": "A warm consumer app, not a developer tool. Soft white cards float on a warm oat ground, text is a deep espresso ink with warm greys, and labels are written in plain language. The player's attention is pulled along one line: who is asking (the boss), what to write (the editor), whether it worked (the result), and then the one orange button to press. Everything else stays quiet, tinted and warm, so the next step is always obvious.\n\nDensity is comfortable rather than compact: generous card padding (20px), 44px minimum touch targets, a 15px medium-weight body. Depth comes from soft, warm-tinted two-layer shadows rather than borders, and controls are solid tonal fills rather than outlines: secondary buttons, chips, choices and fields sit on Oat Fill and darken one step on hover. Button labels and tab labels are short uppercase words in heavy, tracked Figtree, so every pressable thing reads as a button at a glance. Motion is small and physical: cards lift 2px on hover, every button and card compresses slightly on press, chat messages and dialogs ease in on a long-tail curve.\n\nThis world replaced an earlier cool-grey dev-tool look and a sticky-note look; both are rejected. The light and dark themes are the same world: the dark theme is a warm brown-black, never a blue-grey.",
+    "overview": "A warm consumer app, not a developer tool. Soft white cards float on a warm oat ground, text is a deep espresso ink with warm greys, and labels are written in plain language. The player's attention is pulled along one line: who is asking (the boss), what to write (the editor), whether it worked (the result), and then the one orange button to press. Everything else stays quiet, tinted and warm, so the next step is always obvious.\n\nDensity is comfortable rather than compact: generous card padding (20px), 44px minimum touch targets, a 15px medium-weight body. Depth comes from soft, warm-tinted two-layer shadows rather than borders, and controls are solid tonal fills rather than outlines: secondary buttons, chips, choices and fields sit on Oat Fill and darken one step on hover. Button labels and tab labels are short uppercase words in heavy, tracked Geist, so every pressable thing reads as a button at a glance. Motion is small and physical: cards lift 2px on hover, every button and card compresses slightly on press, chat messages and dialogs ease in on a long-tail curve.\n\nThis world replaced an earlier cool-grey dev-tool look and a sticky-note look; both are rejected. The light and dark themes are the same world: the dark theme is a warm brown-black, never a blue-grey.",
     "keyCharacteristics": [
       "Warm oat ground, white cards with no border, soft warm shadow.",
       "One action colour (orange), used only on things you can press or that are currently active.",
-      "Figtree for all interface text, JetBrains Mono only for code and data.",
+      "Geist for all interface text, Geist Mono only for code and data.",
       "Filled controls, no outline rings: oat fills for secondary controls, ink fill for the selected choice.",
       "Uppercase, heavy, tracked labels on buttons and tabs.",
       "Rounded, friendly geometry: 12px controls, 16px cards, pill chips, speech-bubble corners on boss messages.",
@@ -667,7 +667,7 @@
       },
       {
         "name": "The Mono Means Work Rule",
-        "body": "JetBrains Mono is reserved for SQL, table names, column data and library entry names. Interface labels, buttons and headings are always Figtree.",
+        "body": "Geist Mono is reserved for SQL, table names, column data and library entry names. Interface labels, buttons and headings are always Geist.",
         "section": "typography"
       },
       {
@@ -698,7 +698,7 @@
       "Do show a selected choice as solid Espresso Ink (#1f1b16) with Warm Ground (#f6f1ea) text.",
       "Do write button and tab labels as short uppercase words, weight 800, tracked 0.06-0.07em.",
       "Do show focus with a 2px Action Orange ring.",
-      "Do use JetBrains Mono for SQL, table data and entry names, and Figtree for everything else.",
+      "Do use Geist Mono for SQL, table data and entry names, and Geist for everything else.",
       "Do give every button and pressable card the soft press (scale .97 to .985) and keep motion inside `prefers-reduced-motion: no-preference`.",
       "Do keep touch targets at 44px or more and primary actions at 48px or more.",
       "Do mirror every light token in the warm dark theme."

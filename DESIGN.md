@@ -45,46 +45,46 @@ colors:
   night-apricot-ink: "#ffc3a6"
 typography:
   display:
-    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontFamily: "Geist, system-ui, -apple-system, sans-serif"
     fontSize: "clamp(3rem, 4.6vw, 5rem)"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontFamily: "Geist, system-ui, -apple-system, sans-serif"
     fontSize: "2rem"
     fontWeight: 800
     lineHeight: 1.15
     letterSpacing: "-0.03em"
   title:
-    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontFamily: "Geist, system-ui, -apple-system, sans-serif"
     fontSize: "1.35rem"
     fontWeight: 800
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontFamily: "Geist, system-ui, -apple-system, sans-serif"
     fontSize: "15px"
     fontWeight: 500
     lineHeight: 1.5
   label:
-    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontFamily: "Geist, system-ui, -apple-system, sans-serif"
     fontSize: "0.78rem"
     fontWeight: 700
     lineHeight: 1.3
   button-label:
-    fontFamily: "Figtree, system-ui, -apple-system, sans-serif"
+    fontFamily: "Geist, system-ui, -apple-system, sans-serif"
     fontSize: "0.82rem"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "0.07em"
   code:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Geist Mono, ui-monospace, monospace"
     fontSize: "0.95rem"
     fontWeight: 400
     lineHeight: 1.7
   data:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Geist Mono, ui-monospace, monospace"
     fontSize: "0.84rem"
     fontWeight: 400
     lineHeight: 1.5
@@ -207,14 +207,14 @@ components:
 
 A warm consumer app, not a developer tool. Soft white cards float on a warm oat ground, text is a deep espresso ink with warm greys, and labels are written in plain language. The player's attention is pulled along one line: who is asking (the boss), what to write (the editor), whether it worked (the result), and then the one orange button to press. Everything else stays quiet, tinted and warm, so the next step is always obvious.
 
-Density is comfortable rather than compact: generous card padding (20px), 44px minimum touch targets, a 15px medium-weight body. Depth comes from soft, warm-tinted two-layer shadows rather than borders, and controls are solid tonal fills rather than outlines: secondary buttons, chips, choices and fields sit on Oat Fill and darken one step on hover. Button labels and tab labels are short uppercase words in heavy, tracked Figtree, so every pressable thing reads as a button at a glance. Motion is small and physical: cards lift 2px on hover, every button and card compresses slightly on press, chat messages and dialogs ease in on a long-tail curve.
+Density is comfortable rather than compact: generous card padding (20px), 44px minimum touch targets, a 15px medium-weight body. Depth comes from soft, warm-tinted two-layer shadows rather than borders, and controls are solid tonal fills rather than outlines: secondary buttons, chips, choices and fields sit on Oat Fill and darken one step on hover. Button labels and tab labels are short uppercase words in heavy, tracked Geist, so every pressable thing reads as a button at a glance. Motion is small and physical: cards lift 2px on hover, every button and card compresses slightly on press, chat messages and dialogs ease in on a long-tail curve.
 
 This world replaced an earlier cool-grey dev-tool look and a sticky-note look; both are rejected. The light and dark themes are the same world: the dark theme is a warm brown-black, never a blue-grey.
 
 **Key Characteristics:**
 - Warm oat ground, white cards with no border, soft warm shadow.
 - One action colour (orange), used only on things you can press or that are currently active.
-- Figtree for all interface text, JetBrains Mono only for code and data.
+- Geist for all interface text, Geist Mono only for code and data.
 - Filled controls, no outline rings: oat fills for secondary controls, ink fill for the selected choice.
 - Uppercase, heavy, tracked labels on buttons and tabs.
 - Rounded, friendly geometry: 12px controls, 16px cards, pill chips, speech-bubble corners on boss messages.
@@ -259,11 +259,11 @@ A warm, low-chroma neutral family carries the whole interface; a single saturate
 
 ## Typography
 
-**Display Font:** Figtree (with system-ui, -apple-system, sans-serif)
-**Body Font:** Figtree
-**Label/Mono Font:** JetBrains Mono (with ui-monospace, monospace), for code and data only
+**Display Font:** Geist (with system-ui, -apple-system, sans-serif)
+**Body Font:** Geist
+**Label/Mono Font:** Geist Mono (with ui-monospace, monospace), for code and data only
 
-**Character:** Figtree is round, open and friendly at heavy weights, which gives headings their consumer-app confidence; JetBrains Mono marks everything the player types or the database returns as "the work".
+**Character:** Geist is round, open and friendly at heavy weights, which gives headings their consumer-app confidence; Geist Mono marks everything the player types or the database returns as "the work".
 
 ### Hierarchy
 - **Display** (800, clamp(3rem, 4.6vw, 5rem) on desktop, 2.6rem base, 1.6rem on phones, line-height 1.05, -0.04em): the home-screen greeting and the login hero line (clamp(2.4rem, 3.6vw, 3.6rem), 14ch max).
@@ -272,11 +272,11 @@ A warm, low-chroma neutral family carries the whole interface; a single saturate
 - **Body** (500, 15px, line-height 1.5): all running text. Lesson and library definitions open up to line-height 1.6 and cap at 70ch. Section headings inside cards use 700 at 0.95rem.
 - **Label** (700, 0.78rem): the "who" line on chat bubbles, table column headers, small meta. These stay sentence case, no tracking.
 - **Button Label** (800, 0.82rem, uppercase, 0.07em tracking): every button label; full-width form buttons 0.88rem; phone action bar 0.74rem at 0.05em. Segmented tabs use the same voice at 0.74-0.8rem with 0.06em. Dropdown triggers, icon buttons and the Copy button are exempt and stay sentence case.
-- **Code** (JetBrains Mono 400, 0.95rem, line-height 1.7): the editor, gap exercises, word-bank chips, quick-symbol keys.
-- **Data** (JetBrains Mono 400, 0.84rem, tabular numbers): result tables; table previews drop to 0.74rem. The library entry name uses mono 600 at 1.9rem as its headline.
+- **Code** (Geist Mono 400, 0.95rem, line-height 1.7): the editor, gap exercises, word-bank chips, quick-symbol keys.
+- **Data** (Geist Mono 400, 0.84rem, tabular numbers): result tables; table previews drop to 0.74rem. The library entry name uses mono 600 at 1.9rem as its headline.
 
 ### Named Rules
-**The Mono Means Work Rule.** JetBrains Mono is reserved for SQL, table names, column data and library entry names. Interface labels, buttons and headings are always Figtree.
+**The Mono Means Work Rule.** Geist Mono is reserved for SQL, table names, column data and library entry names. Interface labels, buttons and headings are always Geist.
 
 **The Shouted Button Rule.** Buttons and tabs speak in short uppercase words, weight 800, tracked 0.06-0.07em. Headings and body text are never uppercase.
 
@@ -368,7 +368,7 @@ Pill track in Sand Line with a white knob; on, the track is Action Orange and th
 - **Do** show a selected choice as solid Espresso Ink (#1f1b16) with Warm Ground (#f6f1ea) text.
 - **Do** write button and tab labels as short uppercase words, weight 800, tracked 0.06-0.07em.
 - **Do** show focus with a 2px Action Orange ring.
-- **Do** use JetBrains Mono for SQL, table data and entry names, and Figtree for everything else.
+- **Do** use Geist Mono for SQL, table data and entry names, and Geist for everything else.
 - **Do** give every button and pressable card the soft press (scale .97 to .985) and keep motion inside `prefers-reduced-motion: no-preference`.
 - **Do** keep touch targets at 44px or more and primary actions at 48px or more.
 - **Do** mirror every light token in the warm dark theme.

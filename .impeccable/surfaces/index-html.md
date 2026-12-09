@@ -13,7 +13,7 @@ Scope: every screen of the single-page game (login, home, workspace, Career, Lib
 
 THESIS: A friendly consumer app, not a developer tool: soft white cards on a warm ground, plain-language labels, and the one bright colour is always something you can press. Refuses the cool grey dev-tool default and the old sticky-note look.
 
-OWN-WORLD: Warm ground #f6f1ea, white cards (radius 16, soft two-layer shadow, no border), soft fill #efe7dc, ink #1f1b16 with warm greys; action orange #ff5a1f only on actionable or active things (primary buttons, active tab, progress fill, selected choice ring). Figtree for UI, JetBrains Mono only for code and data. Warm dark theme mirrors it (#171411 ground, #221e1a cards).
+OWN-WORLD: Warm ground #f6f1ea, white cards (radius 16, soft two-layer shadow, no border), soft fill #efe7dc, ink #1f1b16 with warm greys; action orange #ff5a1f only on actionable or active things (primary buttons, active tab, progress fill, selected choice ring). Geist for UI, Geist Mono only for code and data. Warm dark theme mirrors it (#171411 ground, #221e1a cards).
 
 STORY: The player sees who asks (the boss), what to write (editor), and whether it worked (result), then presses the one orange button.
 
