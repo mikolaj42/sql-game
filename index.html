@@ -439,16 +439,16 @@ html.gate:not(.authed) #intro,html.gate:not(.authed) .admin{display:none}
 .modes-row.three{grid-template-columns:repeat(3,1fr)}
 .mode{display:grid;grid-template-columns:1fr auto;column-gap:16px;row-gap:4px;align-content:start;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:var(--r);box-shadow:var(--sh);padding:20px;cursor:pointer}
 .modes-row .mode{grid-template-columns:1fr}
-.mode b{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+.mode b{font-size:1.6rem;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-bottom:4px}
 .mode .d{color:var(--ink2);font-size:.9rem;font-weight:400;line-height:1.45}
-.mode .m{font-size:.76rem;font-weight:400;color:var(--muted);margin-top:10px}
+.mode .m{display:none}  /* meta lines hidden on the mode cards for now; JS still fills them */
 .micon{width:40px;height:40px;border-radius:7px;display:grid;place-items:center;background:var(--surface);color:var(--ink);margin-bottom:10px}
 .micon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mode .go{grid-column:2;grid-row:1 / 4;align-self:center;width:48px;height:48px;border-radius:8px;display:grid;place-items:center;font-size:1.3rem;font-weight:700;background:var(--note);color:var(--btn)}
 .mode:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--sh-pop)}
 .mode:active:not(:disabled){transform:scale(.985)}
 .mode.primary{padding:24px}
-.mode.primary b{font-size:1.5rem}
+.mode.primary b{font-size:2rem}
 .mode.primary .go{background:var(--btn);color:var(--act-ink)}
 .mode.primary .m{color:var(--ink2)}
 .mode:disabled{opacity:.55;cursor:wait}
@@ -591,8 +591,8 @@ dialog:has(.concept){max-width:680px}
   .home-sub{font-size:clamp(1.05rem,1.2vw,1.3rem)}
   .home-summary,.boss-note{max-width:clamp(420px,34vw,600px)}
   .boss-note{font-size:clamp(1rem,1.1vw,1.2rem)}
-  .mode b{font-size:clamp(1.15rem,1.4vw,1.45rem)}
-  .mode.primary b{font-size:clamp(1.4rem,1.8vw,1.9rem)}
+  .mode b{font-size:clamp(1.5rem,1.8vw,2rem)}
+  .mode.primary b{font-size:clamp(1.9rem,2.5vw,2.7rem)}
   .mode .d{font-size:clamp(.92rem,1vw,1.05rem)}
   .CodeMirror,.CodeMirror-scroll{min-height:clamp(180px,30vh,480px)}
   .CodeMirror-scroll{max-height:56vh}
@@ -757,8 +757,8 @@ dialog:has(.concept){max-width:680px}
   .modes{gap:8px}
   .mode{padding:14px}
   .mode.primary{padding:16px}
-  .mode b{font-size:1.05rem}
-  .mode.primary b{font-size:1.2rem}
+  .mode b{font-size:1.3rem}
+  .mode.primary b{font-size:1.6rem}
   .mode .d{font-size:.82rem}
   .mode .m{margin-top:4px}
   .mode .go{width:40px;height:40px;border-radius:8px}
