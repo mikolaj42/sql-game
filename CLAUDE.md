@@ -87,8 +87,9 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 
 ## Testing
 - `python3 tools/validate_content.py` for tasks and exercises, `python3 tools/validate_career.py` for Career, `python3 tools/validate_library.py` for the Library. Run the one that matches after every content change.
-- `/check` (in Claude Code) runs the three validators plus a service-worker shell check. The old simulation tests (fake DOM + node:sqlite) lived outside the project and were lost; rebuilding a small headless test with Playwright is a good next task.
-- No automated UI tests in the repo yet. Open with Live Server (port 5500) on the Mac, and the live site on the iPhone.
+- `/check` (in Claude Code) runs the three validators, the service-worker shell check and the browser tests.
+- Browser tests (Playwright) live in `tests/`: `game.spec.js` plays the game as a new guest on desktop Chrome and on an iPhone 13 (WebKit): menu, Freeplay lock, a Career lesson with a wrong and a right answer (money is paid only for the right one), reload keeps progress, Run, Freeplay via admin mode, Library search, Endless start, settings (daily goal, dark mode), awards dialog, phone page never scrolls. Run: `cd tests && npm test` (about 20 s; needs internet for the CDN libraries). First time on a new computer: `cd tests && npm install && npx playwright install chromium webkit`. `tests/serve.py` serves the game with empty Supabase keys and without the service worker. Failures leave screenshots and traces in `tests/results/` (`npm run report` opens the report). Add a test when you add a feature; the tests reach into game globals (`cm`, `current`, `points`, `solutionOf`), so renaming those needs the tests updated.
+- Open with Live Server (port 5500) on the Mac, and the live site on the iPhone.
 - Phone layout is under `@media (max-width:700px)` and `(hover:none) and (pointer:coarse)`.
 
 ## Roadmap (agreed direction: Duolingo-style)
