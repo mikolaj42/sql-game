@@ -4,3 +4,4 @@ node_modules/
 tests/results/
 tests/report/
 app/
+.impeccable/live/

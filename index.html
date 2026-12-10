@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="favicon-64.png">
 <title>Report Due Yesterday – practice SQL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css">
@@ -38,7 +38,7 @@
   --glow:0 1px 2px rgba(20,70,140,.2),0 6px 16px rgba(31,111,209,.22); --glow-hover:0 1px 2px rgba(20,70,140,.25),0 8px 20px rgba(31,111,209,.3);
   --tab-sh:0 1px 3px rgba(18,30,52,.12); --scrim:rgba(18,24,33,.42); --theme:#f3f6fa;
   --r:0px; --rc:0px; --rs:0px;
-  --sans:'Geist',system-ui,-apple-system,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --sans:'Instrument Sans',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
@@ -733,7 +733,7 @@ dialog:has(.concept){max-width:680px}
   .goalpick button{padding:9px 2px;font-size:.8rem}
 }
 
-/* numbers use the mono face (Geist Mono) */
+/* numbers use the UI sans with tabular figures */
 .lvl b,.streak-chip b,.goscore b,.timer .trow b{font-family:var(--sans);font-variant-numeric:tabular-nums}
 #lvlXp,#hXp,#hGoalText,#dailyInfo,.lessonbar span,.cprog,.cprog span{font-variant-numeric:tabular-nums}
 .lvl b,.streak-chip b,.goscore b,.stats b{letter-spacing:-.02em}
@@ -1085,6 +1085,11 @@ dialog:has(.concept){max-width:680px}
 /* Career board: description under the big heading */
 .cboard-desc{max-width:62ch;margin:-6px 0 20px;font-size:1rem;line-height:1.55;color:var(--ink2)}
 @media (max-width:700px){ .cboard-desc{font-size:.9rem;margin:-4px 0 14px} .hm-chapter b{font-size:.92rem} }
+/* home type (Instrument Sans, chosen in Impeccable live) */
+#intro .hm-grid{letter-spacing:.005em}
+#intro .hm-career > b{font-weight:600;letter-spacing:-.025em}
+#intro .hm-modes .mode b{font-weight:600}
+#intro :is(.hm-lab,.flame-lab,.hm-chapter small,.hm-cta){letter-spacing:.08em;font-weight:600}
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
