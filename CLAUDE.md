@@ -92,7 +92,8 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 - Open with Live Server (port 5500) on the Mac, and the live site on the iPhone.
 - Phone layout is under `@media (max-width:700px)` and `(hover:none) and (pointer:coarse)`.
 
-## iOS app (Capacitor, private for now)
+## iOS app (Capacitor, paused)
+- Paused by the owner. `app/` exists only on the owner's Mac and is in `.gitignore`: committing it broke GitHub Pages (a symlink in `app/ios/App/CapApp-SPM/symlinks` points into `app/node_modules`, which is not in the repo). If the app is resumed, keep it out of the published site (separate repo or branch) or remove that symlink first.
 - `app/` wraps the game in a native iOS app with Capacitor. `app/build_www.py` copies the game into `app/www` and swaps every CDN library and the Google fonts for local copies from `app/node_modules` (the app works offline), removes the service worker, adds the classes `standalone native` (Google sign-in hidden), points e-mail links (sign-up, password reset) at the website, and changes the sign-in note. It stops with an error when the website text it replaces has changed: update `REPLACE` there.
 - After any change to the game: `cd app && npm run build` (copies the game and syncs Xcode), then run from Xcode (`npm run open`). First time on a new computer: `cd app && npm install`.
 - Xcode project: `app/ios/App/App.xcodeproj`, bundle id `com.reportdueyesterday.app`. Icon and launch screen are made by `swift tools/make_images.swift` (run in `app/`) from `icon-512.png` and `logo-light.png`.
