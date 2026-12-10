@@ -1006,6 +1006,29 @@ dialog:has(.concept){max-width:680px}
 .hm-badge i{max-width:48px;border-radius:50%;background:none;border:2px solid color-mix(in srgb, var(--muted) 42%, transparent);color:color-mix(in srgb, var(--muted) 55%, transparent);transition:background .25s var(--ease),border-color .25s,color .25s}
 .hm-badge i svg{width:50%;height:50%;stroke-width:2.6}
 .hm-badge.on i{background:var(--btn);border-color:var(--btn);color:#fff}
+
+/* home mode cards: a full-width coloured band on top with the icon, like the Career project cards */
+#intro .hm-modes .mode{padding:0;overflow:hidden;grid-template-rows:auto 1fr auto auto;row-gap:4px}
+#intro .hm-modes .micon{width:auto;height:104px;margin:0 0 18px;border-radius:0;background:var(--note);color:var(--note-ink);align-self:stretch}
+#intro .hm-modes .micon svg{width:34px;height:34px;stroke-width:2}
+#intro .hm-modes .mode > :not(.micon){margin-left:22px;margin-right:22px}
+#intro .hm-modes .mode b{align-self:end}
+#intro .hm-modes .mode > :last-child{margin-bottom:22px}
+#intro .hm-modes .mode.locked .micon{background:var(--fill2);color:var(--muted);opacity:1}
+@media (min-width:960px){
+  #intro .hm-modes .micon{height:clamp(112px,11vw,150px);margin-bottom:22px}
+  #intro .hm-modes .micon svg{width:40px;height:40px}
+  #intro .hm-modes .mode > :not(.micon){margin-left:26px;margin-right:26px}
+  #intro .hm-modes .mode > :last-child{margin-bottom:26px}
+}
+@media (max-width:700px){
+  #intro .hm-modes .micon{height:54px;margin-bottom:8px}
+  #intro .hm-modes .micon svg{width:22px;height:22px}
+  #intro .hm-modes .mode > :not(.micon){margin-left:10px;margin-right:10px}
+  #intro .hm-modes .mode > :last-child{margin-bottom:12px}
+}
+/* left panel: every text is bold */
+#intro .hm-profile :is(#hName,#hSkillSum,#hGoalText,.hm-skill span,.hm-skill small,.hm-badge small){font-weight:600}
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
