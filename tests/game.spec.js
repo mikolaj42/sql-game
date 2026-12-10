@@ -41,7 +41,7 @@ async function showQueryTab(page, testInfo) {
 
 test("menu loads without errors", async ({ page }) => {
   const errors = await openGame(page);
-  await expect(page.locator(".hm-logo")).toContainText("Report Due");
+  await expect(page.locator(".hm-logo:visible")).toContainText("Report Due");
   await expect(page.locator("#hBalance")).toHaveText("$0");
   await expect(page.locator('#intro [data-mode="library"]')).toBeEnabled();
   await expect(page.locator('#intro [data-mode="endless"]')).toBeEnabled();
