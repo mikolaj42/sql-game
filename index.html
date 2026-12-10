@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f4ef">
+<meta name="theme-color" content="#f3f6fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -28,27 +28,27 @@
 /* ==== Report Due Yesterday: warm consumer app ====
    Warm ground, white cards, ink text, one action colour (orange) only on things you can press or that are active. */
 :root{
-  /* palette: Ledger Green (cool paper, bookkeeping green) */
-  --bg:#f3f4ef; --card:#ffffff; --surface:#e7e9e1; --sunk:#f6f7f2; --fill2:#dcdfd4; --ink:#151a16; --ink2:#4b544d; --muted:#5f685f; --line:#dfe2d8;
-  --act:#2a9259; --act-press:#23804d; --act-ink:#ffffff; --btn:#1d6b45; --btn-press:#175a3a; --note:#dcefe3; --note-ink:#174d33;
-  --ok:#1d6b45; --ok-bg:#e1f1e7; --bad:#c2362b; --bad-bg:#fbe7e4; --warn:#8a5300; --warn-bg:#fdf0d9;
-  --kw:#1d6b45; --str:#a0522d; --num:#8a5300; --com:#959e96; --fn:#3c4f8a;
-  --sh:0 1px 2px rgba(20,35,25,.06),0 8px 24px rgba(20,35,25,.06);
-  --sh-pop:0 2px 6px rgba(20,35,25,.08),0 18px 48px rgba(20,35,25,.16);
-  --glow:0 1px 2px rgba(20,80,50,.2),0 6px 16px rgba(30,110,70,.22); --glow-hover:0 1px 2px rgba(20,80,50,.25),0 8px 20px rgba(30,110,70,.3);
-  --tab-sh:0 1px 3px rgba(20,35,25,.12); --scrim:rgba(21,26,22,.42); --theme:#f3f4ef;
-  --r:10px; --rc:7px; --rs:5px;
+  /* palette: Clear Blue (cool paper, light sky blues) */
+  --bg:#f3f6fa; --card:#ffffff; --surface:#e6ecf3; --sunk:#f6f8fb; --fill2:#d7e0ea; --ink:#121821; --ink2:#2c3a50; --muted:#46566e; --line:#dde4ec;
+  --act:#3b8ef0; --act-press:#2a7de0; --act-ink:#ffffff; --btn:#1f6fd1; --btn-press:#195db1; --note:#dcebfc; --note-ink:#134a8c;
+  --ok:#1f6fd1; --ok-bg:#e2eefc; --bad:#c2362b; --bad-bg:#fbe7e4; --warn:#8a5300; --warn-bg:#fdf0d9;
+  --kw:#1f6fd1; --str:#a0522d; --num:#8a5300; --com:#919aa6; --fn:#6a4fb5;
+  --sh:0 1px 2px rgba(18,30,52,.06),0 8px 24px rgba(18,30,52,.06);
+  --sh-pop:0 2px 6px rgba(18,30,52,.08),0 18px 48px rgba(18,30,52,.16);
+  --glow:0 1px 2px rgba(20,70,140,.2),0 6px 16px rgba(31,111,209,.22); --glow-hover:0 1px 2px rgba(20,70,140,.25),0 8px 20px rgba(31,111,209,.3);
+  --tab-sh:0 1px 3px rgba(18,30,52,.12); --scrim:rgba(18,24,33,.42); --theme:#f3f6fa;
+  --r:0px; --rc:0px; --rs:0px;
   --sans:'Geist',system-ui,-apple-system,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --bg:#101512; --card:#18201b; --surface:#212a24; --sunk:#131915; --fill2:#2d362f; --ink:#ecf1ec; --ink2:#bfc8c0; --muted:#8f9a91; --line:#28322b;
-  --act:#4cc485; --act-press:#63d295; --act-ink:#07150d; --btn:#4cc485; --btn-press:#63d295; --note:#1c3326; --note-ink:#a6e3bf;
-  --ok:#6fd29b; --ok-bg:#18291f; --bad:#ff8a7d; --bad-bg:#3b211d; --warn:#f0b454; --warn-bg:#36291a;
-  --kw:#6fd29b; --str:#e0a878; --num:#f0b454; --com:#6f7b71; --fn:#a9b8ee;
-  --glow:0 6px 16px rgba(76,196,133,.18); --glow-hover:0 8px 20px rgba(76,196,133,.26);
-  --tab-sh:0 1px 3px rgba(0,0,0,.4); --scrim:rgba(0,0,0,.55); --theme:#101512;
+  --bg:#0f141b; --card:#171e28; --surface:#1f2834; --sunk:#121821; --fill2:#2a3442; --ink:#e9eef5; --ink2:#c6d4e8; --muted:#9aaac2; --line:#263040;
+  --act:#62aefc; --act-press:#80befd; --act-ink:#06121f; --btn:#62aefc; --btn-press:#80befd; --note:#172a43; --note-ink:#aacff8;
+  --ok:#7cbcff; --ok-bg:#15253b; --bad:#ff8a7d; --bad-bg:#3b211d; --warn:#f0b454; --warn-bg:#36291a;
+  --kw:#7cbcff; --str:#e0a878; --num:#f0b454; --com:#6c7686; --fn:#c6aef2;
+  --glow:0 6px 16px rgba(98,174,252,.18); --glow-hover:0 8px 20px rgba(98,174,252,.26);
+  --tab-sh:0 1px 3px rgba(0,0,0,.4); --scrim:rgba(0,0,0,.55); --theme:#0f141b;
   --sh:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
   --sh-pop:0 2px 6px rgba(0,0,0,.35),0 18px 48px rgba(0,0,0,.45);
   color-scheme:dark;
@@ -881,10 +881,10 @@ dialog:has(.concept){max-width:680px}
 @media (max-width:700px){ #intro .hm-modes .mode .d{min-height:0} .hm-track{display:none} }
 
 /* the stats panel has its own tint so it reads apart from the mode cards */
-:root{--panel:#e4e9de;--panel-line:#d3d9cc}
-:root[data-theme=dark]{--panel:#1d2a22;--panel-line:#2b3a30}
+:root{--panel:#e1eaf5;--panel-line:#cdd9e7}
+:root[data-theme=dark]{--panel:#182537;--panel-line:#26364c}
 #intro .hm-profile{background:var(--panel);box-shadow:none;--surface:var(--fill2);--sunk:var(--card);--line:var(--panel-line)}
-:root[data-theme=dark] #intro .hm-profile{--fill2:#2f4136}
+:root[data-theme=dark] #intro .hm-profile{--fill2:#2c3d55}
 .hm-who{flex-wrap:nowrap}
 .hm-id{flex:1}
 .hm-streak{flex:none}
@@ -1029,6 +1029,62 @@ dialog:has(.concept){max-width:680px}
 }
 /* left panel: every text is bold */
 #intro .hm-profile :is(#hName,#hSkillSum,#hGoalText,.hm-skill span,.hm-skill small,.hm-badge small){font-weight:600}
+
+/* square interface: no rounded corners anywhere. Only true circles stay round:
+   status dots, the progress ring and the award checkmarks */
+*,*::before,*::after{border-radius:0 !important}
+:is(.msg-typing i,.cdots i,.mtabs .dot,.auth-points li::before,.lvl,.lvl::before,.ctick,.cgoal i,.hm-sv i,#tlist .badge,.hm-badge i){border-radius:50% !important}
+
+/* home awards: a list of titles with a small detailed checkmark seal */
+.hm-badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.hm-badge{grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;justify-items:start;text-align:left;column-gap:11px;row-gap:1px}
+.hm-badge i{grid-row:1 / 3;width:28px;height:28px;max-width:none;aspect-ratio:auto;border:0;background:none;
+  color:color-mix(in srgb, var(--muted) 60%, transparent);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--muted) 45%, transparent)}
+.hm-badge i svg{width:13px;height:13px;stroke-width:3}
+.hm-badge.on i{background:var(--btn);color:#fff;
+  box-shadow:inset 0 0 0 2px var(--btn), inset 0 0 0 3px color-mix(in srgb, #fff 45%, transparent), 0 0 0 2px var(--panel, var(--card)), 0 0 0 3.5px color-mix(in srgb, var(--btn) 40%, transparent)}
+.hm-badge small{align-self:end;font-size:.84rem;line-height:1.2;letter-spacing:-.005em;font-weight:700 !important;color:var(--ink);-webkit-line-clamp:1;max-width:100%}
+.hm-badge .hm-bdesc{align-self:start;font-size:.7rem;line-height:1.3;font-weight:600;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-badge:not(.on) small{color:var(--ink2)}
+@media (min-width:701px){ .hm-badges{grid-template-columns:repeat(2,minmax(0,1fr))} .hm-badge:nth-child(n+5){display:grid} }
+@media (max-width:700px){
+  .hm-badges{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+  .hm-badge:nth-child(n+5){display:none}
+  .hm-badge small{font-size:.8rem}
+  .hm-badge .hm-bdesc{font-size:.66rem}
+}
+
+/* these stay rounded on purpose: the home stats panel, the Career account panel and the boss's messages */
+#intro .hm-profile,.cbank{border-radius:12px !important}
+:is(.hm-profile,.cbank) .bar,:is(.hm-profile,.cbank) .bar i{border-radius:999px !important}
+:is(.hm-profile,.cbank) .btn{border-radius:7px !important}
+.cbank .cgoal{border-radius:8px !important}
+.msg,.cbubble,.cbubble-typing{border-radius:4px 14px 14px 14px !important}
+
+/* short facts side by side as small tags, instead of dot separators */
+.tags{display:flex !important;flex-wrap:wrap;gap:5px;align-items:center}
+.tags .tag{display:inline-block !important;margin:0 !important;padding:2px 8px;background:var(--surface);color:var(--ink2);font-size:.74rem;font-weight:600;line-height:1.5;white-space:nowrap}
+.daily .tags{margin-top:6px}
+.timer .trow .tags .tag{font-size:.74rem}
+#tsum.tags{margin-top:10px}
+/* daily goal choice: name on top, amount below */
+.goalpick button{display:grid;gap:1px;justify-items:center;line-height:1.2}
+.goalpick button b{font-weight:700;font-size:.86rem}
+.goalpick button span{font-weight:600;font-size:.72rem;opacity:.75}
+/* tables panel title: database name, then a muted line */
+.dp-title span{display:block;font-size:.74rem;font-weight:600;color:var(--muted);margin-top:1px}
+/* Career project page: eyebrow, title, then the subtitle */
+.ceyebrow.tags .tag{font-size:.8rem}
+/* boss name, then role in a lighter weight */
+.cbubble .who b{font-weight:700;color:var(--ink2);margin-right:6px}
+.cbubble .who .role{font-weight:500}
+/* home Career card: chapter number small, chapter name strong */
+.hm-chapter small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.hm-chapter b{display:block;font-size:1.02rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+/* Career board: description under the big heading */
+.cboard-desc{max-width:62ch;margin:-6px 0 20px;font-size:1rem;line-height:1.55;color:var(--ink2)}
+@media (max-width:700px){ .cboard-desc{font-size:.9rem;margin:-4px 0 14px} .hm-chapter b{font-size:.92rem} }
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
@@ -1230,7 +1286,6 @@ WHERE city = 'Austin';</pre>
       <div class="hm-main">
         <button class="mode hm-career" data-mode="career" disabled>
           <b>Career</b>
-          <span class="d">Your story at OfficePlus: projects, lessons and a boss</span>
           <span class="hm-track" id="hTrack" aria-hidden="true"></span>
           <span class="hm-chapter" id="mStory"></span>
           <span class="hm-cprog"><span class="bar"><i id="hCareerFill"></i></span><span id="hCareerPct">0%</span></span>
@@ -1318,9 +1373,9 @@ WHERE city = 'Austin';</pre>
     <h3>Preferences</h3>
     <div class="srow"><div><b>Daily earnings goal</b><span>How much you want to earn each day</span></div></div>
     <div class="goalpick" role="group" aria-label="Daily earnings goal">
-      <button data-goal="20" aria-pressed="false">Casual · $200</button>
-      <button data-goal="50" aria-pressed="true">Regular · $500</button>
-      <button data-goal="100" aria-pressed="false">Serious · $1,000</button>
+      <button data-goal="20" aria-pressed="false"><b>Casual</b><span>$200 a day</span></button>
+      <button data-goal="50" aria-pressed="true"><b>Regular</b><span>$500 a day</span></button>
+      <button data-goal="100" aria-pressed="false"><b>Serious</b><span>$1,000 a day</span></button>
     </div>
     <button class="srow swrow" id="accTheme" role="switch" aria-checked="false"><div><b>Dark mode</b><span>Easier on the eyes in the evening</span></div><i class="sw2" aria-hidden="true"></i></button>
     <button class="srow swrow" id="accSound" role="switch" aria-checked="true"><div><b>Sounds</b><span>Button clicks and a chime when your boss writes</span></div><i class="sw2" aria-hidden="true"></i></button>
@@ -1477,11 +1532,11 @@ const poolFor = lv => TASKS.filter(x => (lv === "random" || x.level === lv) && a
 const dailyTask = (lv = level) => { const pool = TASKS.filter(t => !t.db && (lv === "random" || t.level===lv)); let h = 7; for(const ch of today()+lv) h = (h*31 + ch.charCodeAt(0))|0; return pool[Math.abs(h) % pool.length]; };
 function renderDaily(){
   if(level === "random"){
-    $("dailyInfo").textContent = `Pick Intern, Analyst or Senior for the task of the day  ·  ${dayStreakNow()}-day streak`;
+    tags($("dailyInfo"), ["Pick Intern, Analyst or Senior", `${dayStreakNow()}-day streak`]);
     $("dailyBtn").textContent = "Take it"; $("dailyBtn").disabled = true; return;
   }
   const t = dailyTask(), done = stats.dailyDone[level]===today();
-  $("dailyInfo").textContent = (done ? "Done for today" : `${LEVEL_NAMES[t.level]} · ${TOPICS[t.topic].label} · double points`) + ` · ${dayStreakNow()}-day streak`;
+  tags($("dailyInfo"), (done ? ["Done for today"] : [LEVEL_NAMES[t.level], TOPICS[t.topic].label, "Double pay"]).concat(`${dayStreakNow()}-day streak`));
   $("dailyBtn").textContent = done ? "Done" : "Take it"; $("dailyBtn").disabled = done;
 }
 const multiplier = () => streak>=5 ? 2 : streak>=3 ? 1.5 : 1;
@@ -1515,8 +1570,8 @@ function checkAch(){
   return got;
 }
 function renderTrophies(){
-  $("tsum").textContent = `Balance: ${cash(points)}  ·  ${goalsReached(points)}/${SAVINGS.length} savings goals  ·  ${unlocked.size}/${ACH.length} awards  ·  ${dayStreakNow()}-day streak  ·  ${careerDone()}/${careerItems()} career lines`;
-  $("menuProgressSub").textContent = `${unlocked.size}/${ACH.length} awards · ${cash(points)} saved`;
+  tags($("tsum"), [`Balance: ${cash(points)}`, `${goalsReached(points)}/${SAVINGS.length} savings goals`, `${unlocked.size}/${ACH.length} awards`, `${dayStreakNow()}-day streak`, `${careerDone()}/${careerItems()} career lines`]);
+  $("menuProgressSub").textContent = `${cash(points)} saved, ${unlocked.size} of ${ACH.length} awards`;
   $("skills").replaceChildren(...Object.entries(TOPICS).map(([k,v]) => {
     const ts = TASKS.filter(t => t.topic===k), n = ts.filter(t => solved.has(tid(t))).length;
     const row = document.createElement("div"); row.className = "skill";
@@ -1666,7 +1721,7 @@ function renderDataPanel(el){
   el.dataset.db = con ? name : "";                                  // not cached until the database is loaded
   el.replaceChildren();
   const title = document.createElement("div"); title.className = "dp-title";
-  title.textContent = `${d.label} database  ·  first ${PREVIEW_ROWS} rows of each table`; el.append(title);
+  title.append(cel("b", null, `${d.label} database`), cel("span", null, `First ${PREVIEW_ROWS} rows of each table`)); el.append(title);
   for(const [t, cols] of Object.entries(d.tables)){
     let res = { columns: cols, values: [] }, total = "";
     try{
@@ -1820,7 +1875,7 @@ $("profileMenu").addEventListener("click", e => e.stopPropagation());
 document.addEventListener("click", () => { toggleDd(false); toggleProfile(false); });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ toggleDd(false); toggleProfile(false); } });
 
-function renderTheme(){ $("accTheme").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); if(document.querySelector){ const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = document.documentElement.dataset.theme==="dark" ? "#101512" : "#f3f4ef"; } $("themeRow").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); }
+function renderTheme(){ $("accTheme").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); if(document.querySelector){ const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = document.documentElement.dataset.theme==="dark" ? "#0f141b" : "#f3f6fa"; } $("themeRow").setAttribute("aria-checked", String(document.documentElement.dataset.theme==="dark")); }
 function setTheme(t){ document.documentElement.dataset.theme = t; try{ localStorage.setItem("sqlgame-theme", t); }catch(e){} renderTheme(); }
 $("dailyBtn").onclick = () => { if(level==="random" || stats.dailyDone[level]===today()) return; say("Special request for today. It pays double.", "boss"); nextTask(dailyTask()); };
 $("awards").onclick = () => { toggleProfile(false); renderTrophies(); $("trophies").showModal(); };
@@ -1926,7 +1981,7 @@ function showBoard(){
   careerShow("board");
   const box = $("careerBoard"); box.replaceChildren();
   const head = cel("div", "cboard-head");
-  head.append(cel("h2", null, "Career"));
+  head.append(cel("h2", null, "Career"), cel("p", "cboard-desc", "You just started as a junior data analyst at OfficePlus. Eleven projects take you from your first SELECT to window functions: each one opens with a short lesson, then your boss sends the real requests. Every correct report pays into your account."));
   const bar = cel("div", "bar"), fill = cel("i"); fill.style.width = Math.round(100 * careerDone() / careerItems()) + "%"; bar.append(fill); head.append(bar);
   const list = cel("div", "cprojects");
   list.append(cel("h3", "cprojects-h", "Projects"));
@@ -1971,12 +2026,13 @@ function showReport(pid, banner){
   const idx = PROJECTS.indexOf(p), n = projDoneCount(p), total = p.items.length, box = $("careerReport"); box.replaceChildren();
   const back = cel("button", "btn ghost", "‹ All projects"); back.type = "button"; back.onclick = showBoard;
   const head = cel("div", "chead"), pg = cel("div", "cprog"), bar = cel("div", "bar"), fill = cel("i"); fill.style.width = Math.round(100 * n / total) + "%"; bar.append(fill); pg.append(bar, cel("span", null, `${n}/${total}`));
-  head.append(cel("span", "ceyebrow", `Project ${idx + 1} of ${PROJECTS.length}  ·  ${p.sub}`), cel("h2", null, p.title), pg);
+  const eb = cel("span", "ceyebrow"); tags(eb, [`Project ${idx + 1} of ${PROJECTS.length}`, p.sub]);
+  head.append(eb, cel("h2", null, p.title), pg);
   box.append(back, head);
   if(banner) box.append(cel("div", "cbanner", banner));
   const grid = cel("div", "cgrid"), story = cel("section", "cstory");
-  const bubble = (who, text) => { const b = cel("div", "cbubble"); b.append(cel("span", "who", who), document.createTextNode(text)); return b; };
-  const lines = p.intro.map((t, i) => [i === 0 ? `${BOSS.name}  ·  ${BOSS.role}` : BOSS.name, t]);
+  const bubble = (who, text) => { const b = cel("div", "cbubble"), w = cel("span", "who"); if(Array.isArray(who)) w.append(cel("b", null, who[0]), cel("span", "role", who[1])); else w.textContent = who; b.append(w, document.createTextNode(text)); return b; };
+  const lines = p.intro.map((t, i) => [i === 0 ? [BOSS.name, BOSS.role] : BOSS.name, t]);
   if(projDone(p)) lines.push([BOSS.name, p.outro]);
   // opening a project: the boss "types" each message like in the chat; coming back from a task shows them at once
   const animate = !banner && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -2107,7 +2163,7 @@ function careerSubmit(){
 }
 function showProjectDone(p, bonus, notes){
   const idx = PROJECTS.indexOf(p), nextP = PROJECTS[idx + 1];
-  $("pdTitle").textContent = `Project complete: ${p.title}`; $("pdSub").textContent = `Report finished  ·  award: ${p.award}`;
+  $("pdTitle").textContent = `Project complete: ${p.title}`; $("pdSub").textContent = `Report finished. New award: ${p.award}`;
   $("pdXp").textContent = "+" + cash(bonus); $("pdOutro").textContent = `${BOSS.name}: ${p.outro}`; $("pdNotes").textContent = notes.join("\n");
   pdNext = nextP ? nextP.id : null; $("pdNext").textContent = nextP ? `Next project: ${nextP.title}` : "Back to all projects";
   $("projectDone").showModal();
@@ -2420,7 +2476,7 @@ async function saveUsername(){
 const setAuthMsg = t => { $("authMsg").textContent = t; $("authMsgScreen").textContent = t; };
 function renderAccount(){
   const prov = (authUser && authUser.app_metadata && authUser.app_metadata.provider) || "email", name = profile && profile.username;
-  $("menuAccountSub").textContent = authUser ? ((name ? "@" + name + "  ·  " : "") + (authUser.email || "Signed in")) : "Preferences";
+  $("menuAccountSub").textContent = authUser ? (name ? "@" + name : (authUser.email || "Signed in")) : "Preferences";
   $("profileBtn").classList.toggle("in", !!authUser);
   const showIn = !!authUser && !recoveryMode;
   $("accIn").hidden = !showIn; $("accOut").hidden = !showIn; $("accRecover").hidden = !recoveryMode;
@@ -2639,7 +2695,7 @@ function renderMenu(){
   $("hGoalFill").style.width = Math.min(100, Math.round(100*xp/goal)) + "%";
   document.querySelectorAll("[data-goal]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.goal===goal)));
   { const cp = PROJECTS.find(q => !projDone(q)), pct = Math.round(100 * careerDone() / Math.max(1, careerItems()));
-    $("mStory").textContent = !cp ? "Every chapter finished" : `Chapter ${PROJECTS.indexOf(cp) + 1} of ${PROJECTS.length}  ·  ${cp.title}`;
+    if(!cp) $("mStory").textContent = "Every chapter finished"; else $("mStory").replaceChildren(cel("small", null, `Chapter ${PROJECTS.indexOf(cp) + 1} of ${PROJECTS.length}`), cel("b", null, cp.title));
     $("hCareerFill").style.width = pct + "%"; $("hCareerPct").textContent = pct + "%";
     $("hCareerCta").textContent = !cp ? "Review" : careerDone() ? "Continue" : "Start";
     $("hTrack").replaceChildren(...PROJECTS.map((q, i) => {
@@ -2675,7 +2731,7 @@ function renderHomeAwards(){
   $("hBadges").replaceChildren(...show.map(a => {
     const on = unlocked.has(a.id), t = cel("span", "hm-badge" + (on ? " on" : "")), ic = cel("i");
     ic.innerHTML = CHECK_SVG; t.title = `${a.name}: ${a.desc}`; t.setAttribute("aria-label", `${a.name}, ${on ? "unlocked" : "locked"}`);
-    t.append(ic, cel("small", null, a.name)); return t;
+    t.append(ic, cel("small", null, a.name), cel("span", "hm-bdesc", a.desc)); return t;
   }));
 }
 $("homeSettings").onclick = () => showAccount();
@@ -2708,7 +2764,9 @@ $("logoBtn").onclick = goHome;
 const shuffle = a => { for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
 const bestKey = () => level+"-"+eTime;
 function recordBest(){ const isBest = eRun.count > (endlessBest[bestKey()]||0); if(isBest) endlessBest[bestKey()] = eRun.count; save(); return isBest; }
-function updateRunInfo(){ $("runInfo").textContent = `${LEVEL_NAMES[level]} · ${fmtTime(eTime)} per request · ${eRun.count} correct · best ${endlessBest[bestKey()]||0}`; }
+function updateRunInfo(){ tags($("runInfo"), [LEVEL_NAMES[level], `${fmtTime(eTime)} per request`, `${eRun.count} correct`, `Best ${endlessBest[bestKey()]||0}`]); }
+// short facts shown side by side as small tags (no dot separators)
+function tags(el, list){ el.replaceChildren(...list.filter(Boolean).map(t => cel("span", "tag", t))); el.classList.add("tags"); }
 function startEndless(){
   resetViews(); mode = "endless"; document.body.classList.add("endless");
   eRun = { alive:true, live:false, count:0, bag:[], deadline:0, timerId:null };
