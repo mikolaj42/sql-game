@@ -37,7 +37,7 @@
   --sh-pop:0 2px 6px rgba(18,30,52,.08),0 18px 48px rgba(18,30,52,.16);
   --glow:0 1px 2px rgba(20,70,140,.2),0 6px 16px rgba(31,111,209,.22); --glow-hover:0 1px 2px rgba(20,70,140,.25),0 8px 20px rgba(31,111,209,.3);
   --tab-sh:0 1px 3px rgba(18,30,52,.12); --scrim:rgba(18,24,33,.42); --theme:#f3f6fa;
-  --r:0px; --rc:0px; --rs:0px;
+  --r:8px; --rc:6px; --rs:4px;
   --sans:'Instrument Sans',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
@@ -1030,9 +1030,13 @@ dialog:has(.concept){max-width:680px}
 /* left panel: every text is bold */
 #intro .hm-profile :is(#hName,#hSkillSum,#hGoalText,.hm-skill span,.hm-skill small,.hm-badge small){font-weight:600}
 
-/* square interface: no rounded corners anywhere. Only true circles stay round:
-   status dots, the progress ring and the award checkmarks */
-*,*::before,*::after{border-radius:0 !important}
+/* subtle corners: cards 8px, controls 6px, small labels 4px (--r, --rc, --rs).
+   Pills become small rounded rectangles; switches, bars and true circles stay round */
+:is(.chip,.clesson,.lib-catchip,.lib-chip,.hm-settings,.hm-stat,.stats,.hm-streak,.admin,.tag){border-radius:var(--rs)}
+:is(.chip,.hm-settings,.admin){border-radius:var(--rc)}
+:is(dialog,.auth-card){border-radius:10px}
+.hm-logo i{border-radius:8px}
+@media (max-width:700px){ dialog{border-radius:10px 10px 0 0} .hm-logo i{border-radius:6px} }
 :is(.msg-typing i,.cdots i,.mtabs .dot,.auth-points li::before,.lvl,.lvl::before,.ctick,.cgoal i,.hm-sv i,#tlist .badge,.hm-badge i){border-radius:50% !important}
 
 /* home awards: a list of titles with a small detailed checkmark seal */
