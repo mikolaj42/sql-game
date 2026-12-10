@@ -797,8 +797,6 @@ dialog:has(.concept){max-width:680px}
 .hm-badge small{font-size:.68rem;line-height:1.25;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hm-badge.on i{background:var(--note);color:var(--btn)}
 .hm-badge.on small{color:var(--ink)}
-.hm-next{margin:0 !important;font-size:.82rem;color:var(--ink2)}
-.hm-next b{font-weight:600;color:var(--ink)}
 
 @media (min-width:960px){
   .hm-grid{grid-template-columns:clamp(330px,30vw,420px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px;align-items:stretch}
@@ -1003,6 +1001,11 @@ dialog:has(.concept){max-width:680px}
 .hm-streak .flame{--fs:.92rem;width:38px;height:42px}
 .hm-streak .flame-lab{transform:translateY(9.2px)}
 @media (max-width:700px){ .hm-streak .flame{--fs:.8rem;width:32px;height:35px} .hm-streak .flame-lab{transform:translateY(7.7px)} }
+
+/* home awards: circles with a checkmark (grey when locked, filled when unlocked) */
+.hm-badge i{max-width:48px;border-radius:50%;background:none;border:2px solid color-mix(in srgb, var(--muted) 42%, transparent);color:color-mix(in srgb, var(--muted) 55%, transparent);transition:background .25s var(--ease),border-color .25s,color .25s}
+.hm-badge i svg{width:50%;height:50%;stroke-width:2.6}
+.hm-badge.on i{background:var(--btn);border-color:var(--btn);color:#fff}
 </style>
 <script>(function(){var t;try{t=localStorage.getItem("sqlgame-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()</script>
 <script>if(navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))document.documentElement.classList.add("standalone")</script>
@@ -1199,7 +1202,6 @@ WHERE city = 'Austin';</pre>
       <div class="hm-awards" role="group" aria-labelledby="hAwardsTitle">
         <div class="hm-awards-h"><span class="hm-lab" id="hAwardsTitle">Awards</span><b id="hAwardCount">0 / 0</b><button class="btn ghost" id="homeAwards" type="button">See all</button></div>
         <div class="hm-badges" id="hBadges"></div>
-        <p class="hm-next" id="hNext"></p>
       </div>
       </section>
       <div class="hm-main">
@@ -2603,7 +2605,6 @@ function bossLine(){
   let h = 7; for(const ch of today()) h = (h*31 + ch.charCodeAt(0)) | 0;
   return BOSS_LINES[Math.abs(h) % BOSS_LINES.length];
 }
-const MEDAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.6 13.9 7 22l5-3 5 3-1.6-8.1"/></svg>';
 function renderMenu(){
   const goal = stats.goal || 50, xp = xpToday(), best = endlessBest[level+"-"+eTime] || 0;
   { const msg = sqlFailed ? "Could not load the SQL engine: " + sqlError + ". Reload the page to try again." : profileError ? "Could not load your profile: " + profileError : sqlReady ? "" : "Loading the SQL engine…";
@@ -2650,11 +2651,9 @@ function renderHomeAwards(){
   const recent = got.slice(-6).reverse(), show = recent.concat(locked.slice(0, 8 - recent.length));
   $("hBadges").replaceChildren(...show.map(a => {
     const on = unlocked.has(a.id), t = cel("span", "hm-badge" + (on ? " on" : "")), ic = cel("i");
-    ic.innerHTML = MEDAL_SVG; t.title = `${a.name}: ${a.desc}`; t.setAttribute("aria-label", `${a.name}, ${on ? "unlocked" : "locked"}`);
+    ic.innerHTML = CHECK_SVG; t.title = `${a.name}: ${a.desc}`; t.setAttribute("aria-label", `${a.name}, ${on ? "unlocked" : "locked"}`);
     t.append(ic, cel("small", null, a.name)); return t;
   }));
-  const nx = locked[0], p = $("hNext"); p.replaceChildren();
-  if(nx) p.append("Next: ", cel("b", null, nx.name), `  ·  ${nx.desc}`); else p.textContent = "Every award unlocked. Impressive.";
 }
 $("homeSettings").onclick = () => showAccount();
 $("homeAwards").onclick = () => { renderTrophies(); $("trophies").showModal(); };
