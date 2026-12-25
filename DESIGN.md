@@ -121,6 +121,8 @@ Gabarito for everything people read, JetBrains Mono only for SQL and data. Size 
 - **Primary button**: strong blue with white text (light blue with dark text in dark mode), a 5px solid lip that presses down. The lip belongs to this button alone; it makes it a game piece.
 - **Other buttons**: flat tint, or text only (`ghost`).
 - **Selected choice**: ink background, paper text (chips, tables, tabs, difficulty).
+- **Text fields and the editor**: no frame on focus, only the caret and a slightly deeper tint (`tint2`). Buttons keep the outline for keyboard users.
+- **Symbols row** (phone keyboard open): plain characters on the mat, no key boxes.
 - **Mat**: rounded 26px where it meets the board, 20px on phones.
 - **Message**: everything Ruth says is a white bubble with a small corner next to her periwinkle face. Never plain text on the board.
 - **Shadows**: only on things that float (dialogs, menus, notices).

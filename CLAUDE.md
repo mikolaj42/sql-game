@@ -65,7 +65,7 @@ Hosting is GitHub Pages: deploying means `git push`, live after 1-2 minutes (har
 ## Phone layout (max-width 820px)
 - `--vvh` and `--vvtop` are set from `visualViewport` in `updateVV()` on touch screens only, so `#app` shrinks above the iOS keyboard.
 - No tabs: the request, the editor, the table buttons and the result are one pane (`#mat`) that scrolls. Run puts the keyboard away and scrolls to the result.
-- While typing (`body.typing`, set when the editor is focused on a touch screen) the top bar is hidden and the quick-symbols bar (`.keys`) is the last row of `#app`, directly above the keyboard, on phones and iPads alike.
+- While typing (`body.typing`, set when the editor is focused on a touch screen) the top bar is hidden and the quick-symbols bar (`.keys`) is the last row of `#app`, directly above the keyboard, on phones and iPads alike. Hint and Skip hide on phones until the keyboard is down. The symbols are plain characters without boxes, and text fields show focus with a slightly deeper tint, never with a frame (the owner's request). The suggestion list shows three rows there, so it does not cover Run and Submit.
 - Board fields show only their numbers. Dialogs are bottom sheets. `isPhone()` uses the same 820px limit as the CSS.
 - Not verified on a real iPhone yet, so test there after changes.
 

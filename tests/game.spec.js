@@ -195,6 +195,25 @@ test("sounds: every moment has its own, the switch turns them off", async ({ pag
   expect(errors).toEqual([]);
 });
 
+test("typing on a phone: symbols, Run and Submit, no frame around the editor", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "iphone", "touch screens only");
+  await openGame(page);
+  await openFirstRequest(page);
+  await expect(page.locator("#keys")).toBeHidden();
+  await page.locator(".CodeMirror").tap();
+  await expect(page.locator("body")).toHaveClass(/typing/);
+  await expect(page.locator("#hint")).toBeHidden();
+  await expect(page.locator("#submit")).toBeInViewport();
+  await page.locator('#keys [data-ins="*"]').tap();
+  expect(await page.evaluate(() => cm.getValue())).toBe("*");
+  await expect(page.locator("body")).toHaveClass(/typing/);   // the keyboard stays
+  await page.keyboard.type("d");
+  const hints = page.locator(".CodeMirror-hints");
+  await expect(hints).toBeVisible();
+  expect((await hints.boundingBox()).height).toBeLessThan(130);   // the suggestions stay short, so Run and Submit are not covered
+  expect(await page.evaluate(() => [...document.querySelectorAll(".CodeMirror, .CodeMirror *")].filter(e => getComputedStyle(e).outlineStyle !== "none").length)).toBe(0);
+});
+
 test("Hint, then the answer", async ({ page }) => {
   await openGame(page);
   await openFirstRequest(page);
