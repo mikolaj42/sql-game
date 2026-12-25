@@ -1,10 +1,10 @@
 // Service worker: lets the game open offline once it has been loaded.
 // Bump VERSION when you want every device to refresh its cached copy.
-const VERSION = "rdy-v44";
+const VERSION = "rdy-v46";
 const SHELL = ["./", "index.html", "tasks.js", "exercises.js", "career.js", "library.js", "config.js", "manifest.webmanifest",
   "logo-light.png", "logo-dark.png", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-64.png"];
 const EXTERNAL = [
-  "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap",
+  "https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap",
   "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js",
   "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css",
   "https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css",
