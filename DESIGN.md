@@ -1,74 +1,81 @@
 ---
 name: Report Due Yesterday
-description: SQL practice as a board game. One request at a time on a blue board, the work on a white mat.
+description: SQL practice as a board game. One request at a time on a sky-blue board, the work on a white mat.
 colors:
-  ground: "#2f46e4"
-  field: "#4a60f2"
-  field-hi: "#5a6ff8"
-  seg: "#5b70f6"
-  navbg: "#2538c4"
+  ground: "#95d3fc"
+  field: "#cbe9fe"
+  field-hi: "#e5f4ff"
+  seg: "#71b3e1"
+  navbg: "#80c3f2"
   win: "#0c7d58"
   win-field: "#2f9a75"
-  on: "#ffffff"
-  on2: "#e1e5ff"
+  on: "#001c38"
+  on2: "#12375a"
   piece: "#ffffff"
-  dk: "#17194a"
-  done: "#6fe0b4"
-  coral: "#ff7f6b"
+  dk: "#001c38"
+  done: "#3fcf9b"
+  coral: "#aaa9eb"
+  alert: "#d9566b"
   paper: "#ffffff"
-  ink: "#17194a"
-  ink2: "#3c4079"
-  soft: "#5c629b"
-  line: "#dfe2f7"
-  tint: "#eef0fd"
-  tint2: "#e3e6fb"
-  tint3: "#d4d9f8"
-  act: "#ffc933"
-  act-hi: "#ffd45c"
-  lip: "#c98f00"
-  focus: "#2f46e4"
+  ink: "#001f3c"
+  ink2: "#1d4266"
+  soft: "#3e6389"
+  line: "#d8e4f1"
+  tint: "#ecf5fe"
+  tint2: "#dcebfc"
+  tint3: "#c5def8"
+  act: "#1d6fb6"
+  act-hi: "#2878c0"
+  actink: "#ffffff"
+  lip: "#0d4980"
+  focus: "#1d6fb6"
   ok: "#0b6b4b"
   ok-bg: "#d5f7e8"
   bad: "#b3261e"
-  warn-bg: "#fff1c9"
-  kw: "#2f46e4"
-  str: "#a6341b"
-  num: "#8a5200"
-  com: "#5c629b"
-  fn: "#7a2fb0"
-  sel: "#ffe08a"
-  dark-ground: "#1b2476"
-  dark-field: "#303b9e"
-  dark-field-hi: "#3b47b2"
-  dark-seg: "#3e4ab4"
-  dark-navbg: "#141b5c"
+  warn-bg: "#e9e9ff"
+  kw: "#0159ba"
+  str: "#8a3362"
+  num: "#066565"
+  com: "#3e6389"
+  fn: "#673ba2"
+  sel: "#aadbff"
+  dark-ground: "#014069"
+  dark-field: "#1d5d89"
+  dark-field-hi: "#296c9b"
+  dark-seg: "#316e9b"
+  dark-navbg: "#003053"
   dark-win: "#0b5c43"
   dark-win-field: "#23775c"
-  dark-on2: "#cdd3ff"
-  dark-piece: "#eceefe"
+  dark-on: "#ffffff"
+  dark-on2: "#c0e0f6"
+  dark-piece: "#e8eff8"
+  dark-dk: "#001c38"
   dark-done: "#5fcfa4"
-  dark-paper: "#12163a"
-  dark-ink: "#eceefe"
-  dark-ink2: "#c3c8f2"
-  dark-soft: "#9fa6de"
-  dark-line: "#2a3068"
-  dark-tint: "#1b2050"
-  dark-tint2: "#272e69"
-  dark-tint3: "#323a7e"
-  dark-act: "#ffc933"
-  dark-act-hi: "#ffd45c"
-  dark-lip: "#94690a"
-  dark-focus: "#ffc933"
+  dark-coral: "#b1b0ec"
+  dark-alert: "#ff8d9b"
+  dark-paper: "#05182b"
+  dark-ink: "#e8eff8"
+  dark-ink2: "#bed4eb"
+  dark-soft: "#94b1d0"
+  dark-line: "#23374c"
+  dark-tint: "#0e243a"
+  dark-tint2: "#1a354f"
+  dark-tint3: "#284767"
+  dark-act: "#6fbaed"
+  dark-act-hi: "#91ccf6"
+  dark-actink: "#001c38"
+  dark-lip: "#2f6e9e"
+  dark-focus: "#6fbaed"
   dark-ok: "#7fe3bb"
   dark-ok-bg: "#12392f"
   dark-bad: "#ff9c92"
-  dark-warn-bg: "#3a3116"
-  dark-kw: "#a3b3ff"
-  dark-str: "#ffb199"
-  dark-num: "#f3c97a"
-  dark-com: "#9fa6de"
-  dark-fn: "#dcb0ff"
-  dark-sel: "#5a4a14"
+  dark-warn-bg: "#2d2b4d"
+  dark-kw: "#8dccf9"
+  dark-str: "#efaecc"
+  dark-num: "#8adbdb"
+  dark-com: "#94b1d0"
+  dark-fn: "#cdb7f6"
+  dark-sel: "#19517b"
   flame: "#ff7a1c"
   flame-core: "#ffcf4a"
   flame-ink: "#6a2405"
@@ -92,15 +99,16 @@ The source of truth is the stylesheet at the top of `index.html`. This file expl
 
 ## Overview
 
-**North star: the board.** Practising SQL is a board game with one thing on the board at a time. The boss, Ruth, says what she needs in very large type; one yellow button moves you forward; eleven chapters are eleven fields with a pawn on yours. Everything you work on (editor, tables, lists, lessons) lies on a white mat over the blue board. A correct answer turns the whole board green: that is the one big moment, so nothing else competes with it.
+**North star: the board.** Practising SQL is a board game with one thing on the board at a time. The boss, Ruth, says what she needs in very large type; one button moves you forward; eleven chapters are eleven fields, yours is outlined. Everything you work on (editor, tables, lists, lessons) lies on a white mat over the sky-blue board. A correct answer turns the whole board green: that is the one big moment, so nothing else competes with it.
 
 ## Colour roles
 
-- **Blue** (`ground`, `field`): the board. Text on it is white or `on2`.
+- **Sky blue** (`ground`, `field`): the board. Text on it is dark navy (`on`, `on2`); in dark mode the board is deep blue and the text white.
 - **White** (`paper`, tints of the same blue): the mat, where work happens.
-- **Yellow** (`act` with the `lip` under it): only the one button that moves the player forward, plus the mark under the current mode, the timer and the current request.
+- **Strong blue** (`act` with the `lip` under it, text `actink`): only the one button that moves the player forward, plus the outline of the current chapter, the mark under the current mode, progress bars, the timer and the current request.
 - **Mint** (`done`): finished fields, segments, goals and awards.
-- **Coral** (`coral`): Ruth and the pawn, and the timer in the last ten seconds.
+- **Periwinkle** (`coral`, the token kept its old name): Ruth, and in a pale form the hint notes (`warn-bg`).
+- **Rose** (`alert`): only the timer in the last ten seconds.
 - **Green** (`win`): only a correct answer and a finished chapter.
 - Secondary text is always a tinted indigo (`ink2`, `soft`), never neutral grey. Dark mode deepens the same blue; roles do not change.
 
@@ -110,23 +118,24 @@ Gabarito for everything people read, JetBrains Mono only for SQL and data. Size 
 
 ## Components
 
-- **Primary button**: yellow, dark text, a 5px solid lip that presses down. The lip belongs to this button alone; it makes it a game piece.
+- **Primary button**: strong blue with white text (light blue with dark text in dark mode), a 5px solid lip that presses down. The lip belongs to this button alone; it makes it a game piece.
 - **Other buttons**: flat tint, or text only (`ghost`).
 - **Selected choice**: ink background, paper text (chips, tables, tabs, difficulty).
 - **Mat**: rounded 26px where it meets the board, 20px on phones.
-- **Message**: everything Ruth says is a white bubble with a small corner next to her coral face. Never plain text on the board.
+- **Message**: everything Ruth says is a white bubble with a small corner next to her periwinkle face. Never plain text on the board.
 - **Shadows**: only on things that float (dialogs, menus, notices).
 
 ## Motion
 
-Motion shows where a screen came from. Going deeper, the new screen slides up from the bottom like a sheet laid on the board (0.48 s, fast start, soft end); going back, it slides down (0.32 s). Ruth types, then her message pops out of its corner. The pawn hops when the board appears. All of it is off with reduced motion.
+Motion shows where a screen came from. Going deeper, the new screen slides up from the bottom like a sheet laid on the board (0.48 s, fast start, soft end); going back, it slides down (0.32 s). Ruth types, then her message pops out of its corner. All of it is off with reduced motion.
 
 ## Sound
 
-Sounds belong to things on a table: wooden pawns, coins, a soft plucked note for Ruth's message. Buttons are the quietest, a right answer and a finished chapter the loudest. Screens slide silently. No voices, no music, no electronic beeps.
+Sounds belong to things on a table: wooden pieces, coins, a soft plucked note for Ruth's message. Buttons are the quietest, a right answer and a finished chapter the loudest. Screens slide silently. No voices, no music, no electronic beeps.
 
 ## Do not
 
-- Put a second yellow button in one view.
+- Put a second main button in one view.
+- Bring back yellow or orange accents, or the pawn.
 - Join facts with middle dots, add arrows to buttons, use gradients, or cards inside cards.
 - Bring back a chat panel, tabs or side panels while a request is being answered.

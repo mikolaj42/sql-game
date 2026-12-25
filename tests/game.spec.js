@@ -182,9 +182,9 @@ test("sounds: every moment has its own, the switch turns them off", async ({ pag
   expect(await heard()).toEqual(["tap"]);   // screens slide silently
   await page.waitForTimeout(150);
   await page.locator("#logoBtn").click();
-  expect(await heard()).toEqual(["tap", "pawn"]);
-  await page.evaluate(() => Object.keys(BOARD_SOUNDS.level).forEach(n => playSound(audioCtx, audioOut, n)));   // all 10 can be played
-  expect(await heard()).toHaveLength(10);
+  expect(await heard()).toEqual(["tap"]);
+  await page.evaluate(() => Object.keys(BOARD_SOUNDS.level).forEach(n => playSound(audioCtx, audioOut, n)));   // all 9 can be played
+  expect(await heard()).toHaveLength(9);
 
   await page.locator("#settingsBtn").click();
   await page.locator("#accSound").click();   // off

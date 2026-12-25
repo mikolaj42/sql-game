@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2f46e4">
+<meta name="theme-color" content="#95d3fc">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -27,29 +27,29 @@
 <style>
 /* ==== Report Due Yesterday: the board ====
    A blue playing board with one thing on it at a time. Everything you work on lies on a white mat (--paper).
-   Yellow is only for the one button that moves you forward; mint means done; coral is Ruth and the pawn.
+   Strong blue is only for the one button that moves you forward and the chapter you are in; mint means done; periwinkle (--coral) is Ruth.
    A correct answer turns the whole board green (body.win). */
 :root{
-  --ground:#2f46e4; --field:#4a60f2; --field-hi:#5a6ff8; --seg:#5b70f6; --navbg:#2538c4; --win:#0c7d58; --win-field:#2f9a75;
-  --on:#ffffff; --on2:#e1e5ff; --piece:#ffffff; --dk:#17194a; --done:#6fe0b4; --coral:#ff7f6b;
-  --paper:#ffffff; --ink:#17194a; --ink2:#3c4079; --soft:#5c629b; --line:#dfe2f7; --tint:#eef0fd; --tint2:#e3e6fb; --tint3:#d4d9f8;
-  --act:#ffc933; --act-hi:#ffd45c; --lip:#c98f00; --focus:#2f46e4;
-  --ok:#0b6b4b; --ok-bg:#d5f7e8; --bad:#b3261e; --warn-bg:#fff1c9;
-  --kw:#2f46e4; --str:#a6341b; --num:#8a5200; --com:#5c629b; --fn:#7a2fb0; --sel:#ffe08a;
-  --pop:0 2px 6px rgba(23,25,74,.12),0 18px 44px rgba(23,25,74,.24); --scrim:rgba(15,20,80,.62);
+  --ground:#95d3fc; --field:#cbe9fe; --field-hi:#e5f4ff; --seg:#71b3e1; --navbg:#80c3f2; --win:#0c7d58; --win-field:#2f9a75;
+  --on:#001c38; --on2:#12375a; --piece:#ffffff; --dk:#001c38; --done:#3fcf9b; --coral:#aaa9eb; --alert:#d9566b;
+  --paper:#ffffff; --ink:#001f3c; --ink2:#1d4266; --soft:#3e6389; --line:#d8e4f1; --tint:#ecf5fe; --tint2:#dcebfc; --tint3:#c5def8;
+  --act:#1d6fb6; --act-hi:#2878c0; --actink:#ffffff; --lip:#0d4980; --focus:#1d6fb6;
+  --ok:#0b6b4b; --ok-bg:#d5f7e8; --bad:#b3261e; --warn-bg:#e9e9ff;
+  --kw:#0159ba; --str:#8a3362; --num:#066565; --com:#3e6389; --fn:#673ba2; --sel:#aadbff;
+  --pop:0 2px 6px rgba(0,31,60,.12),0 18px 44px rgba(0,31,60,.22); --scrim:rgba(0,38,72,.6);
   --r:12px; --rs:9px; --mat:26px;
   --sans:'Gabarito',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
   --ease:cubic-bezier(.22,1,.36,1); --gut:clamp(18px,3vw,56px); --col:clamp(720px,66vw,1180px);
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --ground:#1b2476; --field:#303b9e; --field-hi:#3b47b2; --seg:#3e4ab4; --navbg:#141b5c; --win:#0b5c43; --win-field:#23775c;
-  --on2:#cdd3ff; --piece:#eceefe; --done:#5fcfa4;
-  --paper:#12163a; --ink:#eceefe; --ink2:#c3c8f2; --soft:#9fa6de; --line:#2a3068; --tint:#1b2050; --tint2:#272e69; --tint3:#323a7e;
-  --act:#ffc933; --act-hi:#ffd45c; --lip:#94690a; --focus:#ffc933;
-  --ok:#7fe3bb; --ok-bg:#12392f; --bad:#ff9c92; --warn-bg:#3a3116;
-  --kw:#a3b3ff; --str:#ffb199; --num:#f3c97a; --com:#9fa6de; --fn:#dcb0ff; --sel:#5a4a14;
-  --pop:0 2px 6px rgba(0,0,0,.35),0 18px 48px rgba(0,0,0,.5); --scrim:rgba(4,6,30,.7);
+  --ground:#014069; --field:#1d5d89; --field-hi:#296c9b; --seg:#316e9b; --navbg:#003053; --win:#0b5c43; --win-field:#23775c;
+  --on:#ffffff; --on2:#c0e0f6; --piece:#e8eff8; --dk:#001c38; --done:#5fcfa4; --coral:#b1b0ec; --alert:#ff8d9b;
+  --paper:#05182b; --ink:#e8eff8; --ink2:#bed4eb; --soft:#94b1d0; --line:#23374c; --tint:#0e243a; --tint2:#1a354f; --tint3:#284767;
+  --act:#6fbaed; --act-hi:#91ccf6; --actink:#001c38; --lip:#2f6e9e; --focus:#6fbaed;
+  --ok:#7fe3bb; --ok-bg:#12392f; --bad:#ff9c92; --warn-bg:#2d2b4d;
+  --kw:#8dccf9; --str:#efaecc; --num:#8adbdb; --com:#94b1d0; --fn:#cdb7f6; --sel:#19517b;
+  --pop:0 2px 6px rgba(0,0,0,.35),0 18px 48px rgba(0,0,0,.5); --scrim:rgba(0,10,22,.7);
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -77,7 +77,7 @@ header :focus-visible,.modes :focus-visible,.home :focus-visible,.playtop :focus
 .btn:disabled{opacity:.5}
 .btn.ghost{background:transparent;color:var(--ink2)}
 .btn.ghost:hover{background:var(--tint);color:var(--ink)}
-.btn.primary{background:var(--act);color:var(--dk);font-weight:800;box-shadow:0 5px 0 var(--lip);margin-bottom:5px}
+.btn.primary{background:var(--act);color:var(--actink);font-weight:800;box-shadow:0 5px 0 var(--lip);margin-bottom:5px}
 .btn.primary:hover{background:var(--act-hi)}
 .btn.primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--lip)}
 .btn.big{min-height:60px;padding:0 34px;font-size:1.25rem}
@@ -90,7 +90,7 @@ header :focus-visible,.modes :focus-visible,.home :focus-visible,.playtop :focus
 .xbtn:hover{background:var(--field-hi)}
 .xbtn svg{width:20px;height:20px}
 .bar{height:12px;border-radius:6px;background:var(--tint2);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--ground);border-radius:6px;transition:width .5s var(--ease)}
+.bar i{display:block;height:100%;width:0;background:var(--act);border-radius:6px;transition:width .5s var(--ease)}
 :root[data-theme=dark] .bar i{background:var(--done)}
 .sw2{position:relative;display:block;flex:none;width:46px;height:28px;border-radius:99px;background:var(--tint3);transition:background-color .15s}
 .sw2::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(23,25,74,.35);transition:left .2s var(--ease)}
@@ -114,16 +114,16 @@ body[data-view=play] header{display:none}
 .modes .locked svg{display:block}
 .modes .locked::after{display:none}
 .money{flex:none;background:var(--piece);color:var(--dk);border-radius:99px;padding:8px 18px;font-weight:800;font-size:1.06rem;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
-button.money:hover{background:var(--act)}
+button.money:hover{background:var(--act);color:var(--actink)}
 .money.bump{animation:bump .5s var(--ease)}
-@keyframes bump{35%{transform:scale(1.16);background:var(--act)}}
+@keyframes bump{35%{transform:scale(1.16);background:var(--act);color:var(--actink)}}
 .right{display:flex;align-items:center;gap:14px}
 
 /* streak: the number sits on a flame; pale at 0, orange once the streak runs */
 .flame{position:relative;display:block;width:36px;height:40px;flex:none}
 .flame svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:none}
-.flame .fo{fill:var(--field-hi)}
-.flame .fi{fill:var(--on2);opacity:.75}
+.flame .fo{fill:var(--seg)}
+.flame .fi{fill:var(--piece);opacity:.85}
 .flame b{position:absolute;left:0;right:0;top:72%;transform:translateY(-50%);text-align:center;font-size:.92rem;font-weight:800;line-height:1;color:var(--dk);font-variant-numeric:tabular-nums}
 .flame.n3 b{font-size:.68rem}
 .flame.on .fo{fill:#ff7a1c}.flame.on .fi{fill:#ffcf4a;opacity:1}.flame.on b{color:#6a2405}
@@ -134,7 +134,7 @@ button.money:hover{background:var(--act)}
 .home,.chapter{background:var(--ground)}
 #work{background:inherit}
 .home{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
-.notice{margin:6px var(--gut) 0;padding:12px 16px;border-radius:var(--rs);background:var(--act);color:var(--dk);font-weight:600}
+.notice{margin:6px var(--gut) 0;padding:12px 16px;border-radius:var(--rs);background:var(--act);color:var(--actink);font-weight:600}
 .hello{margin:auto 0;padding:20px var(--gut);max-width:calc(1120px + 2*var(--gut))}
 /* a message from Ruth: her face, her name and a white bubble */
 .say{display:flex;gap:16px;align-items:flex-start}
@@ -152,13 +152,11 @@ button.money:hover{background:var(--act)}
 .sp b{font-size:1.4rem;line-height:1;font-weight:800}
 .sp:not(:disabled):hover{transform:translateY(-4px)}
 .sp.done{background:var(--done);color:var(--dk)}
-.sp.now{background:var(--piece);color:var(--dk)}
+.sp.now{background:var(--piece);color:var(--dk);box-shadow:inset 0 0 0 4px var(--act)}   /* the chapter you are in */
 .sp.open:hover{background:var(--field-hi)}
-.pawn{position:absolute;right:10px;top:-34px;width:34px;height:52px;fill:var(--coral);stroke:var(--dk);stroke-width:2;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){.pawn{animation:hop .7s .35s var(--ease) backwards}@keyframes hop{0%{transform:translate(-90%,0)}45%{transform:translate(-40%,-26px)}100%{transform:none}}}
 
 /* ---- motion: a screen you open slides up over the last one and slides back down when you leave (slideViews in the script) ---- */
-.sheet{position:relative;z-index:5;border-radius:var(--mat) var(--mat) 0 0;box-shadow:0 -10px 40px rgba(12,16,80,.45)}
+.sheet{position:relative;z-index:5;border-radius:var(--mat) var(--mat) 0 0;box-shadow:0 -10px 40px rgba(0,38,72,.3)}
 #work.sheet{z-index:8}
 .sheet:not(#work):not(.libraryview){overflow:hidden}
 @media (prefers-reduced-motion:no-preference){
@@ -169,7 +167,6 @@ button.money:hover{background:var(--act)}
   body.first .hello .say{animation:arrive .5s .1s var(--ease) backwards}
   body.first .track li{animation:deal .45s calc(.25s + var(--i)*45ms) var(--ease) backwards}
   @keyframes deal{from{transform:translateY(130%)}}
-  body.first .pawn{animation-delay:1s}
   .newsheet{animation:newsheet .45s var(--ease)}
   @keyframes newsheet{from{transform:translateY(46vh)}}
   .citem.fresh .ctick{animation:tick .5s .45s var(--ease) backwards}
@@ -190,7 +187,7 @@ button.money:hover{background:var(--act)}
 .timer .bar{flex:1;background:var(--seg)}
 .timer .bar i,:root[data-theme=dark] .timer .bar i{background:var(--act);transition:none}
 .timer b{min-width:3.2em;text-align:right;font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
-.timer.low .bar i,:root[data-theme=dark] .timer.low .bar i{background:var(--coral)}
+.timer.low .bar i,:root[data-theme=dark] .timer.low .bar i{background:var(--alert)}
 .freetools{flex:1;display:flex;gap:10px;align-items:center}
 .freetools .tool{min-height:44px;padding:0 16px;border-radius:var(--rs);background:var(--field);color:var(--on);font-weight:700;display:flex;align-items:center;gap:8px;transition:background-color .15s}
 .freetools .tool:hover:not(:disabled){background:var(--field-hi)}
@@ -224,7 +221,7 @@ button.money:hover{background:var(--act)}
 
 /* a correct answer: the whole board turns green */
 body.win #app{background:var(--win)}
-body.win{--seg:var(--win-field);--field:var(--win-field);--field-hi:var(--win-field)}
+body.win{--on:#fff;--on2:#fff;--seg:var(--win-field);--field:var(--win-field);--field-hi:var(--win-field)}
 body.win .segs .done{background:var(--piece)}
 body.win .actbar{background:var(--ok-bg);border-color:var(--ok-bg)}
 
@@ -277,7 +274,7 @@ td.null{color:var(--soft)}
 /* quick symbols above the phone keyboard */
 .keys{display:none;flex:none;gap:4px;padding:6px 8px;background:var(--tint2);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .keys button{flex:1;min-width:0;padding:10px 0;text-align:center;border-radius:7px;background:var(--paper);color:var(--ink);font:600 1.1rem var(--mono);-webkit-tap-highlight-color:transparent}
-.keys button:active{background:var(--act);color:var(--dk)}
+.keys button:active{background:var(--act);color:var(--actink)}
 body.typing .keys{display:flex}
 
 /* ---- one chapter: Ruth on the board, the list of requests on the mat ---- */
@@ -497,7 +494,6 @@ html.gate:not(.authed) #app{visibility:hidden}
   .sp{min-height:54px;padding:10px;justify-content:flex-end}
   .sp span{display:none}
   .sp b{font-size:1.25rem}
-  .pawn{width:22px;height:34px;top:-9px;right:5px}   /* small enough to stay on its own field in the second row */
 
   .playtop{padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:10px;gap:12px}
   .segs{gap:4px}.segs i{height:10px;min-width:0}
@@ -1069,7 +1065,7 @@ function renderStats(){
   renderTrophies(); renderDaily(); renderMenu();
 }
 
-// --- sound: things on a table. Wooden pawns, plucked notes, coins. Synthesized, so there are no audio files and it works offline ---
+// --- sound: things on a table. Wooden pieces, plucked notes, coins. Synthesized, so there are no audio files and it works offline ---
 // sound(name) plays one of BOARD_SOUNDS; it stays silent when sounds are off in the settings or before the first tap (browser rule).
 const BOARD_SOUNDS = (() => {
   // f to f2 Hz, a attack, d length (seconds), v volume, t start
@@ -1093,15 +1089,14 @@ const BOARD_SOUNDS = (() => {
   const coin = (k, t, f, v) => hit(k, t, f * rnd(.99, 1.01), [[1, 1, .13], [1.47, .7, .1], [2.09, .5, .07], [2.8, .3, .04]], v);
   return {
     // measured, so that every sound has its planned loudness: taps are quiet, a right answer is the loudest
-    level: { press:0.74, tap:0.75, typing:1.25, message:0.63, right:0.71, money:1.73, wrong:1.24, pawn:0.92, chapter:0.69, tick:1.03 },
-    press(k){ wood(k, 0, 300, .34); tone(k, 0, { f:150, f2:95, d:.07, v:.25 }); },                              // the yellow button
+    level: { press:0.74, tap:0.75, typing:1.25, message:0.63, right:0.71, money:1.73, wrong:1.24, chapter:0.69, tick:1.03 },
+    press(k){ wood(k, 0, 300, .34); tone(k, 0, { f:150, f2:95, d:.07, v:.25 }); },                              // the main button
     tap(k){ wood(k, 0, 640, .16); },                                                                            // any other button
     typing(k){ [[0, 880], [.13, 790], [.27, 940]].forEach(([t, f]) => wood(k, t, f, .07)); },                   // Ruth is typing
     message(k){ note(k, 0, 392, .2); note(k, .09, 587.3, .2); },                                                // her message arrives
     right(k){ [523.3, 659.3, 784].forEach((f, i) => note(k, i * .085, f)); note(k, .27, 1046.5, .24); wood(k, .27, 300, .14); },
     money(k){ [[0, 2350], [.07, 2700], [.13, 2480], [.2, 2900], [.3, 3150]].forEach(([t, f], i) => coin(k, t, f, .07 + i * .008)); },
     wrong(k){ wood(k, 0, 190, .3); tone(k, 0, { f:120, f2:80, d:.1, v:.25 }); wood(k, .13, 150, .3); tone(k, .13, { f:100, f2:62, d:.14, v:.28 }); },
-    pawn(k){ wood(k, 0, 430, .18); wood(k, .16, 360, .26); },                                                   // the pawn hops on the board
     chapter(k){ [330, 370, 415, 494, 554].forEach((f, i) => wood(k, i * .11, f, .22)); [523.3, 659.3, 784, 1046.5].forEach((f, i) => note(k, .62 + i * .035, f, .2)); note(k, .95, 1318.5, .13); },
     tick(k){ wood(k, 0, 1050, .14); }                                                                           // the last ten seconds in Endless
   };
@@ -1450,7 +1445,6 @@ function resetViews(view = "home"){
   document.querySelectorAll(".toast").forEach(t => t.remove());
   if(view === "play"){ $("segs").hidden = $("timer").hidden = $("freeTools").hidden = $("lessonReview").hidden = $("runInfo").hidden = true; $("playMoney").hidden = false; showWriteInput(); }
   syncThemeColor(); slideViews(from, view, box);
-  if(from !== view && view === "home") sound("pawn", .42);
 }
 
 function recordSolve(t, clean){
@@ -2098,7 +2092,6 @@ function renderMenu(){
   renderBoard();
 }
 // home: Ruth's next request in large type, and the board with one field per chapter
-const PAWN_SVG = '<svg class="pawn" viewBox="0 0 34 52" aria-hidden="true"><path d="M4 50h26c0-7-6-9-7-22h-12c-1 13-7 15-7 22z"/><circle cx="17" cy="15" r="13"/></svg>';
 function renderBoard(){
   const cp = PROJECTS.find(q => !projDone(q)), go = $("hGo"), i = PROJECTS.indexOf(cp), started = cp && projDoneCount(cp) > 0, nxt = cp && cp.items.find(x => !itemDone(cp, x));
   $("hWho").textContent = !cp ? `${BOSS.name}, ${BOSS.role}` : started ? `${BOSS.name} needs this today` : i ? `${BOSS.name} opens chapter ${i + 1}: ${cp.title}` : `${BOSS.name}, your new boss`;
@@ -2109,7 +2102,7 @@ function renderBoard(){
     const n = projDoneCount(q), st = projState(k), now = q === cp, li = cel("li"), b = cel("button", "sp " + (st === "done" ? "done" : now ? "now" : st === "current" ? "open" : "")); li.style.setProperty("--i", k);
     b.type = "button"; b.disabled = st === "locked" || !sqlReady; b.onclick = () => showReport(q.id);
     b.setAttribute("aria-label", `Chapter ${k + 1}, ${q.title}: ${st === "locked" ? "locked" : `${n} of ${q.items.length} requests done`}`);
-    b.append(cel("b", null, String(k + 1)), cel("span", null, q.title)); if(now) b.insertAdjacentHTML("beforeend", PAWN_SVG);
+    b.append(cel("b", null, String(k + 1)), cel("span", null, q.title));
     li.append(b); return li;
   }));
 }
