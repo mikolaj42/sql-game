@@ -46,7 +46,8 @@ async function balance(page) {
 
 test("home: the next request and the board with 11 chapters", async ({ page }) => {
   const errors = await openGame(page);
-  await expect(page.locator("#logoBtn")).toContainText("Report Due");
+  await expect(page.getByRole("button", { name: "Report Due Yesterday, back to the board" })).toBeVisible();
+  expect((await page.locator("#logoBtn .logo").boundingBox()).width).toBeGreaterThan(100);   // the logo picture, not squeezed by the balance
   await expect(page.locator("#hBalance")).toHaveText("$0");
   await expect(page.locator("#hLine")).not.toBeEmpty();
   await expect(page.locator("#hTrack .sp")).toHaveCount(11);
